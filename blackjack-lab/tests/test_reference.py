@@ -6,6 +6,7 @@
    benchmark statistically.
 3. Exact probability identities that do not depend on any benchmark.
 """
+import hashlib
 import math
 from dataclasses import replace
 from pathlib import Path
@@ -15,7 +16,7 @@ import pytest
 
 from bjlab import core
 from bjlab.engine import Shoe, is_natural, play_round
-from bjlab.reference import BENCHMARK, frozen_rows, model_columns, rows_from_refstream
+from bjlab.reference import BENCHMARK, FROZEN_SOURCE_SHA256, frozen_rows, model_columns, rows_from_refstream
 from bjlab.rng import session_rng
 from bjlab.rules import REFERENCE
 from bjlab.sim import IDX
@@ -29,6 +30,12 @@ def _assert_rows_equal(mine, frozen):
         assert got[:6] == want[:6], key  # n, observed, ahead, behind, <=90, <1: exact integers
         assert math.isclose(got[6], want[6], rel_tol=1e-9), key  # sum of balances
         assert math.isclose(got[7], want[7], rel_tol=1e-9), key  # sum of squared balances
+
+
+def test_frozen_source_is_unmodified():
+    """reference/equal.cpp is the brief's appendix, byte for byte."""
+    digest = hashlib.sha256((ROOT / "reference" / "equal.cpp").read_bytes()).hexdigest()
+    assert digest == FROZEN_SOURCE_SHA256
 
 
 def test_fixture_reproduces_the_benchmark_table():

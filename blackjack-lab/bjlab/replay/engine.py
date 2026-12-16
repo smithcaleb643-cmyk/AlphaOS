@@ -16,6 +16,7 @@ the next witnessed shuffle.
 from __future__ import annotations
 
 from ..observer import Observer
+from ..rules import SHOE_SIZE
 from .schema import BURN, DEALER, Event, rank_text
 from .score import RoundData, evaluate_seat
 
@@ -212,8 +213,8 @@ class TableReplay:
             "boundary": "confirmed" if confirmed else "unknown",
             "cards_seen": obs.seen, "cards_unseen_known": obs.unseen_known, "running_count": obs.running,
             "remaining_estimate": obs.remaining_estimate(),
-            "true_count": round(obs.true_count(), 4) if confirmed else None,
-            "p_high_model": round(obs.p_high_next(), 6) if confirmed else None,
+            "true_count": round(obs.true_count(), 4) if confirmed and obs.remaining_estimate() > 0 else None,
+            "p_high_model": round(obs.p_high_next(), 6) if confirmed and obs.seen < SHOE_SIZE else None,
             "selected": selected,
             "reason": "" if confirmed else "unknown shoe boundary: waiting for a confirmed shuffle",
         }
@@ -271,11 +272,24 @@ class TableReplay:
         if self._audit_lines is not None:
             self._audit_lines.append(f"  {text:<46} running count {self.obs.running:+d}, seen {self.obs.seen}, unseen {self.obs.unseen_known}")
 
+    def _still_possible(self, ev: Event) -> bool:
+        """After a card: can everything seen since the shuffle still come from one six-deck shoe?
+
+        Looks only at cards already read.  When the answer is no, the count is
+        dropped from this event on; decisions already logged are left alone.
+        """
+        why = self.obs.impossible()
+        if why is None:
+            return True
+        self._lose(ev, f"impossible for one six-deck shoe ({why}); a shuffle was probably not recorded")
+        return False
+
     def _on_visible_card(self, ev: Event) -> None:
         if ev.seat == BURN:
             if not self._new_card_id(ev):
                 return
             self.obs.see(ev.rank)
+            self._still_possible(ev)
             return
         if not self._need_dealing(ev, "card") or not self._new_card_id(ev):
             return
@@ -286,6 +300,8 @@ class TableReplay:
         rnd = self.round
         if rnd.first_exposed is None:
             rnd.first_exposed = ev.rank
+        if not self._still_possible(ev):
+            return
         if ev.seat == DEALER:
             rnd.dealer_visible.append(ev.rank)
         else:
@@ -298,6 +314,8 @@ class TableReplay:
         if not self._new_card_id(ev):
             return
         self.obs.unseen()  # the card left the shoe; its rank is not known
+        if not self._still_possible(ev):
+            return
         self.hidden[ev.card_id] = ev.seat
         if ev.seat == DEALER and self.round is not None:
             self.round.hole_dealt = True
@@ -312,6 +330,8 @@ class TableReplay:
             self._lose(ev, "reveal outside a round")
             return
         self.obs.reveal(ev.rank)
+        if not self._still_possible(ev):
+            return
         if seat == DEALER and self.round is not None and self.round.hole_rank is None:
             self.round.hole_rank = ev.rank
         self._audit(f"reveal   {seat:<6} card {ev.card_id} is {rank_text(ev.rank)}")

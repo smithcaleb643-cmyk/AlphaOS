@@ -107,6 +107,66 @@ def test_rounds_before_the_first_shuffle_are_observed_but_never_scored():
     assert all(r["seat_status"] == "unknown" and r["seat_reason"] == "unknown_shoe_boundary" for r in raw["rounds"] if r["shoe_id"].endswith("-S0"))
 
 
+# ------------------------------------------------ records no shoe could produce
+
+
+def _missed_shuffle_rows():
+    """Two real shoes recorded as one: the shuffle between them is missing from the record."""
+    rows = synth(shoes=2, start_mid_shoe=False)
+    second = [i for i, r in enumerate(rows) if r["event_type"] == "shuffle"][1]
+    first_shoe = rows[0]["shoe_id"]
+    out = []
+    for r in rows[:second] + rows[second + 1:]:
+        r = dict(r)
+        if r["event_type"] != "hidden_card" or r["seat"] != "burn" or r["shoe_id"] == first_shoe:
+            if r["shoe_id"] != first_shoe:
+                r["card_id"] = ("x" + r["card_id"]) if r["card_id"] else ""
+                r["shoe_id"] = first_shoe
+            out.append(r)
+    return renumber(out), second
+
+
+def test_a_missed_shuffle_is_noticed_when_the_cards_become_impossible():
+    rows, second = _missed_shuffle_rows()
+    _imp, raw = replay(rows)
+    stops = [e for e in raw["exclusions"] if e["reason"].startswith("impossible for one six-deck shoe")]
+    assert len(stops) == 1 and stops[0]["scope"] == "rest of shoe"
+    stop_at = stops[0]["event_index"]
+    assert stop_at > second  # the first shoe on its own is a possible shoe
+    # after the impossible card nothing is selected, scored or given a probability
+    later = [d for d in raw["decisions"] if d["event_index"] > stop_at]
+    assert later and all(d["boundary"] == "unknown" and not d["selected"] and d["p_high_model"] is None for d in later)
+    assert all(r["seat_status"] != "scored" for r in raw["rounds"] if r["event_index"] > stop_at)
+    # every logged number is finite: an impossible record never yields a not-a-number
+    for d in raw["decisions"]:
+        for key in ("true_count", "p_high_model"):
+            assert d[key] is None or d[key] == d[key]
+
+
+def test_noticing_an_impossible_shoe_never_rewrites_earlier_decisions():
+    rows, _second = _missed_shuffle_rows()
+    _imp, raw = replay(rows)
+    stop_at = next(e["event_index"] for e in raw["exclusions"] if e["reason"].startswith("impossible"))
+    # replaying only the part before the impossible card gives the very same decisions
+    _imp2, before = replay(rows[: stop_at - 1])
+    assert before["decisions"] == [d for d in raw["decisions"] if d["event_index"] < stop_at]
+    assert before["decisions"] and not any(e["reason"].startswith("impossible") for e in before["exclusions"])
+
+
+def test_a_genuine_shoe_never_trips_the_impossible_check():
+    for seed in range(20, 26):
+        _imp, raw = replay(synth(shoes=4, seed=seed))
+        assert not raw["exclusions"]
+
+
+def test_the_negative_control_is_flagged_but_never_yields_a_not_a_number():
+    _imp, raw = replay(synth("negative_control", tables=2, shoes=30, seed=5))
+    assert any(e["reason"].startswith("impossible") for e in raw["exclusions"])
+    confirmed = [d for d in raw["decisions"] if d["boundary"] == "confirmed"]
+    assert confirmed and all(d["p_high_model"] is not None and 0.0 <= d["p_high_model"] <= 1.0 for d in confirmed)
+    assert all(d["remaining_estimate"] > 0 for d in confirmed)
+
+
 # ------------------------------------------------------------ no look-ahead
 
 
@@ -440,7 +500,12 @@ def test_a_player_who_misplays_or_sits_out_produces_unknown_outcomes():
 def test_every_profile_replays_without_rejections(profile):
     rows = synth(profile, shoes=2, seed=21)
     imp, raw = replay(rows)
-    assert not imp.rejections and not raw["exclusions"]
+    assert not imp.rejections
+    if profile == "negative_control":
+        # its claimed shoes are not real shoes; the only complaint allowed is that the cards became impossible
+        assert all(e["reason"].startswith("impossible for one six-deck shoe") for e in raw["exclusions"])
+    else:
+        assert not raw["exclusions"]
     assert len(raw["decisions"]) == sum(1 for r in rows if r["event_type"] == "bet_close")
 
 

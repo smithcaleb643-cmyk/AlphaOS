@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import platform
 import subprocess
 import sys
@@ -29,9 +30,13 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+PRESENTATION_ONLY = {"dashboard.py", "report.py"}  # these draw and describe results; they cannot change one
+
+
 def source_tree_sha256() -> str:
     """One hash over every source file that can influence a result."""
-    files = sorted((ROOT / "bjlab").rglob("*.py")) + [ROOT / "core" / "bjcore.cpp", ROOT / "reference" / "equal.cpp"]
+    files = sorted(f for f in (ROOT / "bjlab").rglob("*.py") if not (f.parent.name == "bjlab" and f.name in PRESENTATION_ONLY))
+    files += [ROOT / "core" / "bjcore.cpp", ROOT / "reference" / "equal.cpp"]
     h = hashlib.sha256()
     for f in files:
         h.update(f.relative_to(ROOT).as_posix().encode())
@@ -74,9 +79,25 @@ def now_utc() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def finite(obj):
+    """Copy of a result structure in which not-a-number and infinite values become null (strict JSON has neither)."""
+    if isinstance(obj, dict):
+        return {k: finite(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [finite(v) for v in obj]
+    if isinstance(obj, np.ndarray):
+        return finite(obj.tolist())
+    if isinstance(obj, (np.integer,)):
+        return int(obj)
+    if isinstance(obj, (float, np.floating)):
+        value = float(obj)
+        return value if math.isfinite(value) else None
+    return obj
+
+
 def write_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, sort_keys=False, default=_default) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(finite(obj), indent=1, sort_keys=False, default=_default, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def _default(o):

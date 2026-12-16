@@ -12,7 +12,10 @@ table_3seats      finite six-deck shoe, three seats following the frozen tables,
 six_to_five       the same table paying 6:5 on naturals
 negative_control  every round is dealt from a freshly shuffled shoe while the
                   record still claims ordinary shoes: the count carries no
-                  information, so a sound pipeline must find no effect
+                  information, so a sound pipeline must find no effect.  Some
+                  claimed shoes end up showing more cards of a rank than one
+                  shoe holds; the replay engine must notice and stop trusting
+                  the count from that card on
 sloppy_player     the recorded seat sometimes departs from the frozen tables and
                   sometimes sits out, which makes outcomes unobservable
 """
@@ -34,7 +37,9 @@ PROFILES = {
     "negative_control": dict(seats=3, cut=234, burn=1, rule_set="S17_3TO2_6D", payout=15, fresh_each_round=True, sloppy_ppm=0, sit_out_ppm=0),
     "sloppy_player": dict(seats=3, cut=234, burn=1, rule_set="S17_3TO2_6D", payout=15, fresh_each_round=False, sloppy_ppm=120_000, sit_out_ppm=200_000),
 }
-ROUNDS_PER_CLAIMED_SHOE = 26  # negative control: where the record places its shuffle markers
+# Negative control: where the record places its shuffle markers.  21 rounds is about what a real
+# three-seat shoe lasts before the cut card, so each claimed shoe holds a believable number of cards.
+ROUNDS_PER_CLAIMED_SHOE = 21
 _TEN_LABELS = ("10", "J", "Q", "K")
 _WAGERS = {1: 5.0}  # recorded seat stakes $5; scoring must normalise to $1
 

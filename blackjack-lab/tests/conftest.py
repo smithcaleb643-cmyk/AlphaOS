@@ -32,6 +32,8 @@ def pytest_configure(config):
 
 
 def _build_oracle() -> Path | None:
+    if os.environ.get("BJLAB_NO_CORE"):
+        return None
     newest_src = max(ORACLE_SRC.stat().st_mtime, (ROOT / "reference" / "equal.cpp").stat().st_mtime)
     if ORACLE_EXE.exists() and ORACLE_EXE.stat().st_mtime >= newest_src:
         return ORACLE_EXE

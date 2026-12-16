@@ -41,10 +41,46 @@ def cmd_build(args) -> int:
 
 
 def cmd_test(args) -> int:
-    cmd = [sys.executable, "-m", "pytest", "-q", str(ROOT / "tests")]
+    """Run pytest and keep a small record of what actually ran (results/tests_<mode>.json)."""
+    import time
+    import xml.etree.ElementTree as ET
+
+    from .manifest import code_version, environment, now_utc, write_json
+
+    mode = "full" if args.full else "fast"
+    junit = ROOT / "build" / f"pytest_{mode}.xml"
+    junit.parent.mkdir(parents=True, exist_ok=True)
+    if junit.exists():
+        junit.unlink()
+    cmd = [sys.executable, "-m", "pytest", "-q", str(ROOT / "tests"), f"--junitxml={junit}"]
     if not args.full:
         cmd += ["-m", "not full"]
-    return subprocess.call(cmd, cwd=str(ROOT))
+    t0 = time.time()
+    rc = subprocess.call(cmd, cwd=str(ROOT))
+    record = {"mode": mode, "created_utc": now_utc(), "exit_code": rc, "seconds": round(time.time() - t0, 1),
+              "command": "python -m bjlab test" + (" --full" if args.full else ""),
+              "code_version": code_version(), "environment": environment()}
+    try:
+        root = ET.parse(junit).getroot()
+        suites = [root] if root.tag == "testsuite" else list(root.iter("testsuite"))
+        total = sum(int(s.get("tests", 0)) for s in suites)
+        failed = sum(int(s.get("failures", 0)) + int(s.get("errors", 0)) for s in suites)
+        skipped = sum(int(s.get("skipped", 0)) for s in suites)
+        files = {}
+        for case in root.iter("testcase"):
+            name = (case.get("classname") or "").split(".")[-1]
+            entry = files.setdefault(name, {"passed": 0, "failed": 0, "skipped": 0})
+            if case.find("failure") is not None or case.find("error") is not None:
+                entry["failed"] += 1
+            elif case.find("skipped") is not None:
+                entry["skipped"] += 1
+            else:
+                entry["passed"] += 1
+        record.update({"tests": total, "passed": total - failed - skipped, "failed": failed, "skipped": skipped, "by_file": files})
+    except (OSError, ET.ParseError) as exc:
+        record["note"] = f"test counts unavailable: {exc}"
+    write_json(RESULTS / f"tests_{mode}.json", record)
+    return rc
 
 
 def print_reproduction(res: dict) -> None:
@@ -194,7 +230,8 @@ def cmd_holdout(args) -> int:
     from .holdout import print_holdout, run_holdout
     from .manifest import write_json
 
-    res = run_holdout(full=args.full, seed=args.seed, engine=args.engine)
+    res = run_holdout(full=args.full, seed=args.seed, engine=args.engine, recordings=getattr(args, "recording", None),
+                      unlock=getattr(args, "unlock_holdout", False), workers=getattr(args, "workers", None))
     out = RESULTS / f"holdout_{res['mode']}.json"
     write_json(out, res)
     print_holdout(res)
@@ -294,6 +331,9 @@ def main(argv=None) -> int:
 
     sp = sub.add_parser("holdout", help="Phase 5: investigation on unseen data")
     add_common(sp)
+    sp.add_argument("--recording", action="append", metavar="CSV", help="a real event CSV to include (repeatable)")
+    sp.add_argument("--unlock-holdout", action="store_true", help="open the reserved shoes of the supplied recordings (logged)")
+    sp.add_argument("--workers", type=int, default=None, help="worker processes for the synthetic recordings")
     sp.set_defaults(fn=cmd_holdout)
 
     sp = sub.add_parser("dashboard", help="Phase 4: build the local HTML dashboard")

@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "bjlab: build C++ core", "type": "shell", "command": "python -m bjlab build", "problemMatcher": [] },
+    { "label": "bjlab: test (quick)", "type": "shell", "command": "python -m bjlab test", "group": "test", "problemMatcher": [] },
+    { "label": "bjlab: test (full)", "type": "shell", "command": "python -m bjlab test --full", "group": "test", "problemMatcher": [] },
+    { "label": "bjlab: reproduce (quick)", "type": "shell", "command": "python -m bjlab reproduce --fast", "problemMatcher": [] },
+    { "label": "bjlab: replay the sample recording", "type": "shell", "command": "python -m bjlab replay data/sample_events.csv --audit 2", "problemMatcher": [] },
+    { "label": "bjlab: stress (quick)", "type": "shell", "command": "python -m bjlab stress --fast", "problemMatcher": [] },
+    { "label": "bjlab: unseen data (quick)", "type": "shell", "command": "python -m bjlab holdout --fast", "problemMatcher": [] },
+    { "label": "bjlab: everything (quick)", "type": "shell", "command": "python -m bjlab all --fast", "group": "build", "problemMatcher": [] },
+    { "label": "bjlab: everything (full size)", "type": "shell", "command": "python -m bjlab all --full --rerun-frozen", "problemMatcher": [] },
+    { "label": "bjlab: dashboard and report", "type": "shell", "command": "python -m bjlab dashboard && python -m bjlab report", "problemMatcher": [] }
+  ]
+}

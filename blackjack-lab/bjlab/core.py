@@ -2,7 +2,9 @@
 
 The core is a plain executable driven by key=value arguments, so no Python
 build tooling is needed: any C++17 compiler on PATH will do (g++, clang++ or
-MSVC's cl).  Set BJLAB_CXX to force a particular compiler.
+MSVC's cl).  Set BJLAB_CXX to force a particular compiler.  Set BJLAB_NO_CORE=1
+to behave as if no compiler were installed (everything then runs on the
+pure-Python engine).
 """
 from __future__ import annotations
 
@@ -44,11 +46,16 @@ def _candidates() -> list[str]:
     return [c for c in ("g++", "clang++", "cl") if shutil.which(c)]
 
 
-def _compile_command(compiler: str, exe: Path) -> list[str]:
+def _compile_commands(compiler: str, exe: Path) -> list[list[str]]:
+    """Command lines to try, in order, for one compiler."""
     name = Path(compiler).name.lower()
     if name in ("cl", "cl.exe"):
-        return [compiler, "/nologo", "/O2", "/std:c++17", "/EHsc", str(SOURCE), f"/Fe:{exe}", f"/Fo:{BUILD_DIR}{os.sep}"]
-    return [compiler, "-O2", "-std=c++17", "-pthread", str(SOURCE), "-o", str(exe)]
+        return [[compiler, "/nologo", "/O2", "/std:c++17", "/EHsc", str(SOURCE), f"/Fe:{exe}", f"/Fo:{BUILD_DIR}{os.sep}"]]
+    plain = [compiler, "-O2", "-std=c++17", "-pthread", str(SOURCE), "-o", str(exe)]
+    if os.name == "nt" and "g++" in name:
+        # MinGW: link the runtime in, so the program does not depend on DLLs being on PATH
+        return [plain[:4] + ["-static"] + plain[4:], plain]
+    return [plain]
 
 
 def build_info() -> dict | None:
@@ -67,6 +74,8 @@ def is_current() -> bool:
 
 def build(force: bool = False, verbose: bool = False) -> Path:
     """Compile the core if it is missing or older than its source."""
+    if os.environ.get("BJLAB_NO_CORE"):
+        raise CoreUnavailable("the compiled core is switched off (BJLAB_NO_CORE is set)")
     if not force and is_current():
         return EXE
     compilers = _candidates()
@@ -78,16 +87,20 @@ def build(force: bool = False, verbose: bool = False) -> Path:
     BUILD_DIR.mkdir(exist_ok=True)
     errors = []
     for compiler in compilers:
-        cmd = _compile_command(compiler, EXE)
-        if verbose:
-            print("building core:", " ".join(cmd), file=sys.stderr)
-        try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT))
-        except OSError as exc:
-            errors.append(f"{compiler}: {exc}")
-            continue
-        if proc.returncode != 0 or not EXE.exists():
+        cmd = None
+        for attempt in _compile_commands(compiler, EXE):
+            if verbose:
+                print("building core:", " ".join(attempt), file=sys.stderr)
+            try:
+                proc = subprocess.run(attempt, capture_output=True, text=True, cwd=str(ROOT))
+            except OSError as exc:
+                errors.append(f"{compiler}: {exc}")
+                break
+            if proc.returncode == 0 and EXE.exists():
+                cmd = attempt
+                break
             errors.append(f"{compiler}: {proc.stdout}\n{proc.stderr}")
+        if cmd is None:
             continue
         try:
             ver = subprocess.run([compiler, "--version"], capture_output=True, text=True)

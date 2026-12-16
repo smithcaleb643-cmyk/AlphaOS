@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackjack experiment: offline dashboard</title>
+<style>
+html, body { margin: 0; padding: 0; }
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --text: #191919; --text2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --neg: #ec4647; --mid: #9c9c9c; --deemph: #b4b4b4;
+  --good: #0aac23; --warn: #fbb315; --crit: #dc3c3d; --good-text: #006c10;
+  --wash: rgba(37,125,224,0.08); --hover: rgba(11,11,11,0.05);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px; line-height: 1.45; color: var(--text); background: var(--page); min-height: 100vh;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --text: #efefef; --text2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --neg: #eb6263; --mid: #7a7a7a; --deemph: #5c5c5c;
+    --good-text: #53c556; --wash: rgba(51,140,237,0.14); --hover: rgba(255,255,255,0.07);
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --text: #efefef; --text2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --s1: #338ced; --s2: #e76624; --neg: #eb6263; --mid: #7a7a7a; --deemph: #5c5c5c;
+  --good-text: #53c556; --wash: rgba(51,140,237,0.14); --hover: rgba(255,255,255,0.07);
+}
+* { box-sizing: border-box; }
+a { color: inherit; }
+header.top { position: sticky; top: 0; z-index: 20; background: var(--page); border-bottom: 1px solid var(--border); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+.titlebar { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 12px 0 4px; }
+.titlebar h1 { font-size: 18px; font-weight: 650; margin: 0; }
+.titlebar .tag { color: var(--text2); font-size: 12.5px; }
+.titlebar .spacer { flex: 1; }
+button.ghost, select {
+  font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+  border-radius: 7px; padding: 5px 10px; cursor: pointer;
+}
+button.ghost:hover { background: var(--hover); }
+button.ghost:focus-visible, select:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.filters { display: flex; gap: 18px; flex-wrap: wrap; align-items: end; padding: 6px 0 10px; }
+.filters label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--text2); }
+.filters select { min-width: 250px; max-width: 100%; }
+nav.jump { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; padding-bottom: 8px; }
+nav.jump a { color: var(--text2); text-decoration: none; }
+nav.jump a:hover { color: var(--text); text-decoration: underline; }
+main { padding: 18px 0 60px; }
+.notice { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--warn); border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; }
+.notice strong { font-weight: 650; }
+.notice ul { margin: 8px 0 0; padding-left: 18px; }
+.notice li { margin: 3px 0; }
+section { margin-top: 34px; scroll-margin-top: 150px; }
+section > h2 { font-size: 19px; font-weight: 650; margin: 0 0 2px; }
+section > p.lead { color: var(--text2); margin: 0 0 14px; max-width: 880px; }
+.grid { display: grid; gap: 14px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.tiles { grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); }
+.stack { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) { .grid.two { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px 12px; min-width: 0; }
+.card .head { display: flex; gap: 10px; align-items: flex-start; }
+.card h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.card .sub { color: var(--text2); font-size: 12.5px; margin: 2px 0 0; }
+.card .head .grow { flex: 1; min-width: 0; }
+.card .head button { font-size: 12px; padding: 3px 9px; white-space: nowrap; }
+.card .body { margin-top: 10px; }
+.card .foot { color: var(--text2); font-size: 12px; margin-top: 8px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .label { color: var(--text2); font-size: 12.5px; }
+.tile .value { font-size: 25px; font-weight: 650; margin-top: 2px; letter-spacing: -0.01em; }
+.tile .more { color: var(--text2); font-size: 12px; margin-top: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text2); margin: 0 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+.legend i.line { height: 2px; border-radius: 1px; }
+.legend i.dash { height: 0; background: none !important; border-top: 2px dashed var(--text2); border-radius: 0; }
+.legend i.dot { width: 9px; height: 9px; border-radius: 50%; }
+svg { display: block; overflow: visible; }
+svg text { font-family: inherit; fill: var(--text2); font-size: 11.5px; }
+svg text.strong { fill: var(--text); font-weight: 600; }
+svg text.num { font-variant-numeric: tabular-nums; }
+.gridline { stroke: var(--grid); stroke-width: 1; }
+.axisline { stroke: var(--axis); stroke-width: 1; }
+.refline { stroke: var(--text2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.hit { fill: transparent; }
+.hit:focus { outline: none; }
+.rowhit:hover, .rowhit:focus { fill: var(--hover); }
+#tip {
+  position: fixed; z-index: 50; pointer-events: none; display: none; max-width: 320px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.18); padding: 8px 10px; font-size: 12px;
+}
+#tip .t { color: var(--text2); margin-bottom: 4px; }
+#tip .r { display: flex; align-items: center; gap: 8px; }
+#tip .r b { font-weight: 650; font-variant-numeric: tabular-nums; }
+#tip .r i { display: inline-block; width: 12px; height: 2px; border-radius: 1px; flex: none; }
+#tip .r span { color: var(--text2); }
+#tip .d { color: var(--text2); margin-top: 4px; }
+table.data { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+table.data th, table.data td { padding: 5px 8px; border-bottom: 1px solid var(--grid); text-align: right; font-variant-numeric: tabular-nums; vertical-align: top; white-space: nowrap; }
+table.data th { color: var(--text2); font-weight: 600; white-space: nowrap; }
+table.data th:first-child, table.data td:first-child, table.data .l { text-align: left; }
+table.data td.wraptext { white-space: normal; min-width: 200px; }
+.tablewrap { overflow-x: auto; }
+.tablewrap.tall { max-height: 420px; overflow-y: auto; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; white-space: nowrap; }
+.chip svg { flex: none; }
+.empty { color: var(--text2); padding: 26px 8px; text-align: center; border: 1px dashed var(--axis); border-radius: 8px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 960px) { .cols3 { grid-template-columns: minmax(0, 1fr); } }
+.cols3 ul, .card ul.plain { margin: 6px 0 0; padding-left: 18px; }
+.cols3 li, .card ul.plain li { margin: 5px 0; }
+details { margin-top: 8px; }
+details summary { cursor: pointer; color: var(--text2); font-size: 12.5px; }
+pre { background: var(--page); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 11.5px; line-height: 1.4; }
+code { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-size: 12px; }
+.segbar { display: flex; gap: 2px; height: 28px; }
+.segbar div { border-radius: 4px; color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; padding-left: 8px; min-width: 0; white-space: nowrap; }
+footer { color: var(--text2); font-size: 12px; margin-top: 40px; }
+@media print { header.top { position: static; } .card, .tile { break-inside: avoid; } button.ghost { display: none; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div class="wrap">
+      <div class="titlebar">
+        <h1>Blackjack experiment</h1>
+        <span class="tag">Offline dashboard. Pretend money only.</span>
+        <span class="spacer"></span>
+        <button class="ghost" id="themeBtn" type="button">Dark mode</button>
+      </div>
+      <div class="filters" id="filters"></div>
+      <nav class="jump" aria-label="Sections">
+        <a href="#overview">Selected condition</a>
+        <a href="#bankroll">Simulated bankroll</a>
+        <a href="#drawdowns">Drawdowns and time</a>
+        <a href="#confidence">Statistical confidence</a>
+        <a href="#reproduction">Reproduction</a>
+        <a href="#prediction">Prediction accuracy</a>
+        <a href="#history">Historical performance</a>
+        <a href="#evidence">Evidence and gaps</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap"><main id="main"></main></div>
+  <div id="tip" role="status" aria-live="polite"></div>
+</div>
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+(function () {
+'use strict';
+var D = JSON.parse(document.getElementById('data').textContent);
+var NS = 'http://www.w3.org/2000/svg';
+var MINUS = '−';
+
+/* ---------- tiny DOM helpers (text always goes in as text nodes) ---------- */
+function setAttrs(e, a) {
+  if (!a) return;
+  Object.keys(a).forEach(function (k) {
+    var v = a[k];
+    if (v == null || v === false) return;
+    if (k === 'text') e.textContent = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  });
+}
+function addKids(e, kids) {
+  kids.forEach(function (k) {
+    if (k == null || k === false) return;
+    if (Array.isArray(k)) addKids(e, k);
+    else e.appendChild(typeof k === 'object' ? k : document.createTextNode(String(k)));
+  });
+}
+function h(tag, attrs) { var e = document.createElement(tag); setAttrs(e, attrs); addKids(e, [].slice.call(arguments, 2)); return e; }
+function g(tag, attrs) { var e = document.createElementNS(NS, tag); setAttrs(e, attrs); addKids(e, [].slice.call(arguments, 2)); return e; }
+
+/* ---------- number formats ---------- */
+function fx(v, d) { return Math.abs(v).toFixed(d); }
+function sgn(v, d) { if (v == null || !isFinite(v)) return 'n/a'; d = d == null ? 2 : d; var a = fx(v, d); return (v < 0 && Number(a) !== 0 ? MINUS : (Number(a) === 0 ? '' : '+')) + a; }
+function money(v, d) { if (v == null || !isFinite(v)) return 'n/a'; d = d == null ? 2 : d; var a = fx(v, d); return (v < 0 && Number(a) !== 0 ? MINUS : (Number(a) === 0 ? '' : '+')) + '$' + num(Math.abs(v), d); }
+function usd(v, d) { if (v == null) return 'n/a'; return '$' + num(v, d || 0); }
+function pct(p, d) { return p == null ? 'n/a' : (100 * p).toFixed(d == null ? 1 : d) + '%'; }
+function num(v, d) { if (v == null) return 'n/a'; return Number(v).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+function range(o, f) { return (o && o.lo != null) ? f(o.lo) + ' to ' + f(o.hi) : 'no interval'; }
+function ticks(lo, hi, n) {
+  var span = hi - lo; if (!(span > 0)) return [lo];
+  var raw = span / Math.max(1, n), mag = Math.pow(10, Math.floor(Math.log10(raw))), norm = raw / mag;
+  var step = (norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10) * mag, out = [];
+  for (var v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : +v.toFixed(10));
+  return out;
+}
+function wrap2(s, n) {
+  s = String(s); if (s.length <= n) return [s];
+  var cut = s.lastIndexOf(' ', n); if (cut < n * 0.4) cut = n;
+  return [s.slice(0, cut), clip(s.slice(cut).trim(), n)];
+}
+function clip(s, n) { s = String(s); return s.length > n ? s.slice(0, Math.max(1, n - 1)) + '…' : s; }
+
+/* ---------- tooltip ---------- */
+var tip = document.getElementById('tip');
+function showTip(x, y, title, rows, note) {
+  tip.replaceChildren();
+  if (title) tip.appendChild(h('div', { class: 't', text: title }));
+  (rows || []).forEach(function (r) {
+    tip.appendChild(h('div', { class: 'r' }, r.color ? h('i', { style: 'background:' + r.color }) : null, h('b', { text: r.value }), h('span', { text: r.label })));
+  });
+  if (note) tip.appendChild(h('div', { class: 'd', text: note }));
+  tip.style.display = 'block';
+  var w = tip.offsetWidth, hh = tip.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+  var left = x + 14, top = y + 14;
+  if (left + w > vw - 8) left = Math.max(8, x - w - 14);
+  if (top + hh > vh - 8) top = Math.max(8, y - hh - 14);
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+function hover(node, make) {
+  node.addEventListener('pointermove', function (e) { var t = make(e); if (t) showTip(e.clientX, e.clientY, t.title, t.rows, t.note); });
+  node.addEventListener('pointerleave', hideTip);
+  node.addEventListener('focus', function () { var b = node.getBoundingClientRect(), t = make(null); if (t) showTip(b.left + b.width / 2, b.top + b.height / 2, t.title, t.rows, t.note); });
+  node.addEventListener('blur', hideTip);
+}
+
+/* ---------- layout pieces ---------- */
+var observers = [], uid = 0;
+function mount(el, draw) {
+  var last = 0;
+  function go() { var w = Math.floor(el.clientWidth); if (w > 0 && w !== last) { last = w; el.replaceChildren(); draw(el, w); } }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(go); ro.observe(el); observers.push(ro); }
+  requestAnimationFrame(go);
+}
+function table(headers, rows, leftCols) {
+  var t = h('table', { class: 'data' }), tr = h('tr');
+  headers.forEach(function (x, i) { tr.appendChild(h('th', { class: (leftCols && leftCols.indexOf(i) >= 0) ? 'l' : null, text: x })); });
+  t.appendChild(h('thead', null, tr));
+  var tb = h('tbody');
+  rows.forEach(function (r) {
+    var row = h('tr');
+    r.forEach(function (c, i) {
+      var td = h('td', { class: (leftCols && leftCols.indexOf(i) >= 0) ? 'l wraptext' : null });
+      if (c != null && typeof c === 'object') td.appendChild(c); else td.textContent = c == null ? '' : String(c);
+      row.appendChild(td);
+    });
+    tb.appendChild(row);
+  });
+  t.appendChild(tb);
+  return h('div', { class: 'tablewrap' }, t);
+}
+function card(o) {
+  var body = h('div', { class: 'body' }), tableBox = h('div', { class: 'body', hidden: true });
+  var btn = null, showing = false;
+  if (o.table) {
+    btn = h('button', { class: 'ghost', type: 'button', 'aria-pressed': 'false', text: 'Show table' });
+    btn.addEventListener('click', function () {
+      showing = !showing;
+      if (showing && !tableBox.firstChild) { var tv = o.table(); tv.classList.add('tall'); tableBox.appendChild(tv); }
+      tableBox.hidden = !showing; body.hidden = showing;
+      btn.textContent = showing ? 'Show chart' : 'Show table'; btn.setAttribute('aria-pressed', String(showing));
+    });
+  }
+  var c = h('div', { class: 'card' },
+    h('div', { class: 'head' }, h('div', { class: 'grow' }, h('h3', { text: o.title }), o.sub ? h('p', { class: 'sub', text: o.sub }) : null), btn),
+    body, tableBox, o.foot ? h('div', { class: 'foot', text: o.foot }) : null);
+  if (o.legend) body.appendChild(legend(o.legend));
+  if (o.draw) { var holder = h('div'); body.appendChild(holder); mount(holder, o.draw); }
+  if (o.content) addKids(body, [o.content]);
+  return c;
+}
+function legend(items) {
+  return h('div', { class: 'legend' }, items.map(function (it) {
+    return h('span', null, h('i', { class: it.kind || '', style: 'background:' + it.color + (it.opacity ? ';opacity:' + it.opacity : '') }), it.label);
+  }));
+}
+function tile(label, value, more) { return h('div', { class: 'tile' }, h('div', { class: 'label', text: label }), h('div', { class: 'value', text: value }), more ? h('div', { class: 'more', text: more }) : null); }
+function empty(text) { return h('div', { class: 'empty', text: text }); }
+function chip(kind, label) {
+  var col = kind === 'good' ? 'var(--good)' : kind === 'bad' ? 'var(--crit)' : 'var(--mid)';
+  var icon = g('svg', { width: 14, height: 14, viewBox: '0 0 14 14', 'aria-hidden': 'true' }, g('circle', { cx: 7, cy: 7, r: 6.5, style: 'fill:' + col }));
+  var mark = kind === 'good' ? 'M3.8 7.3l2.2 2.2 4.2-4.6' : kind === 'bad' ? 'M4.4 4.4l5.2 5.2M9.6 4.4l-5.2 5.2' : 'M4 7h6';
+  icon.appendChild(g('path', { d: mark, style: 'fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round' }));
+  return h('span', { class: 'chip' }, icon, label);
+}
+function verdictChip(text) {
+  var t = String(text || '');
+  if (/^supported|^as required|^held|^identical|^replayed/i.test(t)) return chip('good', t);
+  if (/contradicted|unexpected|broken/i.test(t)) return chip('bad', t);
+  return chip('neutral', t);
+}
+
+/* ---------- chart: percentile fan of the balance ---------- */
+function fanChart(el, w, sc) {
+  var p = sc.paths, H = 300, m = { l: 46, r: 92, t: 14, b: 36 };
+  var keys = ['p05', 'p25', 'p50', 'p75', 'p95'], series = {}, n = 0;
+  keys.forEach(function (k) { series[k] = [p.start].concat(p.bands[k]); });
+  while (n < series.p50.length && series.p50[n] != null) n++;
+  if (n < 2) { el.appendChild(empty('No wagers were placed in this condition, so there is no balance path to draw.')); return; }
+  var lo = Infinity, hi = -Infinity, i;
+  for (i = 0; i < n; i++) { lo = Math.min(lo, series.p05[i]); hi = Math.max(hi, series.p95[i]); }
+  lo = Math.floor((lo - 1) / 5) * 5; hi = Math.ceil((hi + 1) / 5) * 5;
+  var pw = w - m.l - m.r, ph = H - m.t - m.b, steps = series.p50.length - 1;
+  var X = function (i) { return m.l + pw * i / steps; }, Y = function (v) { return m.t + ph * (1 - (v - lo) / (hi - lo)); };
+  var svg = g('svg', { width: w, height: H, role: 'img', 'aria-label': 'Balance after each scored wager: median and percentile bands' });
+  ticks(lo, hi, 6).forEach(function (t) {
+    svg.appendChild(g('line', { class: 'gridline', x1: m.l, x2: m.l + pw, y1: Y(t), y2: Y(t) }));
+    svg.appendChild(g('text', { class: 'num', x: m.l - 8, y: Y(t) + 4, 'text-anchor': 'end', text: usd(t) }));
+  });
+  [0, 20, 40, 60, 80, 100].forEach(function (t) { if (t <= steps) svg.appendChild(g('text', { class: 'num', x: X(t), y: H - m.b + 16, 'text-anchor': 'middle', text: t })); });
+  svg.appendChild(g('text', { x: m.l + pw / 2, y: H - 4, 'text-anchor': 'middle', text: 'Scored $1 wagers' }));
+  function area(a, b) { var d = '', i; for (i = 0; i < n; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(series[b][i]).toFixed(1); for (i = n - 1; i >= 0; i--) d += 'L' + X(i).toFixed(1) + ' ' + Y(series[a][i]).toFixed(1); return d + 'Z'; }
+  svg.appendChild(g('path', { d: area('p05', 'p95'), style: 'fill:var(--s1);opacity:0.10' }));
+  svg.appendChild(g('path', { d: area('p25', 'p75'), style: 'fill:var(--s1);opacity:0.14' }));
+  var clipId = 'fanclip' + (++uid);
+  svg.appendChild(g('clipPath', { id: clipId }, g('rect', { x: m.l, y: m.t, width: pw, height: ph })));
+  var singles = g('g', { 'clip-path': 'url(#' + clipId + ')' });
+  (p.samples || []).forEach(function (row) {
+    var d = 'M' + X(0) + ' ' + Y(p.start), ok = false;
+    row.forEach(function (v, i) { if (v != null) { d += 'L' + X(i + 1).toFixed(1) + ' ' + Y(v).toFixed(1); ok = true; } });
+    if (ok) singles.appendChild(g('path', { d: d, style: 'fill:none;stroke:var(--deemph);stroke-width:1;stroke-linejoin:round' }));
+  });
+  svg.appendChild(singles);
+  svg.appendChild(g('line', { class: 'refline', x1: m.l, x2: m.l + pw, y1: Y(p.start), y2: Y(p.start) }));
+  var dm = ''; for (i = 0; i < n; i++) dm += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(series.p50[i]).toFixed(1);
+  svg.appendChild(g('path', { d: dm, style: 'fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round' }));
+  var e = n - 1, ends = [['p95', '95th pct '], ['p50', 'Median '], ['p05', '5th pct ']];
+  ends.forEach(function (k) { svg.appendChild(g('text', { class: k[0] === 'p50' ? 'strong num' : 'num', x: X(e) + 8, y: Y(series[k[0]][e]) + 4, text: k[1] + usd(series[k[0]][e], 0) })); });
+  var cross = g('line', { class: 'axisline', y1: m.t, y2: m.t + ph, style: 'display:none' }), dot = g('circle', { r: 4.5, style: 'fill:var(--s1);stroke:var(--surface);stroke-width:2;display:none' });
+  svg.appendChild(cross); svg.appendChild(dot);
+  var over = g('rect', { class: 'hit', x: m.l, y: m.t, width: pw, height: ph });
+  over.addEventListener('pointermove', function (ev) {
+    var b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((ev.clientX - b.left - m.l) / pw * steps)));
+    cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.style.display = '';
+    dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(series.p50[i])); dot.style.display = '';
+    showTip(ev.clientX, ev.clientY, i === 0 ? 'Start' : 'After ' + i + ' scored wagers', [
+      { label: '95th percentile', value: usd(series.p95[i], 1) }, { label: '75th percentile', value: usd(series.p75[i], 1) },
+      { label: 'Median', value: usd(series.p50[i], 1), color: 'var(--s1)' },
+      { label: '25th percentile', value: usd(series.p25[i], 1) }, { label: '5th percentile', value: usd(series.p05[i], 1) }]);
+  });
+  over.addEventListener('pointerleave', function () { cross.style.display = 'none'; dot.style.display = 'none'; hideTip(); });
+  svg.appendChild(over);
+  el.appendChild(svg);
+}
+
+/* ---------- chart: histogram (one hue; magnitude only) ---------- */
+function histogram(el, w, o) {
+  var counts = o.hist.counts, lo = o.hist.lo, bw = o.hist.width, total = counts.reduce(function (a, b) { return a + b; }, 0);
+  if (!total) { el.appendChild(empty('No sessions to show.')); return; }
+  var H = 250, m = { l: 44, r: 14, t: 30, b: 36 }, pw = w - m.l - m.r, ph = H - m.t - m.b, nb = counts.length;
+  var maxShare = Math.max.apply(null, counts) / total, yt = ticks(0, maxShare * 100, 4), ymax = Math.max(yt[yt.length - 1], maxShare * 100) || 1;
+  var slot = pw / nb, gap = slot >= 5 ? 2 : 1, barW = Math.max(1, slot - gap);
+  var X = function (v) { return m.l + pw * (v - lo) / (bw * nb); }, Y = function (s) { return m.t + ph * (1 - s / ymax); };
+  var svg = g('svg', { width: w, height: H, role: 'img', 'aria-label': o.aria });
+  yt.forEach(function (t) {
+    svg.appendChild(g('line', { class: 'gridline', x1: m.l, x2: m.l + pw, y1: Y(t), y2: Y(t) }));
+    svg.appendChild(g('text', { class: 'num', x: m.l - 8, y: Y(t) + 4, 'text-anchor': 'end', text: t + '%' }));
+  });
+  ticks(lo, lo + bw * nb, Math.max(3, Math.floor(pw / 70))).forEach(function (t) { svg.appendChild(g('text', { class: 'num', x: X(t), y: H - m.b + 16, 'text-anchor': 'middle', text: o.tick(t) })); });
+  svg.appendChild(g('text', { x: m.l + pw / 2, y: H - 4, 'text-anchor': 'middle', text: o.xlabel }));
+  var r = Math.min(4, barW / 2);
+  counts.forEach(function (c, i) {
+    if (!c) return;
+    var x = m.l + slot * i + (slot - barW) / 2, y = Y(100 * c / total), hgt = m.t + ph - y, rr = Math.min(r, hgt);
+    svg.appendChild(g('path', { d: 'M' + x + ' ' + (m.t + ph) + 'V' + (y + rr) + 'Q' + x + ' ' + y + ' ' + (x + rr) + ' ' + y + 'H' + (x + barW - rr) + 'Q' + (x + barW) + ' ' + y + ' ' + (x + barW) + ' ' + (y + rr) + 'V' + (m.t + ph) + 'Z', style: 'fill:var(--s1)' }));
+  });
+  svg.appendChild(g('line', { class: 'axisline', x1: m.l, x2: m.l + pw, y1: m.t + ph, y2: m.t + ph }));
+  var live = (o.refs || []).filter(function (rf) { return rf.value != null; });
+  var close = live.length === 2 && Math.abs(X(live[0].value) - X(live[1].value)) < 120;
+  live.forEach(function (rf, k) {
+    var x = Math.max(m.l, Math.min(m.l + pw, X(rf.value))), right = x > m.l + pw * 0.62;
+    if (close) right = rf.value === Math.min(live[0].value, live[1].value);
+    svg.appendChild(g('line', { class: 'refline', x1: x, x2: x, y1: m.t - 14 + 13 * k, y2: m.t + ph }));
+    svg.appendChild(g('text', { x: x + (right ? -6 : 6), y: m.t - 18 + 13 * k + 9, 'text-anchor': right ? 'end' : 'start', text: rf.label }));
+  });
+  counts.forEach(function (c, i) {
+    var a = lo + bw * i, b = a + bw;
+    var hit = g('rect', { class: 'hit rowhit', x: m.l + slot * i, y: m.t, width: slot, height: ph, tabindex: c ? 0 : null, 'aria-label': o.bin(a, b, i, nb) + ': ' + pct(c / total, 2) + ' of sessions' });
+    hover(hit, function () { return { title: o.bin(a, b, i, nb), rows: [{ label: 'of sessions', value: pct(c / total, 2), color: 'var(--s1)' }, { label: 'sessions', value: num(c) }] }; });
+    svg.appendChild(hit);
+  });
+  el.appendChild(svg);
+}
+function histTable(o) {
+  var c = o.hist.counts, total = c.reduce(function (a, b) { return a + b; }, 0), rows = [];
+  c.forEach(function (v, i) { if (v) rows.push([o.bin(o.hist.lo + o.hist.width * i, o.hist.lo + o.hist.width * (i + 1), i, c.length), num(v), pct(v / total, 2)]); });
+  return table([o.xlabel, 'Sessions', 'Share'], rows, [0]);
+}
+
+/* ---------- chart: rows of estimates with 95% intervals, one or more panels ---------- */
+function forest(el, w, o) {
+  var rows = o.rows, panels = o.panels, narrow = w < 720 && panels.length > 1;
+  if (narrow) { panels.forEach(function (p) { var d = h('div', { style: 'margin-bottom:10px' }); el.appendChild(d); forestDraw(d, w, o, [p]); }); return; }
+  forestDraw(el, w, o, panels);
+}
+function forestDraw(el, w, o, panels) {
+  var rows = o.rows, labelW = Math.min(o.labelW || 230, Math.max(120, w * (panels.length > 1 ? 0.3 : 0.46))), gapP = 22, valW = 58;
+  var maxChars = Math.floor((labelW - 14) / 6.3);
+  var twoLines = rows.some(function (r) { return !r.header && String(r.label).length > maxChars; });
+  var rowH = twoLines ? 34 : 26, top = 44, bottom = 30, H = top + rows.length * rowH + bottom;
+  var pw = (w - labelW - gapP * (panels.length - 1) - 4) / panels.length;
+  var svg = g('svg', { width: w, height: H, role: 'img', 'aria-label': o.aria });
+  // vertical rules are broken at group headings so a heading never sits on a line
+  var runs = [], open = null;
+  rows.forEach(function (r, i) { if (r.header) { open = null; return; } if (!open) { open = [top + i * rowH, 0]; runs.push(open); } open[1] = top + (i + 1) * rowH; });
+  function rule(cls, x) { runs.forEach(function (q) { svg.appendChild(g('line', { class: cls, x1: x, x2: x, y1: q[0], y2: q[1] })); }); }
+  rows.forEach(function (r, i) {
+    var y = top + i * rowH;
+    if (r.header) { svg.appendChild(g('text', { class: 'strong', x: 0, y: y + rowH - 8, text: r.header })); return; }
+    if (r.key != null && r.key === o.selected) svg.appendChild(g('rect', { x: -6, y: y + 1, width: w + 6, height: rowH - 2, rx: 5, style: 'fill:var(--wash)' }));
+    var lines = wrap2(r.label, maxChars), cls = r.key != null && r.key === o.selected ? 'strong' : null;
+    lines.forEach(function (line, li) {
+      var t = g('text', { class: cls, x: 8, y: y + rowH / 2 + 4 + (lines.length === 2 ? (li ? 7 : -6) : 0), text: line });
+      t.appendChild(g('title', { text: r.label })); svg.appendChild(t);
+    });
+  });
+  panels.forEach(function (p, pi) {
+    var x0 = labelW + pi * (pw + gapP), plotW = pw - valW, lo = Infinity, hi = -Infinity;
+    rows.forEach(function (r) { if (r.header) return; var v = p.get(r); if (!v || v.est == null) return; lo = Math.min(lo, v.lo != null ? v.lo : v.est); hi = Math.max(hi, v.hi != null ? v.hi : v.est); });
+    if (p.ref != null) { lo = Math.min(lo, p.ref); hi = Math.max(hi, p.ref); }
+    if (!isFinite(lo)) { lo = 0; hi = 1; }
+    var pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    var tk = ticks(lo, hi, Math.max(2, Math.floor(plotW / 62)));
+    var X = function (v) { return x0 + plotW * (v - lo) / (hi - lo); };
+    svg.appendChild(g('text', { class: 'strong', x: x0, y: 14, text: clip(p.title, Math.floor(pw / 6.6)) }));
+    if (p.sub) svg.appendChild(g('text', { x: x0, y: 29, text: clip(p.sub, Math.floor(pw / 5.9)) }));
+    tk.forEach(function (t) {
+      rule('gridline', X(t));
+      svg.appendChild(g('text', { class: 'num', x: X(t), y: H - bottom + 16, 'text-anchor': 'middle', text: p.tick(t) }));
+    });
+    if (p.ref != null) rule('refline', X(p.ref));
+    rows.forEach(function (r, i) {
+      if (r.header) return;
+      var y = top + i * rowH + rowH / 2, v = p.get(r), col = r.color || 'var(--s1)';
+      if (!v || v.est == null) { svg.appendChild(g('text', { x: x0 + pw, y: y + 4, 'text-anchor': 'end', text: r.none || 'not available' })); }
+      else {
+        if (v.lo != null) svg.appendChild(g('line', { x1: X(v.lo), x2: X(v.hi), y1: y, y2: y, style: 'stroke:' + col + ';stroke-width:2;stroke-linecap:round' }));
+        svg.appendChild(g('circle', { cx: X(v.est), cy: y, r: 4.5, style: 'fill:' + col + ';stroke:var(--surface);stroke-width:2' }));
+        svg.appendChild(g('text', { class: 'num', x: x0 + pw, y: y + 4, 'text-anchor': 'end', text: p.fmt(v.est) }));
+      }
+      var hit = g('rect', { class: 'hit rowhit', x: x0 - 6, y: y - rowH / 2 + 1, width: pw + 8, height: rowH - 2, rx: 5, tabindex: 0,
+        'aria-label': r.label + ', ' + p.title + ': ' + (v && v.est != null ? p.fmt(v.est) + ', 95% interval ' + range(v, p.fmt) : 'not available'), style: o.onSelect && r.key != null ? 'cursor:pointer' : null });
+      hover(hit, function () {
+        return { title: r.label, rows: v && v.est != null ? [{ label: p.title, value: p.fmt(v.est), color: col }, { label: '95% interval', value: range(v, p.fmt) }] : [{ label: p.title, value: r.none || 'not available' }], note: r.note };
+      });
+      if (o.onSelect && r.key != null) {
+        hit.addEventListener('click', function () { o.onSelect(r.key); });
+        hit.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); o.onSelect(r.key); } });
+      }
+      svg.appendChild(hit);
+    });
+  });
+  el.appendChild(svg);
+}
+function forestTable(o) {
+  var head = [o.rowTitle || 'Row'], rows = [];
+  o.panels.forEach(function (p) { head.push(p.title); head.push('95% interval'); });
+  o.rows.forEach(function (r) {
+    if (r.header) return;
+    var line = [r.label];
+    o.panels.forEach(function (p) { var v = p.get(r); line.push(v && v.est != null ? p.fmt(v.est) : (r.none || 'n/a')); line.push(v && v.lo != null ? range(v, p.fmt) : ''); });
+    rows.push(line);
+  });
+  return table(head, rows, [0]);
+}
+
+/* ---------- chart: lines over an ordered index ---------- */
+function lineChart(el, w, o) {
+  var H = 280, m = { l: 54, r: 96, t: 14, b: 36 }, pw = w - m.l - m.r, ph = H - m.t - m.b;
+  var n = Math.max.apply(null, o.series.map(function (s) { return s.values.length; })), lo = Infinity, hi = -Infinity;
+  if (n < 2) { el.appendChild(empty('Not enough points to draw.')); return; }
+  o.series.forEach(function (s) { s.values.forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }); });
+  if (o.ref != null) { lo = Math.min(lo, o.ref); hi = Math.max(hi, o.ref); }
+  var pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  var X = function (i) { return m.l + pw * i / (n - 1); }, Y = function (v) { return m.t + ph * (1 - (v - lo) / (hi - lo)); };
+  var svg = g('svg', { width: w, height: H, role: 'img', 'aria-label': o.aria });
+  ticks(lo, hi, 5).forEach(function (t) {
+    svg.appendChild(g('line', { class: 'gridline', x1: m.l, x2: m.l + pw, y1: Y(t), y2: Y(t) }));
+    svg.appendChild(g('text', { class: 'num', x: m.l - 8, y: Y(t) + 4, 'text-anchor': 'end', text: o.yfmt(t) }));
+  });
+  ticks(0, n - 1, Math.max(3, Math.floor(pw / 80))).forEach(function (t) { if (t === Math.round(t)) svg.appendChild(g('text', { class: 'num', x: X(t), y: H - m.b + 16, 'text-anchor': 'middle', text: num(t + (o.xoffset || 0)) })); });
+  svg.appendChild(g('text', { x: m.l + pw / 2, y: H - 4, 'text-anchor': 'middle', text: o.xlabel }));
+  if (o.ref != null) {
+    svg.appendChild(g('line', { class: 'refline', x1: m.l, x2: m.l + pw, y1: Y(o.ref), y2: Y(o.ref) }));
+  }
+  var endsY = [];
+  o.series.forEach(function (s) {
+    var d = ''; s.values.forEach(function (v, i) { d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); });
+    svg.appendChild(g('path', { d: d, style: 'fill:none;stroke:' + s.color + ';stroke-width:2;stroke-linejoin:round;stroke-linecap:round' }));
+    var e = s.values.length - 1;
+    svg.appendChild(g('circle', { cx: X(e), cy: Y(s.values[e]), r: 4.5, style: 'fill:' + s.color + ';stroke:var(--surface);stroke-width:2' }));
+    endsY.push(Y(s.values[e]));
+  });
+  var apart = endsY.length < 2 || Math.abs(endsY[0] - endsY[1]) >= 15;
+  if (apart) o.series.forEach(function (s) { var e = s.values.length - 1; if (e >= (n - 1) * 0.8) svg.appendChild(g('text', { class: 'strong num', x: X(e) + 9, y: Y(s.values[e]) + 4, text: o.yfmt(s.values[e]) })); });
+  var cross = g('line', { class: 'axisline', y1: m.t, y2: m.t + ph, style: 'display:none' }); svg.appendChild(cross);
+  var over = g('rect', { class: 'hit', x: m.l, y: m.t, width: pw, height: ph });
+  over.addEventListener('pointermove', function (ev) {
+    var b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((ev.clientX - b.left - m.l) / pw * (n - 1))));
+    cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.style.display = '';
+    showTip(ev.clientX, ev.clientY, o.xtip(i), o.series.filter(function (s) { return i < s.values.length; }).map(function (s) { return { label: s.name, value: o.yfmt(s.values[i]), color: s.color }; }));
+  });
+  over.addEventListener('pointerleave', function () { cross.style.display = 'none'; hideTip(); });
+  svg.appendChild(over);
+  el.appendChild(svg);
+}
+
+/* ---------- chart: calibration (model probability against observed frequency) ---------- */
+function calibration(el, w, series) {
+  var H = 300, m = { l: 50, r: 16, t: 14, b: 38 }, pw = w - m.l - m.r, ph = H - m.t - m.b, pts = [];
+  series.forEach(function (s) { s.bins.forEach(function (b) { if (b.rounds >= 50 && b.observed.p != null) pts.push({ s: s, x: b.mean_model_probability, y: b.observed.p, lo: b.observed.lo, hi: b.observed.hi, n: b.rounds }); }); });
+  if (!pts.length) { el.appendChild(empty('Too few rounds in every probability band to draw this.')); return; }
+  var lo = Math.min.apply(null, pts.map(function (p) { return Math.min(p.x, p.lo); })), hi = Math.max.apply(null, pts.map(function (p) { return Math.max(p.x, p.hi); }));
+  lo = Math.max(0, Math.floor((lo - 0.01) * 50) / 50); hi = Math.min(1, Math.ceil((hi + 0.01) * 50) / 50);
+  var X = function (v) { return m.l + pw * (v - lo) / (hi - lo); }, Y = function (v) { return m.t + ph * (1 - (v - lo) / (hi - lo)); };
+  var svg = g('svg', { width: w, height: H, role: 'img', 'aria-label': 'Observed frequency of a ten-value card or ace against the probability the count model gave' });
+  ticks(lo, hi, 5).forEach(function (t) {
+    svg.appendChild(g('line', { class: 'gridline', x1: m.l, x2: m.l + pw, y1: Y(t), y2: Y(t) }));
+    svg.appendChild(g('text', { class: 'num', x: m.l - 8, y: Y(t) + 4, 'text-anchor': 'end', text: pct(t, 0) }));
+    svg.appendChild(g('text', { class: 'num', x: X(t), y: H - m.b + 16, 'text-anchor': 'middle', text: pct(t, 0) }));
+  });
+  svg.appendChild(g('text', { x: m.l + pw / 2, y: H - 4, 'text-anchor': 'middle', text: 'Probability given by the count model before the round' }));
+  svg.appendChild(g('line', { class: 'refline', x1: X(lo), y1: Y(lo), x2: X(hi), y2: Y(hi) }));
+  svg.appendChild(g('text', { x: X(hi) - 6, y: Y(hi) + 16, 'text-anchor': 'end', text: 'Observed = predicted' }));
+  pts.forEach(function (p, i) {
+    var off = (series.indexOf(p.s) - (series.length - 1) / 2) * 7, cx = X(p.x) + off;
+    svg.appendChild(g('line', { x1: cx, x2: cx, y1: Y(p.lo), y2: Y(p.hi), style: 'stroke:' + p.s.color + ';stroke-width:2;stroke-linecap:round' }));
+    svg.appendChild(g('circle', { cx: cx, cy: Y(p.y), r: 4.5, style: 'fill:' + p.s.color + ';stroke:var(--surface);stroke-width:2' }));
+    var hit = g('circle', { class: 'hit', cx: cx, cy: Y(p.y), r: 13, tabindex: 0, 'aria-label': p.s.name + ': model ' + pct(p.x, 1) + ', observed ' + pct(p.y, 1) });
+    hover(hit, function () { return { title: p.s.name, rows: [{ label: 'observed', value: pct(p.y, 1), color: p.s.color }, { label: '95% interval', value: pct(p.lo, 1) + ' to ' + pct(p.hi, 1) }, { label: 'model said', value: pct(p.x, 1) }, { label: 'rounds', value: num(p.n) }] }; });
+    svg.appendChild(hit);
+  });
+  el.appendChild(svg);
+}
+
+/* ---------- state and filters ---------- */
+var state = { cond: 'baseline', rec: 'table_3seats' };
+var scenarios = D.stress ? D.stress.scenarios : [];
+var profiles = D.holdout ? D.holdout.synthetic_recordings.profiles : [];
+function scenario() { return scenarios.filter(function (s) { return s.key === state.cond; })[0] || scenarios[0]; }
+function profile() { return profiles.filter(function (p) { return p.profile === state.rec; })[0] || profiles[0]; }
+function setCond(key) { state.cond = key; var s = document.getElementById('condSel'); if (s) s.value = key; render(); }
+
+function buildFilters() {
+  var box = document.getElementById('filters');
+  if (scenarios.length) {
+    var sel = h('select', { id: 'condSel' }), groups = [['baseline', 'Reference'], ['single', 'One change at a time'], ['combination', 'Combined changes (assumed)']];
+    groups.forEach(function (gr) {
+      var og = h('optgroup', { label: gr[1] });
+      scenarios.forEach(function (s) { if (s.group === gr[0]) og.appendChild(h('option', { value: s.key, text: s.label })); });
+      sel.appendChild(og);
+    });
+    sel.value = state.cond;
+    sel.addEventListener('change', function () { state.cond = sel.value; render(); });
+    box.appendChild(h('label', null, 'Simulated condition', sel));
+  }
+  if (profiles.length) {
+    var sel2 = h('select', { id: 'recSel' });
+    profiles.forEach(function (p) { sel2.appendChild(h('option', { value: p.profile, text: p.label })); });
+    sel2.value = state.rec;
+    sel2.addEventListener('change', function () { state.rec = sel2.value; render(); });
+    box.appendChild(h('label', null, 'Synthetic recording type', sel2));
+  }
+}
+
+/* ---------- sections ---------- */
+function section(id, title, lead) {
+  var body = h('div', { class: 'stack' }), s = h('section', { id: id }, h('h2', { text: title }), lead ? h('p', { class: 'lead', text: lead }) : null, body);
+  for (var i = 3; i < arguments.length; i++) if (arguments[i]) addKids(body, [arguments[i]]);
+  return s;
+}
+function secNotice() {
+  var ev = D.evidence || {}, box = h('div', { class: 'notice' },
+    h('strong', { text: 'Pretend money, simulated cards. ' }),
+    'Every number on this page comes from a simulator or from recordings labelled synthetic. Nothing here measures a real table, and nothing here is an available opportunity.');
+  if (ev.headline && ev.headline.length) box.appendChild(h('ul', null, ev.headline.map(function (t) { return h('li', { text: t }); })));
+  var fast = (D.files || []).filter(function (f) { return f.mode === 'fast'; }), stale = (D.files || []).filter(function (f) { return f.same_code === false; });
+  if (fast.length) box.appendChild(h('div', { class: 'd', style: 'margin-top:8px', text: 'Quick runs in use for: ' + fast.map(function (f) { return f.name; }).join(', ') + '. Quick runs are small; run the full-size commands before reading anything into them.' }));
+  if (stale.length) box.appendChild(h('div', { style: 'margin-top:8px', text: 'Produced by an earlier version of the code: ' + stale.map(function (f) { return f.name; }).join(', ') + '. Re-run them to bring them up to date.' }));
+  return box;
+}
+function secOverview() {
+  var sc = scenario();
+  if (!sc) return section('overview', 'Selected condition', null, empty('No stress-test results found. Run: python -m bjlab stress --full'));
+  var noBets = sc.never_bet >= 0.999;
+  var tiles = h('div', { class: 'grid tiles' },
+    tile('Average net per session', money(sc.net.est), '95% interval ' + range(sc.net, money)),
+    tile('Sessions that finish ahead', pct(sc.ahead.est), 'behind ' + pct(sc.behind.est) + ', level ' + pct(sc.tied.est)),
+    tile('Rounds watched per session', num(sc.observed.est), 'median ' + num(sc.observed.median) + ', 95th percentile ' + num(sc.observed.p95)),
+    tile('Net per 100 rounds watched', sc.per100r.est == null ? 'n/a' : money(sc.per100r.est, 3), sc.per100r.est == null ? 'no wagers placed' : '95% interval ' + range(sc.per100r, function (v) { return money(v, 3); })),
+    tile('Typical largest drop', noBets ? 'n/a' : usd(sc.dd.median, 2), noBets ? 'no wagers placed' : 'median; 1 session in 20 drops ' + usd(sc.dd.p95, 2) + ' or more'),
+    tile('Sessions cut short', pct(sc.incomplete, 2), 'never placed a wager: ' + pct(sc.never_bet, 2)));
+  var lead = sc.description + ' ' + num(sc.sessions) + ' simulated sessions; each starts with $100 and stops after ' + '100 scored $1 wagers' + (sc.limit ? ' or ' + num(sc.limit) + ' rounds watched' : '') + '.';
+  return section('overview', 'Selected condition: ' + sc.label, lead, tiles);
+}
+function secBankroll() {
+  var sc = scenario(); if (!sc) return null;
+  var shares = [['Behind', sc.behind.est, 'var(--neg)'], ['Level', sc.tied.est, 'var(--mid)'], ['Ahead', sc.ahead.est, 'var(--s1)']];
+  var seg = h('div', { class: 'segbar', role: 'img', 'aria-label': 'Sessions behind ' + pct(sc.behind.est) + ', level ' + pct(sc.tied.est) + ', ahead ' + pct(sc.ahead.est) });
+  shares.forEach(function (s) {
+    if (!s[1]) return;
+    var d = h('div', { style: 'flex:' + s[1] + ' 1 0;background:' + s[2], tabindex: 0, text: s[1] >= 0.08 ? pct(s[1]) : '' });
+    hover(d, function () { return { title: s[0], rows: [{ label: 'of sessions', value: pct(s[1], 2), color: s[2] }] }; });
+    seg.appendChild(d);
+  });
+  var netHist = { hist: sc.hist_net, aria: 'Histogram of the net result per session', xlabel: 'Net result of the session', tick: function (t) { return money(t, 0); },
+    bin: function (a, b, i, n) { return i === 0 ? money(b, 0) + ' or worse' : i === n - 1 ? money(a, 0) + ' or better' : money(a, 0) + ' to just under ' + money(b, 0); },
+    refs: [{ value: 0, label: 'Break-even' }, { value: sc.net.est, label: 'Average ' + money(sc.net.est) }] };
+  var fan = sc.paths ? card({
+    title: 'Balance during a session', sub: 'Pretend balance after each scored wager, across a sample of ' + num(sc.paths.n) + ' sessions.',
+    legend: [{ kind: 'line', color: 'var(--s1)', label: 'Median session' }, { color: 'var(--s1)', opacity: 0.3, label: 'Middle half of sessions' }, { color: 'var(--s1)', opacity: 0.13, label: 'Middle 90%' }, { kind: 'line', color: 'var(--deemph)', label: 'Five single sessions' }, { kind: 'dash', color: 'var(--text2)', label: 'Starting balance ' + usd(sc.paths.start) }],
+    draw: function (el, w) { fanChart(el, w, sc); },
+    table: function () {
+      var rows = []; for (var i = 9; i < sc.paths.bands.p50.length; i += 10) rows.push([i + 1].concat(['p05', 'p25', 'p50', 'p75', 'p95'].map(function (k) { return sc.paths.bands[k][i] == null ? 'n/a' : usd(sc.paths.bands[k][i], 1); })));
+      return table(['After wager', '5th pct', '25th pct', 'Median', '75th pct', '95th pct'], rows);
+    },
+    foot: 'The average moves by cents while single sessions swing by tens of dollars.'
+  }) : card({ title: 'Balance during a session', content: empty('No balance paths were stored for this condition.') });
+  var dist = card({
+    title: 'Where sessions finish', sub: 'Share of sessions by final net result, in $1 bands.',
+    content: [seg, legend([{ color: 'var(--neg)', label: 'Behind' }, { color: 'var(--mid)', label: 'Level' }, { color: 'var(--s1)', label: 'Ahead' }]), (function () { var d = h('div', { style: 'margin-top:10px' }); mount(d, function (el, w) { histogram(el, w, netHist); }); return d; })()],
+    table: function () { return histTable(netHist); },
+    foot: 'Lowest 5% of sessions: ' + money(sc.net.p05) + ' or worse. Highest 5%: ' + money(sc.net.p95) + ' or better.'
+  });
+  dist.querySelector('.legend').style.marginTop = '8px';
+  return section('bankroll', 'Simulated bankroll', 'How a pretend $100 moves over one session in the selected condition. These are simulated sessions, not a forecast.', h('div', { class: 'grid two' }, fan, dist));
+}
+function secDrawdown() {
+  var sc = scenario(); if (!sc) return null;
+  var ddHist = { hist: sc.hist_dd, aria: 'Histogram of the largest peak-to-low drop per session', xlabel: 'Largest drop from a peak during the session', tick: function (t) { return usd(t); },
+    bin: function (a, b, i, n) { return i === n - 1 ? usd(a) + ' or more' : usd(a) + ' to just under ' + usd(b); },
+    refs: [{ value: sc.dd.median, label: 'Median ' + usd(sc.dd.median, 2) }, { value: sc.dd.p95, label: '95th pct ' + usd(sc.dd.p95, 2) }] };
+  var obHist = { hist: sc.hist_obs, aria: 'Histogram of rounds watched per session', xlabel: 'Rounds watched in the session', tick: function (t) { return num(t); },
+    bin: function (a, b, i, n) { return i === n - 1 ? num(a) + ' or more rounds' : num(a) + ' to ' + num(b - 1) + ' rounds'; },
+    refs: [{ value: sc.observed.est, label: 'Average ' + num(sc.observed.est) }] };
+  var a = card({ title: 'Drawdowns', sub: 'Largest fall from a running peak within a session.', draw: function (el, w) { histogram(el, w, ddHist); }, table: function () { return histTable(ddHist); },
+    foot: '1 session in 100 drops ' + usd(sc.dd.p99, 2) + ' or more. Lowest balance reached, median session: ' + usd(sc.lowest.p50, 2) + '; worst 1%: ' + usd(sc.lowest.p01, 2) + ' or lower.' });
+  var b = card({ title: 'How long a session takes', sub: 'Rounds watched before the 100th scored wager' + (sc.limit ? ' (sessions stop at ' + num(sc.limit) + ' rounds).' : '.'), draw: function (el, w) { histogram(el, w, obHist); }, table: function () { return histTable(obHist); },
+    foot: 'A wager was placed on ' + (sc.scored && sc.observed.est ? pct(sc.scored / sc.observed.est) : 'n/a') + ' of rounds watched. Total staked per session, doubles and splits included: ' + usd(sc.wagered, 2) + '.' });
+  return section('drawdowns', 'Drawdowns and time', 'Risk and waiting time are separate outcomes from the average result, so they get their own charts.', h('div', { class: 'grid two' }, a, b));
+}
+function secConfidence() {
+  if (!scenarios.length) return null;
+  var rows = [], names = { baseline: 'Reference', single: 'One change at a time', combination: 'Combined changes (assumed, not measured)' };
+  ['baseline', 'single', 'combination'].forEach(function (gk) {
+    rows.push({ header: names[gk] });
+    scenarios.forEach(function (s) { if (s.group === gk) rows.push({ key: s.key, label: s.label, note: s.description, sc: s, none: 'never bets' }); });
+  });
+  var o = {
+    rows: rows, selected: state.cond, onSelect: setCond, rowTitle: 'Condition', labelW: 250,
+    aria: 'Average net, share of sessions ahead and rounds watched for every simulated condition, with 95% intervals',
+    panels: [
+      { title: 'Average net per session', sub: 'dollars, 100 scored $1 wagers', ref: 0, get: function (r) { return r.sc.never_bet >= 0.999 ? null : r.sc.net; }, fmt: function (v) { return money(v); }, tick: function (t) { return sgn(t, 1); } },
+      { title: 'Sessions that finish ahead', sub: 'share of sessions', ref: 0.5, get: function (r) { return r.sc.never_bet >= 0.999 ? null : r.sc.ahead; }, fmt: function (v) { return pct(v); }, tick: function (t) { return pct(t, 0); } },
+      { title: 'Rounds watched per session', sub: 'average; limit ' + num(D.stress.limit), get: function (r) { return r.sc.observed; }, fmt: function (v) { return num(v); }, tick: function (t) { return num(t); } }
+    ]
+  };
+  var c = card({ title: 'Every condition, three outcomes kept apart', sub: num(D.stress.sessions) + ' sessions per condition, seed ' + D.stress.seed + '. Dots are estimates, bars are 95% intervals. Click a row to select it.',
+    draw: function (el, w) { forest(el, w, o); }, table: function () { return forestTable(o); },
+    foot: 'Dashed lines mark break-even ($0) and one half. An interval that crosses the dashed line does not separate the result from it.' });
+  var sc = scenario(), extra = null;
+  if (sc && (sc.vs_control || sc.window || sc.vs_baseline)) {
+    var prow = [];
+    if (sc.vs_control) prow.push({ label: 'Selected rounds minus shuffled control', v: sc.vs_control, note: 'Same number of wagers on freshly shuffled hands, no selection.' });
+    if (sc.window) prow.push({ label: 'First ' + sc.window.rounds + ' rounds: selecting minus playing every round', v: sc.window.diff, note: 'Equal watching time. Selecting places about ' + num(sc.window.selected.wagers, 1) + ' wagers in that time.' });
+    if (sc.cost_6to5) prow.push({ label: 'Cost of 6 to 5 naturals on the same rounds', v: { est: -sc.cost_6to5.est, lo: -sc.cost_6to5.hi, hi: -sc.cost_6to5.lo }, note: '$0.30 less on each winning natural.' });
+    if (sc.vs_baseline) prow.push({ label: 'This condition minus the reference model', v: sc.vs_baseline, note: 'Same master seed and session numbers on both sides.' });
+    var po = { rows: prow, rowTitle: 'Comparison', labelW: 330, aria: 'Paired differences for the selected condition',
+      panels: [{ title: 'Paired difference in net per session', sub: 'dollars', ref: 0, get: function (r) { return r.v; }, fmt: function (v) { return money(v); }, tick: function (t) { return sgn(t, 1); } }] };
+    extra = card({ title: 'Paired comparisons for the selected condition', sub: 'Each row compares two strategies session by session, which removes most of the noise.', draw: function (el, w) { forest(el, w, po); }, table: function () { return forestTable(po); } });
+  }
+  return section('confidence', 'Statistical confidence', 'Intervals come from independent sessions. Rounds inside a shoe are not independent and are never counted as if they were.', c, extra ? h('div', null, extra) : null);
+}
+function secReproduction() {
+  var r = D.reproduction;
+  if (!r) return section('reproduction', 'Reproduction of the frozen experiment', null, empty('No reproduction results found. Run: python -m bjlab reproduce --full --rerun-frozen'));
+  var sh = r.shared, ind = r.independent, t = D.tests;
+  var tiles = h('div', { class: 'grid tiles' },
+    tile('Frozen program against the brief', r.all_match_brief ? 'Matches' : 'Differs', 'source file ' + (r.frozen_unmodified ? 'unmodified' : 'MODIFIED') + '; re-run here: ' + r.rerun),
+    tile('Same cards, independent engine', sh.status === 'unverified' ? 'Unverified' : sh.rows_identical + ' of ' + sh.rows_compared, sh.status === 'unverified' ? String(sh.reason || '') : 'output rows identical over ' + num(sh.sessions) + ' sessions'),
+    tile('Fresh random numbers', ind.consistent ? 'Consistent' : 'Inconsistent', 'largest gap ' + ind.largest_abs_z + ' standard errors over ' + ind.comparisons + ' comparisons'),
+    tile('Automated tests', t ? num(t.passed) + ' passed' : 'Not run', t ? num(t.failed) + ' failed, ' + num(t.skipped) + ' skipped (' + t.mode + ' suite)' : 'Run: python -m bjlab test'));
+  var rows = r.models.map(function (m) {
+    return [m.name, usd(m.brief.mean, 4), usd(m.frozen.mean, 4), usd(m.mine.mean, 4) + ' (' + usd(m.mine.lo, 2) + ' to ' + usd(m.mine.hi, 2) + ')', sgn(m.diff.z, 2), m.brief.ahead.toFixed(2) + '% / ' + m.ahead.toFixed(2) + '%', m.brief.behind.toFixed(2) + '% / ' + m.behind.toFixed(2) + '%', m.brief.low.toFixed(2) + '% / ' + m.low.toFixed(2) + '%'];
+  });
+  var tab = card({ title: 'Benchmark table', sub: 'Mean final balance from a $100 start. "Independent" is this project’s own engine on its own random numbers (' + num(ind.sessions) + ' sessions, seed ' + ind.seed + '). Shares are shown as brief / independent.',
+    content: table(['Model', 'Brief', 'Frozen program', 'Independent (95% interval)', 'Gap (std. errors)', 'Ahead', 'Behind', '$90 or less'], rows, [0]),
+    foot: 'Rounds watched per session: frozen program ' + num(r.observed_frozen, 2) + ', independent engine ' + num(ind.observed.mine, 2) + '.' });
+  var names = { selected_minus_shuffled_control: 'Selected rounds minus shuffled control', selected_minus_first_100_rounds: 'Selected rounds minus first 100 rounds', first_100_rounds_minus_shuffled_control: 'First 100 rounds minus shuffled control (expected: no difference)', cost_of_six_to_five: '3 to 2 minus 6 to 5 on the same rounds' };
+  var prow = Object.keys(names).filter(function (k) { return r.paired[k]; }).map(function (k) { return { label: names[k], v: r.paired[k] }; });
+  var po = { rows: prow, rowTitle: 'Comparison', labelW: 360, aria: 'Paired differences in the reference model',
+    panels: [{ title: 'Paired difference in net per session', sub: 'dollars, independent engine', ref: 0, get: function (x) { return x.v; }, fmt: function (v) { return money(v); }, tick: function (t) { return sgn(t, 1); } }] };
+  var drow = r.models.map(function (m) { return { label: m.name, v: m.diff }; });
+  var dobj = { rows: drow, rowTitle: 'Model', labelW: 330, aria: 'Independent engine minus frozen program, mean final balance',
+    panels: [{ title: 'Independent engine minus frozen program', sub: 'dollars of mean final balance', ref: 0, get: function (x) { return x.v; }, fmt: function (v) { return money(v, 3); }, tick: function (t) { return sgn(t, 2); } }] };
+  return section('reproduction', 'Reproduction of the frozen experiment', 'Three checks, each stricter about what could go wrong: the frozen program’s own output, an independent engine fed the same cards, and the independent engine on unrelated random numbers.',
+    tiles, tab, h('div', { class: 'grid two' },
+      card({ title: 'Do the two programs agree?', sub: 'Every interval should cross zero if both implement the same game.', draw: function (el, w) { forest(el, w, dobj); }, table: function () { return forestTable(dobj); } }),
+      card({ title: 'What selection changes in the reference model', sub: 'Session-by-session differences with 95% intervals.', draw: function (el, w) { forest(el, w, po); }, table: function () { return forestTable(po); } })));
+}
+function secPrediction() {
+  var p = profile();
+  if (!p) return section('prediction', 'Prediction accuracy', null, empty('No unseen-data results found. Run: python -m bjlab holdout --full'));
+  var ex = p.exploration, ho = p.holdout, fresh = ho.fresh_deck_probability;
+  function obs(s, k) { return s[k].observed; }
+  var model = ho.selection_bias_check.scored.mean_model_probability;
+  var tiles = h('div', { class: 'grid tiles' },
+    tile('Selected rounds, reserved shoes', pct(obs(ho, 'first_card_high_selected').p, 2), 'first card a ten or ace; 95% interval ' + range(ho.first_card_high_selected, function (v) { return pct(v, 2); })),
+    tile('Other rounds, reserved shoes', pct(obs(ho, 'first_card_high_not_selected').p, 2), '95% interval ' + range(ho.first_card_high_not_selected, function (v) { return pct(v, 2); })),
+    tile('Freshly shuffled shoe', pct(fresh, 2), '5 in 13, the rate with no information'),
+    tile('Count model said', model == null ? 'n/a' : pct(model, 2), 'average for scored selected rounds'),
+    tile('Squared error, model minus constant', ho.brier_model_minus_constant.point == null ? 'n/a' : sgn(ho.brier_model_minus_constant.point, 5), 'below zero means the count predicts better; interval ' + range(ho.brier_model_minus_constant, function (v) { return sgn(v, 5); })));
+  var series = [{ name: 'Earlier shoes (explored)', color: 'var(--s1)', bins: ex.calibration }, { name: 'Later shoes (reserved)', color: 'var(--s2)', bins: ho.calibration }];
+  var cal = card({ title: 'Is the count’s probability right?', sub: 'Rounds grouped by the probability the count gave for a ten-value card or ace; bars are 95% intervals.',
+    legend: series.map(function (s) { return { kind: 'dot', color: s.color, label: s.name }; }), draw: function (el, w) { calibration(el, w, series); },
+    table: function () {
+      var rows = []; series.forEach(function (s) { s.bins.forEach(function (b) { if (b.rounds) rows.push([s.name, pct(b.p_from, 1) + ' to ' + pct(b.p_to, 1), num(b.rounds), pct(b.mean_model_probability, 2), pct(b.observed.p, 2), pct(b.observed.lo, 2) + ' to ' + pct(b.observed.hi, 2)]); }); });
+      return table(['Shoes', 'Model probability band', 'Rounds', 'Model average', 'Observed', '95% interval'], rows, [0]);
+    },
+    foot: 'Points on the dashed line mean the count’s probability matched what happened.' });
+  var frow = [{ header: 'Earlier shoes (explored)' }, { label: 'Selected rounds', v: ex.first_card_high_selected }, { label: 'Other rounds', v: ex.first_card_high_not_selected },
+    { header: 'Later shoes (reserved)' }, { label: 'Selected rounds', v: ho.first_card_high_selected, color: 'var(--s2)' }, { label: 'Other rounds', v: ho.first_card_high_not_selected, color: 'var(--s2)' }];
+  var fo = { rows: frow, rowTitle: 'Rounds', labelW: 200, aria: 'Share of rounds whose first exposed card is a ten-value card or ace',
+    panels: [{ title: 'First exposed card is a ten or ace', sub: 'share of rounds; dashed line = 5 in 13', ref: fresh, get: function (r) { return r.v ? { est: r.v.point, lo: r.v.lo, hi: r.v.hi } : null; }, fmt: function (v) { return pct(v, 2); }, tick: function (t) { return pct(t, 1); } }] };
+  var cmp = card({ title: 'Selected rounds against the rest', sub: 'Intervals come from resampling whole shoes.', draw: function (el, w) { forest(el, w, fo); }, table: function () { return forestTable(fo); },
+    foot: num(ex.rounds_selected) + ' selected rounds in ' + num(ex.shoes) + ' explored shoes; ' + num(ho.rounds_selected) + ' in ' + num(ho.shoes) + ' reserved shoes.' });
+  return section('prediction', 'Prediction accuracy: ' + p.label, 'SYNTHETIC recordings replayed card by card. The test event is fixed in advance: on a selected round, is the first card dealt a ten-value card or an ace? ' + p.description,
+    tiles, h('div', { class: 'grid two' }, cal, cmp));
+}
+function secHistory() {
+  var ho = D.holdout;
+  if (!ho) return section('history', 'Historical performance on unseen data', null, empty('No unseen-data results found. Run: python -m bjlab holdout --full'));
+  var sim = ho.simulation_fresh_seeds, rec = ho.synthetic_recordings, p = profile(), parts = [];
+  // fresh seeds
+  var srow = [{ label: 'Earlier phases', i: -1, color: 'var(--mid)', note: 'Seed ' + sim.earlier_seed + ', used by Phases 1 and 3.' }];
+  sim.seeds.forEach(function (s, i) { srow.push({ label: 'Fresh seed ' + (i + 1), i: i }); });
+  srow.push({ label: 'Fresh seeds pooled', i: 99 });
+  var so = { rows: srow, rowTitle: 'Run', labelW: 200, aria: 'Average net per session on fresh seeds compared with the earlier estimate',
+    panels: sim.conditions.map(function (c) {
+      return { title: c.label, sub: 'average net per session, dollars', ref: 0, fmt: function (v) { return money(v); }, tick: function (t) { return sgn(t, 1); },
+        get: function (r) { var d = r.i === -1 ? (c.earlier ? c.earlier.net : null) : r.i === 99 ? c.pooled.net : c.replications[r.i].net; return d ? { est: d.mean, lo: d.lo, hi: d.hi } : null; } };
+    }) };
+  parts.push(card({ title: 'Simulated sessions on seeds no earlier phase used', sub: num(sim.sessions_per_seed) + ' sessions per seed and condition; earlier phases used seed ' + sim.earlier_seed + '. Agreement here rules out a lucky seed; it says nothing about real tables.',
+    draw: function (el, w) { forest(el, w, so); }, table: function () { return forestTable(so); } }));
+  // recordings: explored against reserved shoes
+  var rrow = [];
+  rec.profiles.forEach(function (q) {
+    rrow.push({ header: q.label });
+    rrow.push({ key: q.profile, label: 'Earlier shoes (explored)', s: q.exploration });
+    rrow.push({ key: q.profile, label: 'Later shoes (reserved)', s: q.holdout, color: 'var(--s2)' });
+  });
+  function pick(k, scale) { return function (r) { var b = r.s[k]; return b && b.point != null ? { est: b.point * scale, lo: b.lo == null ? null : b.lo * scale, hi: b.hi == null ? null : b.hi * scale } : null; }; }
+  var ro = { rows: rrow, selected: state.rec, rowTitle: 'Recording type and shoes', labelW: 230, aria: 'Results on explored and reserved shoes for each synthetic recording type',
+    panels: [
+      { title: 'Net per $1 wager, selected rounds', sub: 'cents per dollar staked', ref: 0, get: pick('net_per_wager_selected', 100), fmt: function (v) { return sgn(v, 2) + '¢'; }, tick: function (t) { return sgn(t, 0); } },
+      { title: 'Selected minus other rounds', sub: 'cents per dollar staked', ref: 0, get: pick('selected_minus_not_selected', 100), fmt: function (v) { return sgn(v, 2) + '¢'; }, tick: function (t) { return sgn(t, 0); } },
+      { title: 'First card high, minus 5 in 13', sub: 'percentage points', ref: 0, get: pick('first_card_high_selected_minus_fresh_deck', 100), fmt: function (v) { return sgn(v, 2); }, tick: function (t) { return sgn(t, 1); } }
+    ] };
+  parts.push(card({ title: 'Synthetic recordings: explored shoes against reserved shoes', sub: num(rec.recordings_per_profile) + ' recordings of each type; the later half of every recording’s shoes stayed sealed until the earlier half had been analysed. Intervals resample whole shoes.',
+    legend: [{ kind: 'dot', color: 'var(--s1)', label: 'Earlier shoes (explored)' }, { kind: 'dot', color: 'var(--s2)', label: 'Later shoes (reserved)' }],
+    draw: function (el, w) { forest(el, w, ro); }, table: function () { return forestTable(ro); },
+    foot: 'The negative control deals every round from a fresh shuffle, so any effect there would point to a fault in the pipeline.' }));
+  var checks = rec.profiles.filter(function (q) { return q.simulator_cross_check; });
+  if (checks.length) {
+    var crow = checks.map(function (q) {
+      var c = q.simulator_cross_check, cents = function (v) { return sgn(100 * v, 2) + '\u00a2'; };
+      return [q.label, cents(c.replay_all_shoes.net_per_wager) + ' (' + cents(c.replay_all_shoes.lo) + ' to ' + cents(c.replay_all_shoes.hi) + ')',
+        cents(c.simulator.net_per_wager) + ' (' + cents(c.simulator.lo) + ' to ' + cents(c.simulator.hi) + ')', sgn(c.difference.z, 2),
+        c.agreement_expected ? verdictChip(Math.abs(c.difference.z) < 3 ? 'supported: they agree' : 'contradicted: they differ') : chip('neutral', 'not expected to agree: only part of the rounds can be scored')];
+    });
+    parts.push(h('div', null, card({ title: 'Does the replay agree with the simulator?', sub: 'Net per $1 staked on selected rounds, all shoes. The replay engine reads only the event files; the simulator dealt the same kind of table directly.',
+      content: table(['Recording type', 'Replay of the recordings (95% interval)', 'Simulator, same table (95% interval)', 'Gap in std. errors', 'Reading'], crow, [0, 4]),
+      foot: 'A recording in which the seat sometimes misplays can only be scored on the rounds it played by the tables. Those rounds are not a fair sample, so that row is a warning about partly scored recordings.' })));
+  }
+  // cumulative history for the selected profile
+  if (p) {
+    var cum = function (s) { var t = 0, out = [0]; s.by_recording.rows.forEach(function (r) { t += r[1]; out.push(+t.toFixed(1)); }); return out; };
+    var ls = [{ name: 'Earlier shoes (explored)', color: 'var(--s1)', values: cum(p.exploration) }, { name: 'Later shoes (reserved)', color: 'var(--s2)', values: cum(p.holdout) }];
+    var lo = { series: ls, aria: 'Running pretend net over the recordings, in order', xlabel: 'Recordings replayed, in order', yfmt: function (v) { return money(v, 0); }, ref: 0, refLabel: 'Break-even', xtip: function (i) { return 'After ' + i + ' recordings'; } };
+    parts.push(h('div', { class: 'grid two' },
+      card({ title: 'Running result: ' + p.label, sub: 'Pretend dollars won or lost on scored selected wagers as the synthetic recordings are replayed in order, $1 stakes.',
+        legend: ls.map(function (s) { return { kind: 'line', color: s.color, label: s.name }; }).concat([{ kind: 'dash', color: 'transparent', label: lo.refLabel }]), draw: function (el, w) { lineChart(el, w, lo); },
+        table: function () {
+          var rows = [], n = ls[0].values.length - 1, step = Math.max(1, Math.round(n / 16));
+          for (var i = step; i <= n; i += step) rows.push([i, money(ls[0].values[i], 1), money(ls[1].values[i], 1)]);
+          return table(['Recordings replayed', 'Earlier shoes', 'Later shoes'], rows);
+        },
+        foot: num(p.exploration.selected_rounds_scored) + ' scored selected wagers in explored shoes, ' + num(p.holdout.selected_rounds_scored) + ' in reserved shoes' + (p.holdout.selected_rounds_outcome_unknown ? '; ' + num(p.holdout.selected_rounds_outcome_unknown) + ' selected rounds in reserved shoes could not be scored.' : '.') }),
+      sampleCard()));
+  }
+  // pre-declared tests
+  var vr = ho.verdicts, trow = ho.preregistration.hypotheses.map(function (hy) {
+    var v = vr[hy.id] || {}, est = '';
+    if (v.estimate != null) est = sgn(v.estimate, 4) + (v.lo != null ? ' (' + sgn(v.lo, 4) + ' to ' + sgn(v.hi, 4) + ')' : '');
+    else if (v.first_card_effect && v.first_card_effect.lo != null) {
+      var fc = v.first_card_effect, df = v.selected_minus_not_selected;
+      est = h('div', null,
+        h('div', { text: 'first card ' + sgn(fc.estimate, 4) + ' (' + sgn(fc.lo, 4) + ' to ' + sgn(fc.hi, 4) + ')' }),
+        h('div', { text: 'selected minus other ' + sgn(df.estimate, 4) + ' (' + sgn(df.lo, 4) + ' to ' + sgn(df.hi, 4) + ')' }));
+    }
+    return [hy.id, hy.data, hy.claim, verdictChip(String(v.result || '').split(':')[0].split(' (')[0]), est];
+  });
+  parts.push(h('div', null, card({ title: 'Tests declared before the unseen data existed', sub: 'Strategy hash ' + String(ho.preregistration.frozen_strategy_sha256).slice(0, 16) + '… and these rules were written to ' + ho.preregistration.file + ' at ' + ho.preregistration.written_utc + '.',
+    content: table(['Test', 'Data', 'Claim', 'Result', 'Estimate (95% interval)'], trow, [1, 2, 3]),
+    foot: (ho.size_note ? ho.size_note + ' ' : '') + '"Supported" means the pre-declared interval rule was met on this data. It is a statement about the simulator’s own model.' })));
+  // follow-up on the negative control, shown whenever the control test raised an alarm
+  if (D.followup_sentence || D.followup) {
+    var fu = D.followup, n1 = vr.N1 || {};
+    if (fu) {
+      var frow = [];
+      if (n1.selected_minus_not_selected && n1.selected_minus_not_selected.lo != null) frow.push({ label: 'Study, reserved shoes (the alarm)', color: 'var(--s2)', n1: n1, note: 'The pre-declared test N1, whole-shoe bootstrap interval.' });
+      frow.push({ label: 'Study, all shoes', b: fu.study_recordings_with_ground_truth, note: num(fu.study_recordings_with_ground_truth.recordings) + ' recordings, explored and reserved shoes together.' });
+      frow.push({ label: 'New recordings', b: fu.followup_new_recordings, note: num(fu.followup_new_recordings.recordings) + ' recordings on seeds not used before.' });
+      var cents = function (v) { return sgn(v, 2) + '¢'; };
+      var fo = { rows: frow, rowTitle: 'Negative-control recordings', labelW: 230, aria: 'Negative control: the study result and the follow-up on new recordings',
+        panels: [
+          { title: 'Selected minus other rounds, as scored', sub: 'cents per dollar staked', ref: 0, fmt: cents, tick: function (t) { return sgn(t, 1); },
+            get: function (r) { var d = r.n1 ? r.n1.selected_minus_not_selected : r.b.engine_scoring.selected_minus_other; return r.n1 ? { est: d.estimate * 100, lo: d.lo * 100, hi: d.hi * 100 } : { est: d.diff * 100, lo: d.lo * 100, hi: d.hi * 100 }; } },
+          { title: 'Same, every decided round', sub: 'by the generator’s ground truth', ref: 0, fmt: cents, tick: function (t) { return sgn(t, 1); },
+            get: function (r) { if (r.n1) return null; var d = r.b.ground_truth_all_rounds.selected_minus_other; return { est: d.diff * 100, lo: d.lo * 100, hi: d.hi * 100 }; } },
+          { title: 'First card high, minus 5 in 13', sub: 'percentage points', ref: 0, fmt: function (v) { return sgn(v, 2); }, tick: function (t) { return sgn(t, 1); },
+            get: function (r) { if (r.n1) { var c = r.n1.first_card_effect; return { est: c.estimate * 100, lo: c.lo * 100, hi: c.hi * 100 }; } var f = r.b.first_card_high_on_selected_rounds; return { est: f.minus_5_in_13 * 100, lo: f.lo * 100, hi: f.hi * 100 }; } }
+        ] };
+      frow.forEach(function (r) { r.none = 'not measured'; });
+      parts.push(card({ title: 'Follow-up on the negative control', sub: D.followup_sentence || ('Verdict: ' + fu.verdict + '.'),
+        draw: function (el, w) { forest(el, w, fo); }, table: function () { return forestTable(fo); },
+        foot: 'Rule, written before the new recordings were generated: ' + fu.rule_written_before_the_followup_data_existed + ' Scored rounds where the replay engine and the ground truth disagree: ' + num(fu.study_recordings_with_ground_truth.scored_rounds_where_engine_and_ground_truth_disagree + fu.followup_new_recordings.scored_rounds_where_engine_and_ground_truth_disagree) + '.' }));
+    } else {
+      parts.push(card({ title: 'Follow-up on the negative control', sub: D.followup_sentence, content: empty('No follow-up has been run. Command: python studies/negative_control_followup.py') }));
+    }
+  }
+  // planning + real data
+  var pl = ho.planning || {}, real = ho.real_recordings;
+  var plan = h('div', { class: 'grid tiles' },
+    tile('Real recordings', real.status === 'replayed' ? 'Replayed' : 'Not tested', real.reason || 'see per-file results in results/'),
+    pl.first_card_test && pl.first_card_test.shoes ? tile('To test the card prediction', num(pl.first_card_test.shoes) + ' shoes', 'about ' + num(pl.first_card_test.rounds_observed) + ' rounds per data split, if a real table matched the model') : null,
+    pl.outcome_test && pl.outcome_test.shoes ? tile('To test the money result', num(pl.outcome_test.shoes) + ' shoes', 'about ' + num(pl.outcome_test.rounds_observed) + ' rounds, roughly ' + num(pl.outcome_test.hours_at_assumed_pace) + ' hours at an assumed ' + pl.assumed_rounds_per_hour + ' rounds an hour') : null);
+  parts.push(plan);
+  return section('history', 'Historical performance on unseen data', 'Does the result hold on data that played no part in producing it? Two kinds were available, both simulated. Real recordings were not.', parts);
+}
+function sampleCard() {
+  var s = D.sample_replay;
+  if (!s) return card({ title: 'Bundled sample recording', content: empty('data/sample_events.csv not found. Run: python -m bjlab synth') });
+  var ex = s.splits.exploration, ho = s.splits.holdout;
+  var ls = [{ name: 'Earlier shoes (explored)', color: 'var(--s1)', values: ex.path }, { name: 'Later shoes (reserved)', color: 'var(--s2)', values: ho.path }];
+  var lo = { series: ls, aria: 'Pretend balance over the scored selected wagers of the bundled sample', xlabel: 'Scored selected wagers', yfmt: function (v) { return usd(v, 0); }, ref: 100, refLabel: 'Starting balance $100', xtip: function (i) { return i ? 'After ' + i + ' wagers' : 'Start'; } };
+  return card({ title: 'Worked example: the bundled sample file', sub: s.file + ' (' + (s.synthetic ? 'SYNTHETIC' : 'unlabelled') + '): ' + num(s.data.events_read) + ' events, ' + num(s.data.shoes_total) + ' shoes. Far too small to conclude anything.',
+    legend: ls.map(function (x) { return { kind: 'line', color: x.color, label: x.name }; }).concat([{ kind: 'dash', color: 'transparent', label: lo.refLabel }]), draw: function (el, w) { lineChart(el, w, lo); },
+    table: function () { return table(['Shoes', 'Shoes with a confirmed shuffle', 'Rounds', 'Selected', 'Scored', 'Final balance', 'Largest drop'], [['Earlier (explored)', ex.shoes, ex.rounds, ex.selected, ex.scored, usd(ex.final, 2), usd(ex.max_drawdown, 2)], ['Later (reserved)', ho.shoes, ho.rounds, ho.selected, ho.scored, usd(ho.final, 2), usd(ho.max_drawdown, 2)]], [0]); },
+    content: s.audit && s.audit.length ? h('details', null, h('summary', { text: 'Audit trail for one selected round' }), h('pre', { text: s.audit[0] })) : null,
+    foot: num(s.data.rounds_with_unknown_boundary_or_rejected_record) + ' rounds came before the first confirmed shuffle and were never eligible.' });
+}
+function secEvidence() {
+  var ev = D.evidence || {};
+  function col(title, items) { return h('div', { class: 'card' }, h('h3', { text: title }), items && items.length ? h('ul', { class: 'plain' }, items.map(function (t) { return h('li', { text: t }); })) : h('p', { class: 'sub', text: 'Nothing to list.' })); }
+  var files = (D.files || []).map(function (f) { return [f.name, f.file, f.mode, f.created || '', f.same_code == null ? 'unknown' : f.same_code ? 'yes' : 'no: re-run']; });
+  return section('evidence', 'Evidence and gaps', 'What has been reproduced, what rests on synthetic data, and what is still missing.',
+    h('div', { class: 'cols3' }, col('Reproduced', ev.reproduced), col('Rests on synthetic data', ev.synthetic), col('Still missing', ev.missing)),
+    h('div', { class: 'grid two' }, col('Differences and oddities found in the audit', ev.discrepancies), col('Not verified on this machine', ev.unverified)),
+    h('div', null, card({ title: 'Where these numbers came from', sub: 'Result files read when this page was built.', content: table(['Section', 'File', 'Run size', 'Created (UTC)', 'Made by the current code'], files, [0, 1]) })));
+}
+
+/* ---------- render ---------- */
+function render() {
+  var y = window.scrollY, main = document.getElementById('main');
+  observers.forEach(function (o) { o.disconnect(); }); observers = [];
+  hideTip();
+  main.replaceChildren();
+  [secNotice, secOverview, secBankroll, secDrawdown, secConfidence, secReproduction, secPrediction, secHistory, secEvidence].forEach(function (f) {
+    try { var s = f(); if (s) main.appendChild(s); } catch (err) { main.appendChild(h('div', { class: 'empty', text: 'This section could not be drawn: ' + err.message })); }
+  });
+  main.appendChild(h('footer', null, 'Built ' + D.generated_utc + ' by bjlab ' + D.version + ' (source ' + String(D.source_sha256).slice(0, 12) + '). This file is self-contained and loads nothing from the network.'));
+  window.scrollTo(0, y);
+}
+var themeBtn = document.getElementById('themeBtn');
+function isDark() { var t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
+function syncTheme() { themeBtn.textContent = isDark() ? 'Light mode' : 'Dark mode'; }
+themeBtn.addEventListener('click', function () { document.documentElement.setAttribute('data-theme', isDark() ? 'light' : 'dark'); syncTheme(); });
+syncTheme();
+if (!D) { document.getElementById('main').appendChild(empty('No data was embedded. Build this page with: python -m bjlab dashboard')); return; }
+buildFilters();
+render();
+})();
+</script>
+</body>
+</html>

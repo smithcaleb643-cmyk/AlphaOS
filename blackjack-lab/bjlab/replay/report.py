@@ -169,15 +169,17 @@ def _bankroll(scored: list, start_tenths: int = 1000) -> dict:
 _CAL_EDGES = [0.0, 0.355, 0.37, 0.385, 0.40, 0.415, 0.43, 1.0]
 
 
-def analyse_split(raw: dict, split: str, n_boot: int, seed: int) -> dict:
-    rounds = [r for r in raw["rounds"] if r["split"] == split]
-    confirmed = [r for r in rounds if r["boundary"] == "confirmed"]
+def shoe_matrix(raw: dict, split: str):
+    """Per-shoe totals for one split: (matrix [shoes x _STAT_KEYS], calibration bins, unknown-outcome reasons).
+
+    Only rounds with a confirmed shoe boundary count.  One row per shoe, so the
+    matrices of several independent recordings can be stacked and resampled.
+    """
+    confirmed = [r for r in raw["rounds"] if r["split"] == split and r["boundary"] == "confirmed"]
     shoes = {k: v for k, v in raw["shoes"].items() if v["split"] == split}
     index = {k: i for i, k in enumerate(sorted(shoes))}
     per_shoe = np.zeros((len(index), len(_STAT_KEYS)))
     col = {k: i for i, k in enumerate(_STAT_KEYS)}
-
-    selected = [r for r in confirmed if r["selected"]]
     reasons = Counter()
     cal = [[0, 0, 0.0] for _ in range(len(_CAL_EDGES) - 1)]
     for r in confirmed:
@@ -217,6 +219,16 @@ def analyse_split(raw: dict, split: str, n_boot: int, seed: int) -> dict:
                     cal[b][1] += int(y)
                     cal[b][2] += p
                     break
+    return per_shoe, cal, reasons
+
+
+def analyse_split(raw: dict, split: str, n_boot: int, seed: int) -> dict:
+    rounds = [r for r in raw["rounds"] if r["split"] == split]
+    confirmed = [r for r in rounds if r["boundary"] == "confirmed"]
+    shoes = {k: v for k, v in raw["shoes"].items() if v["split"] == split}
+    col = {k: i for i, k in enumerate(_STAT_KEYS)}
+    selected = [r for r in confirmed if r["selected"]]
+    per_shoe, cal, reasons = shoe_matrix(raw, split)
 
     totals = {k: float(per_shoe[:, i].sum()) for k, i in col.items()}
     boot = _bootstrap(per_shoe, n_boot, seed)
@@ -370,8 +382,30 @@ def run_replay(
     if raw["audit"]:
         (out_dir / "audit.txt").write_text("\n\n".join(raw["audit"]) + "\n", encoding="utf-8")
     sources = sorted({k[0] for k in imp.streams})
+    input_sha = sha256_file(csv_path)
+    unlock_log = out_dir / "holdout_unlock_log.jsonl"
+    earlier = []
+    if unlock_log.exists():
+        for line in unlock_log.read_text(encoding="utf-8").splitlines():
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                continue
+            if entry.get("input_sha256") == input_sha:
+                earlier.append(entry)
+    if unlock_holdout:
+        with open(unlock_log, "a", encoding="utf-8") as f:
+            f.write(json.dumps({
+                "opened_utc": now_utc(), "input_sha256": input_sha, "frozen_strategy_sha256": frozen["sha256"],
+                "options": {"seat": seat, "estimator": estimator, "gap_policy": gap_policy, "holdout_fraction": holdout_fraction},
+            }) + "\n")
+    summary["data"]["holdout_openings_before_this_run"] = len(earlier)
+    summary["data"]["holdout_opened_earlier_with_other_strategy_or_options"] = sum(
+        1 for e in earlier if e.get("frozen_strategy_sha256") != frozen["sha256"]
+        or e.get("options") != {"seat": seat, "estimator": estimator, "gap_policy": gap_policy, "holdout_fraction": holdout_fraction}
+    )
     manifest = {
-        "created_utc": now_utc(), "input_file": str(csv_path), "input_sha256": sha256_file(csv_path),
+        "created_utc": now_utc(), "input_file": str(csv_path), "input_sha256": input_sha,
         "sources": sources, "synthetic": all(s.upper().startswith("SYNTHETIC") for s in sources) if sources else None,
         "options": {"seat": seat, "estimator": estimator, "gap_policy": gap_policy, "holdout_fraction": holdout_fraction,
                     "unlock_holdout": unlock_holdout, "bootstrap_resamples": n_boot, "bootstrap_seed": seed},
@@ -440,6 +474,10 @@ def print_replay(res: dict) -> None:
     print(f"  rounds decided: {d['rounds_decided']}   unknown boundary or rejected record: {d['rounds_with_unknown_boundary_or_rejected_record']}"
           f"   sealed holdout rounds: {d['holdout_rounds_left_sealed']}")
     print(f"  importer rejections: {d['rows_rejected_by_importer']}   replay exclusions: {s['exclusions']['count']} {s['exclusions']['by_reason'] or ''}")
+    if d.get("holdout_openings_before_this_run"):
+        print(f"  WARNING: the reserved shoes of this file were already opened {d['holdout_openings_before_this_run']} time(s) "
+              f"({d['holdout_opened_earlier_with_other_strategy_or_options']} with a different strategy or options). "
+              "Only the first opening is a clean test.")
     print_split(s["exploration"])
     print_split(s["holdout"])
     if res["audit"]:

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from .manifest import now_utc
 from .rules import REFERENCE, SimConfig
 from .runner import run_condition
 from .sim import IDX
@@ -119,7 +120,7 @@ def run_stress(full: bool, seed: int = 20240229, engine: str = "auto", sessions:
             }
         scenarios.append(entry)
     code = run["manifest"]["code_version"]
-    return {"mode": mode, "sessions_per_scenario": n, "seed": seed, "observation_limit": OBSERVATION_LIMIT,
+    return {"mode": mode, "created_utc": now_utc(), "sessions_per_scenario": n, "seed": seed, "observation_limit": OBSERVATION_LIMIT,
             "code_version": code, "scenarios": scenarios}
 
 
