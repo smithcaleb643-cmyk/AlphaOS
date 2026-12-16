@@ -80,6 +80,12 @@ class Observer:
         """A card left the shoe and the observer knows it, but not its rank."""
         self.unseen_known += n
 
+    def reveal(self, rank: int) -> None:
+        """A card previously registered with `unseen()` is turned face up."""
+        if self.unseen_known > 0:
+            self.unseen_known -= 1
+        self.see(rank)
+
     # -- knowledge --------------------------------------------------------
     def remaining_estimate(self) -> int:
         if self.estimator == "naive":

@@ -153,8 +153,22 @@ class RoundResult:
     events: list  # ordered trace, only when trace=True
 
 
-def _play_seat(seat_index, first, second, up, shoe, unit_cap, trace, events) -> SeatResult:
+class FrozenPolicy:
+    """The experiment's decision tables.  The only policy the simulator ever uses."""
+
+    split = staticmethod(wants_split)
+    double = staticmethod(wants_double)
+    stand = staticmethod(wants_stand)
+
+
+FROZEN_POLICY = FrozenPolicy()
+
+
+def _play_seat(seat_index, first, second, up, shoe, unit_cap, trace, events, policy=FROZEN_POLICY) -> SeatResult:
     """Play one seat's original hand and any split hands to completion.
+
+    `policy` exists so the synthetic-recording generator can model a recorded
+    player who does not follow the frozen tables.  Simulations never pass it.
 
     Split hands are played depth-first: the first hand of a split takes its
     second card and is finished (including its own re-splits) before the
@@ -179,7 +193,7 @@ def _play_seat(seat_index, first, second, up, shoe, unit_cap, trace, events) -> 
             pass  # split aces get exactly one card; no decision is made
         else:
             did_split = False
-            if cur[0] == cur[1] and wants_split(cur[0], up) and n_hands < MAX_HANDS:
+            if cur[0] == cur[1] and policy.split(cur[0], up) and n_hands < MAX_HANDS:
                 if can_add_unit():
                     n_hands += 1
                     if trace:
@@ -197,7 +211,8 @@ def _play_seat(seat_index, first, second, up, shoe, unit_cap, trace, events) -> 
             if did_split:
                 continue
             total, soft = hand_value(cur)
-            if wants_double(total, soft, up) and can_add_unit():
+            want_double = policy.double(total, soft, up)
+            if want_double and can_add_unit():
                 n_doubles += 1
                 hand.stake = 2
                 hand.doubled = True
@@ -207,11 +222,11 @@ def _play_seat(seat_index, first, second, up, shoe, unit_cap, trace, events) -> 
                     events.append(("action", seat_index, cur_id, "double"))
                     events.append(("card", seat_index, cur_id, card))
             else:
-                if wants_double(total, soft, up) and n_hands + n_doubles < MAX_UNITS:
+                if want_double and n_hands + n_doubles < MAX_UNITS:
                     res.blocked = True
                 while True:
                     total, soft = hand_value(cur)
-                    if wants_stand(total, soft, up):
+                    if total > 21 or policy.stand(total, soft, up):
                         if trace and total <= 21:
                             events.append(("action", seat_index, cur_id, "stand"))
                         break
@@ -234,11 +249,13 @@ def _play_seat(seat_index, first, second, up, shoe, unit_cap, trace, events) -> 
     return res
 
 
-def play_round(shoe, cfg: SimConfig, unit_caps, trace: bool = False) -> RoundResult:
+def play_round(shoe, cfg: SimConfig, unit_caps, trace: bool = False, policies=None) -> RoundResult:
     """Deal and settle one round for len(unit_caps) seats.
 
     Deal order: every seat's first card, dealer up card, every seat's second
     card, dealer down card.  Naturals are resolved before any decision.
+    `policies` (one per seat, None = frozen tables) is used only by the
+    synthetic-recording generator.
     """
     n = len(unit_caps)
     if n < 1:
@@ -279,7 +296,8 @@ def play_round(shoe, cfg: SimConfig, unit_caps, trace: bool = False) -> RoundRes
                 r = SeatResult(net=cfg.natural_payout_tenths, committed=1, natural=True, natural_win=True)
                 r.hands.append(PlayedHand("1", [firsts[s], seconds[s]], 1, total=21))
             else:
-                r = _play_seat(s, firsts[s], seconds[s], up, shoe, unit_caps[s], trace, events)
+                policy = policies[s] if policies and policies[s] is not None else FROZEN_POLICY
+                r = _play_seat(s, firsts[s], seconds[s], up, shoe, unit_caps[s], trace, events, policy)
                 any_played = True
                 if any(h.total <= 21 for h in r.hands):
                     any_live = True

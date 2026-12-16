@@ -1,0 +1,24 @@
+{
+  "_comment": "Rule sets the replay tool may treat as verified. For real recordings, add an entry only when the rules are documented by the operator for that table and period, and say where in 'evidence'. An outcome under an unlisted or unverified rule set is reported as unknown.",
+  "S17_3TO2_6D": {
+    "decks": 6,
+    "natural_payout_tenths": 15,
+    "dealer_hits_soft17": false,
+    "verified": true,
+    "evidence": "synthetic fixture: the generator sets the rules"
+  },
+  "S17_6TO5_6D": {
+    "decks": 6,
+    "natural_payout_tenths": 12,
+    "dealer_hits_soft17": false,
+    "verified": true,
+    "evidence": "synthetic fixture: the generator sets the rules"
+  },
+  "H17_3TO2_6D": {
+    "decks": 6,
+    "natural_payout_tenths": 15,
+    "dealer_hits_soft17": true,
+    "verified": true,
+    "evidence": "synthetic fixture: the generator sets the rules"
+  }
+}
