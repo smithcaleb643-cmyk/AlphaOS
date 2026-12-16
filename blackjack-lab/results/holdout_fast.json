@@ -1,0 +1,3185 @@
+{
+ "mode": "fast",
+ "created_utc": "2026-12-16T19:57:27Z",
+ "size_note": "Fast mode is a smoke test. A few hundred shoes per recording type cannot support a conclusion, and any single interval misses the truth about 1 time in 20. Use --full for the real study.",
+ "preregistration": {
+  "file": "results/holdout_preregistration_fast.json",
+  "written_utc": "2026-12-16T19:57:18Z",
+  "frozen_strategy_sha256": "a8082c96c84c4a681e4ec9fd0bd2dc00110e4cd33582c7f6f92c3aace2d888bb",
+  "hypotheses": [
+   {
+    "id": "S1",
+    "data": "simulation, fresh seeds, reference model",
+    "claim": "Average net after 100 selected $1 wagers is above zero.",
+    "pass_rule": "Supported if the pooled 95% interval lies above zero; contradicted if it lies below zero; otherwise inconclusive."
+   },
+   {
+    "id": "S2",
+    "data": "simulation, fresh seeds, reference model",
+    "claim": "Selected rounds earn more than the shuffled control (same number of wagers, no selection).",
+    "pass_rule": "Supported if the pooled paired 95% interval lies above zero."
+   },
+   {
+    "id": "S3",
+    "data": "simulation, fresh seeds, ordinary-table scenario",
+    "claim": "Average net stays above zero under the assumed ordinary conditions with 3 to 2 naturals.",
+    "pass_rule": "Supported if the pooled 95% interval lies above zero."
+   },
+   {
+    "id": "S4",
+    "data": "simulation, fresh seeds, ordinary-table scenario with 6 to 5 naturals",
+    "claim": "Average net is below zero when naturals pay 6 to 5.",
+    "pass_rule": "Supported if the pooled 95% interval lies below zero."
+   },
+   {
+    "id": "R1",
+    "data": "synthetic recordings, reserved shoes, three-seat table",
+    "claim": "On selected rounds the first exposed card is a ten-value card or an ace more often than 5 in 13.",
+    "pass_rule": "Supported if the whole-shoe bootstrap 95% interval of (selected frequency - 5/13) lies above zero."
+   },
+   {
+    "id": "R2",
+    "data": "synthetic recordings, reserved shoes, three-seat table",
+    "claim": "Net per $1 wager is higher on selected rounds than on the other rounds.",
+    "pass_rule": "Supported if the whole-shoe bootstrap 95% interval of the difference lies above zero."
+   },
+   {
+    "id": "R3",
+    "data": "synthetic recordings, reserved shoes, three-seat table",
+    "claim": "Net per $1 wager on selected rounds is above zero.",
+    "pass_rule": "Supported if the whole-shoe bootstrap 95% interval lies above zero."
+   },
+   {
+    "id": "N1",
+    "data": "synthetic recordings, reserved shoes, negative control",
+    "claim": "Where the count carries no information the pipeline finds no first-card effect and no outcome difference.",
+    "pass_rule": "As required if both 95% intervals (first-card effect, selected minus not selected) include zero. Each interval excludes zero by chance about 5% of the time."
+   },
+   {
+    "id": "REAL",
+    "data": "real recordings, reserved shoes",
+    "claim": "The effects above appear at a real table.",
+    "pass_rule": "Can only be evaluated on real recordings replayed with the reserved shoes opened once."
+   }
+  ]
+ },
+ "sizes": {
+  "simulation_sessions_per_seed": 4000,
+  "recordings_per_profile": 2,
+  "tables_per_recording": 4,
+  "shoes_per_table": 25,
+  "bootstrap_resamples": 2000
+ },
+ "workers": 4,
+ "simulation_fresh_seeds": {
+  "sessions_per_seed": 4000,
+  "seeds": [
+   731000001,
+   731000002,
+   731000003,
+   731000004,
+   731000005
+  ],
+  "earlier_seed": 20240229,
+  "conditions": [
+   {
+    "key": "reference",
+    "label": "Reference model",
+    "description": "Exactly the Phase 1 model.",
+    "config": {
+     "cut": 234,
+     "natural_payout_tenths": 15,
+     "dealer_hits_soft17": false,
+     "dealer_plays_when_all_bust": true,
+     "burn_cards": 0,
+     "other_seats": 0,
+     "hole_visibility": "always",
+     "miss_ppm": 0,
+     "miss_aware": true,
+     "burn_count_known": true,
+     "estimator": "pool",
+     "join_mid_shoe": false,
+     "phantom_seat": true,
+     "no_mid_shoe_entry": false,
+     "tc_threshold": 2,
+     "start_balance_tenths": 1000,
+     "target_wagers": 100,
+     "max_observed": 0,
+     "window": 100
+    },
+    "replications": [
+     {
+      "seed": 731000001,
+      "net": {
+       "n": 4000,
+       "mean": 1.34575,
+       "sd": 11.185290994031192,
+       "se": 0.17685497916453702,
+       "lo": 0.9991206103509258,
+       "hi": 1.6923793896490742
+      },
+      "ahead": {
+       "k": 2186,
+       "n": 4000,
+       "p": 0.5465,
+       "lo": 0.5310350014368509,
+       "hi": 0.5618757703372069
+      },
+      "behind": {
+       "k": 1754,
+       "n": 4000,
+       "p": 0.4385,
+       "lo": 0.4231890529412152,
+       "hi": 0.4539289585834182
+      },
+      "records_sha256": "3eb17a1ff4dc44146ec863a288b3d4cd32929f235a4269b9ad51f8a49b92b3c2",
+      "engine": "core",
+      "selected_minus_control": {
+       "n": 4000,
+       "mean": 1.826375,
+       "sd": 16.137154916576076,
+       "se": 0.25515082245682424,
+       "lo": 1.3262885773588509,
+       "hi": 2.3264614226411493
+      }
+     },
+     {
+      "seed": 731000002,
+      "net": {
+       "n": 4000,
+       "mean": 1.293625,
+       "sd": 11.37484917077099,
+       "se": 0.17985215710256958,
+       "lo": 0.941121249537124,
+       "hi": 1.646128750462876
+      },
+      "ahead": {
+       "k": 2140,
+       "n": 4000,
+       "p": 0.535,
+       "lo": 0.5195169330193987,
+       "hi": 0.5504159059503222
+      },
+      "behind": {
+       "k": 1799,
+       "n": 4000,
+       "p": 0.44975,
+       "lo": 0.43438910781535894,
+       "hi": 0.4652073162352561
+      },
+      "records_sha256": "760242fe9da5cd795cfa018614588419f938d601de6aa6baca71cdbf3f010c86",
+      "engine": "core",
+      "selected_minus_control": {
+       "n": 4000,
+       "mean": 1.621875,
+       "sd": 16.212222797210185,
+       "se": 0.2563377498664514,
+       "lo": 1.1194622423837182,
+       "hi": 2.1242877576162815
+      }
+     },
+     {
+      "seed": 731000003,
+      "net": {
+       "n": 4000,
+       "mean": 1.454875,
+       "sd": 11.049945771802001,
+       "se": 0.17471498330120755,
+       "lo": 1.1124399251701163,
+       "hi": 1.7973100748298836
+      },
+      "ahead": {
+       "k": 2181,
+       "n": 4000,
+       "p": 0.54525,
+       "lo": 0.5297826366963447,
+       "hi": 0.5606305336859374
+      },
+      "behind": {
+       "k": 1751,
+       "n": 4000,
+       "p": 0.43775,
+       "lo": 0.42244266684846193,
+       "hi": 0.453176783841106
+      },
+      "records_sha256": "d6f68ec7b257e21a519d68e068a4245a3aa0f798ab89373bd039dd0928a9f5b9",
+      "engine": "core",
+      "selected_minus_control": {
+       "n": 4000,
+       "mean": 1.936625,
+       "sd": 15.961010606295222,
+       "se": 0.2523657363699897,
+       "lo": 1.4419972457828902,
+       "hi": 2.43125275421711
+      }
+     },
+     {
+      "seed": 731000004,
+      "net": {
+       "n": 4000,
+       "mean": 1.08625,
+       "sd": 11.157612155598244,
+       "se": 0.17641733830235742,
+       "lo": 0.7404783706789608,
+       "hi": 1.432021629321039
+      },
+      "ahead": {
+       "k": 2078,
+       "n": 4000,
+       "p": 0.5195,
+       "lo": 0.5040056214310235,
+       "hi": 0.5349569602806782
+      },
+      "behind": {
+       "k": 1844,
+       "n": 4000,
+       "p": 0.461,
+       "lo": 0.4455971168239476,
+       "hi": 0.47647771975264924
+      },
+      "records_sha256": "6fd63109094d8f25b87a17ebf6a0abddbea1c15511c31fdf8349af3fa0171899",
+      "engine": "core",
+      "selected_minus_control": {
+       "n": 4000,
+       "mean": 1.656875,
+       "sd": 16.111982395985827,
+       "se": 0.2547528099592609,
+       "lo": 1.1575686675194719,
+       "hi": 2.156181332480528
+      }
+     },
+     {
+      "seed": 731000005,
+      "net": {
+       "n": 4000,
+       "mean": 1.31275,
+       "sd": 11.300596812097023,
+       "se": 0.1786781242273221,
+       "lo": 0.9625473116892751,
+       "hi": 1.662952688310725
+      },
+      "ahead": {
+       "k": 2132,
+       "n": 4000,
+       "p": 0.533,
+       "lo": 0.5175146336006864,
+       "hi": 0.5484220431421933
+      },
+      "behind": {
+       "k": 1789,
+       "n": 4000,
+       "p": 0.44725,
+       "lo": 0.43189951739497245,
+       "hi": 0.4627017038720911
+      },
+      "records_sha256": "55a725bf3bb7b93db3eec8b5793d8d2941fd5b7418a38a38ea0f211116351eec",
+      "engine": "core",
+      "selected_minus_control": {
+       "n": 4000,
+       "mean": 1.692375,
+       "sd": 15.757057960744751,
+       "se": 0.24914096189620724,
+       "lo": 1.2040676876097678,
+       "hi": 2.180682312390232
+      }
+     }
+    ],
+    "pooled": {
+     "sessions": 20000,
+     "net": {
+      "n": 20000,
+      "mean": 1.29865,
+      "sd": 11.213752520444684,
+      "se": 0.07929320449754175,
+      "lo": 1.1432381749660487,
+      "hi": 1.4540618250339514
+     },
+     "ahead": {
+      "k": 10717,
+      "n": 20000,
+      "p": 0.53585,
+      "lo": 0.5289320915338898,
+      "hi": 0.5427541394808877
+     },
+     "tied": {
+      "k": 346,
+      "n": 20000,
+      "p": 0.0173,
+      "lo": 0.015583457895241019,
+      "hi": 0.01920193371332238
+     },
+     "behind": {
+      "k": 8937,
+      "n": 20000,
+      "p": 0.44685,
+      "lo": 0.43997060359083734,
+      "hi": 0.45374980984192664
+     },
+     "mean_rounds_observed": 721.61905,
+     "mean_wagers_scored": 100.0,
+     "net_sd_per_session": 11.213752520444684,
+     "selected_minus_control": {
+      "n": 20000,
+      "mean": 1.746825,
+      "sd": 16.035526085046794,
+      "se": 0.11338829234630357,
+      "lo": 1.5245880307327464,
+      "hi": 1.9690619692672537
+     }
+    },
+    "earlier": {
+     "source": "results/reproduction_full.json",
+     "sessions": 500000,
+     "seed": 20240229,
+     "net": {
+      "mean": 1.3303530000000023,
+      "se": 0.01600361818534709,
+      "lo": 1.2989864847343853,
+      "hi": 1.3617195152656194
+     },
+     "selected_minus_control": {
+      "mean": 1.734256,
+      "se": 0.02285403620516231,
+      "lo": 1.6894629121365075,
+      "hi": 1.7790490878634926
+     }
+    },
+    "fresh_vs_earlier": {
+     "diff": -0.03170300000000226,
+     "se": 0.08089207671033886,
+     "z": -0.3919172468958295,
+     "p_two_sided": 0.6951193591873865
+    },
+    "replications_whose_interval_covers_earlier_estimate": 5
+   },
+   {
+    "key": "ordinary",
+    "label": "Ordinary table",
+    "description": "As favourable, but dealer hits soft 17, shuffle at 208 cards (four of six decks) and three other players.",
+    "config": {
+     "cut": 208,
+     "natural_payout_tenths": 15,
+     "dealer_hits_soft17": true,
+     "dealer_plays_when_all_bust": false,
+     "burn_cards": 1,
+     "other_seats": 3,
+     "hole_visibility": "when_played",
+     "miss_ppm": 20000,
+     "miss_aware": true,
+     "burn_count_known": true,
+     "estimator": "pool",
+     "join_mid_shoe": false,
+     "phantom_seat": false,
+     "no_mid_shoe_entry": false,
+     "tc_threshold": 2,
+     "start_balance_tenths": 1000,
+     "target_wagers": 100,
+     "max_observed": 3000,
+     "window": 100
+    },
+    "replications": [
+     {
+      "seed": 731000001,
+      "net": {
+       "n": 4000,
+       "mean": 1.11125,
+       "sd": 11.55755781829279,
+       "se": 0.1827410344744584,
+       "lo": 0.7530841539324692,
+       "hi": 1.4694158460675308
+      },
+      "ahead": {
+       "k": 2124,
+       "n": 4000,
+       "p": 0.531,
+       "lo": 0.5155125833691487,
+       "hi": 0.5464279311468898
+      },
+      "behind": {
+       "k": 1813,
+       "n": 4000,
+       "p": 0.45325,
+       "lo": 0.43787519408683473,
+       "hi": 0.46871451386075247
+      },
+      "records_sha256": "971f2ca096cdb07077762c822826bdefd6a80722501db47ab946169a265465d7",
+      "engine": "core"
+     },
+     {
+      "seed": 731000002,
+      "net": {
+       "n": 4000,
+       "mean": 1.039375,
+       "sd": 11.341193401768576,
+       "se": 0.17932001267030898,
+       "lo": 0.6879142334589281,
+       "hi": 1.3908357665410718
+      },
+      "ahead": {
+       "k": 2163,
+       "n": 4000,
+       "p": 0.54075,
+       "lo": 0.5252749337990369,
+       "hi": 0.5561468715728523
+      },
+      "behind": {
+       "k": 1767,
+       "n": 4000,
+       "p": 0.44175,
+       "lo": 0.4264238040066827,
+       "hi": 0.45718797113656756
+      },
+      "records_sha256": "3b18a82feb33b7f1a4f978eaf6a5c598a1a63d26c7b8e24c07f661e5531bc7a5",
+      "engine": "core"
+     },
+     {
+      "seed": 731000003,
+      "net": {
+       "n": 4000,
+       "mean": 1.026375,
+       "sd": 11.443173878626467,
+       "se": 0.18093246558901413,
+       "lo": 0.6717538838114997,
+       "hi": 1.3809961161885003
+      },
+      "ahead": {
+       "k": 2090,
+       "n": 4000,
+       "p": 0.5225,
+       "lo": 0.5070066456495388,
+       "hi": 0.5379501794024246
+      },
+      "behind": {
+       "k": 1832,
+       "n": 4000,
+       "p": 0.458,
+       "lo": 0.4426075396292244,
+       "hi": 0.47347305360711067
+      },
+      "records_sha256": "28da16e4c5cc2c9a641929937bb4e942588c5117126eb249158cc2109c4c08ee",
+      "engine": "core"
+     },
+     {
+      "seed": 731000004,
+      "net": {
+       "n": 4000,
+       "mean": 1.194875,
+       "sd": 11.258675573898316,
+       "se": 0.17801529125211027,
+       "lo": 0.8459714404484556,
+       "hi": 1.5437785595515443
+      },
+      "ahead": {
+       "k": 2143,
+       "n": 4000,
+       "p": 0.53575,
+       "lo": 0.520267859586264,
+       "hi": 0.5511635402185222
+      },
+      "behind": {
+       "k": 1808,
+       "n": 4000,
+       "p": 0.452,
+       "lo": 0.43663007500890494,
+       "hi": 0.4674620315469066
+      },
+      "records_sha256": "25020c291ea64d77dd9f53f4c9d76f96b1f88ca6264ab034f02df4fd4e29bd72",
+      "engine": "core"
+     },
+     {
+      "seed": 731000005,
+      "net": {
+       "n": 4000,
+       "mean": 1.2485,
+       "sd": 11.284101891106452,
+       "se": 0.1784173166265485,
+       "lo": 0.8988084851936855,
+       "hi": 1.5981915148063144
+      },
+      "ahead": {
+       "k": 2111,
+       "n": 4000,
+       "p": 0.52775,
+       "lo": 0.5122597827227682,
+       "hi": 0.5431869681746535
+      },
+      "behind": {
+       "k": 1827,
+       "n": 4000,
+       "p": 0.45675,
+       "lo": 0.44136204856670835,
+       "hi": 0.4722209432778509
+      },
+      "records_sha256": "f9f47387eb894b8763d431f4edff1f37f9be8d564d760576708304ef35b91fc3",
+      "engine": "core"
+     }
+    ],
+    "pooled": {
+     "sessions": 20000,
+     "net": {
+      "n": 20000,
+      "mean": 1.124075,
+      "sd": 11.376666441508299,
+      "se": 0.08044517988087946,
+      "lo": 0.96640534470363,
+      "hi": 1.2817446552963698
+     },
+     "ahead": {
+      "k": 10631,
+      "n": 20000,
+      "p": 0.53155,
+      "lo": 0.5246288926317896,
+      "hi": 0.5384589898930702
+     },
+     "tied": {
+      "k": 322,
+      "n": 20000,
+      "p": 0.0161,
+      "lo": 0.014446318642886452,
+      "hi": 0.0179395338522116
+     },
+     "behind": {
+      "k": 9047,
+      "n": 20000,
+      "p": 0.45235,
+      "lo": 0.4454618267202558,
+      "hi": 0.4592564743158909
+     },
+     "mean_rounds_observed": 968.14485,
+     "mean_wagers_scored": 100.0,
+     "net_sd_per_session": 11.376666441508299
+    },
+    "earlier": {
+     "source": "results/stress_full.json",
+     "sessions": 200000,
+     "seed": 20240229,
+     "net": {
+      "mean": 1.02087,
+      "se": 0.025429261795268013,
+      "lo": 0.9710295627278343,
+      "hi": 1.0707104372721656
+     }
+    },
+    "fresh_vs_earlier": {
+     "diff": 0.10320499999999999,
+     "se": 0.08436868092793279,
+     "z": 1.2232619837704595,
+     "p_two_sided": 0.22123076095659955
+    },
+    "replications_whose_interval_covers_earlier_estimate": 5
+   },
+   {
+    "key": "ordinary_6to5",
+    "label": "Ordinary table, 6 to 5",
+    "description": "Ordinary table with naturals paying 6 to 5.",
+    "config": {
+     "cut": 208,
+     "natural_payout_tenths": 12,
+     "dealer_hits_soft17": true,
+     "dealer_plays_when_all_bust": false,
+     "burn_cards": 1,
+     "other_seats": 3,
+     "hole_visibility": "when_played",
+     "miss_ppm": 20000,
+     "miss_aware": true,
+     "burn_count_known": true,
+     "estimator": "pool",
+     "join_mid_shoe": false,
+     "phantom_seat": false,
+     "no_mid_shoe_entry": false,
+     "tc_threshold": 2,
+     "start_balance_tenths": 1000,
+     "target_wagers": 100,
+     "max_observed": 3000,
+     "window": 100
+    },
+    "replications": [
+     {
+      "seed": 731000001,
+      "net": {
+       "n": 4000,
+       "mean": -0.46314999999999995,
+       "sd": 11.349246822074013,
+       "se": 0.17944734842590812,
+       "lo": -0.8148603400359902,
+       "hi": -0.11143965996400967
+      },
+      "ahead": {
+       "k": 1918,
+       "n": 4000,
+       "p": 0.4795,
+       "lo": 0.4640452379602331,
+       "hi": 0.49499409921464477
+      },
+      "behind": {
+       "k": 2046,
+       "n": 4000,
+       "p": 0.5115,
+       "lo": 0.496005618644316,
+       "hi": 0.5269723141600207
+      },
+      "records_sha256": "465c92749129b2e70bbc643093588956159b63d1176de3343f0c49fa908e20ab",
+      "engine": "core"
+     },
+     {
+      "seed": 731000002,
+      "net": {
+       "n": 4000,
+       "mean": -0.539,
+       "sd": 11.150405458344165,
+       "se": 0.17630339041370657,
+       "lo": -0.8845482955631692,
+       "hi": -0.1934517044368309
+      },
+      "ahead": {
+       "k": 1925,
+       "n": 4000,
+       "p": 0.48125,
+       "lo": 0.46579143174774396,
+       "hi": 0.49674454737562
+      },
+      "behind": {
+       "k": 2043,
+       "n": 4000,
+       "p": 0.51075,
+       "lo": 0.49525582170148214,
+       "hi": 0.5262235502677892
+      },
+      "records_sha256": "8b101c4b17b9f95ab2d03ce9de9713038be49dc2c478e493230844f85c89927e",
+      "engine": "core"
+     },
+     {
+      "seed": 731000003,
+      "net": {
+       "n": 4000,
+       "mean": -0.5560499999999999,
+       "sd": 11.253757601909712,
+       "se": 0.17793753128734577,
+       "lo": -0.9048011528211667,
+       "hi": -0.20729884717883318
+      },
+      "ahead": {
+       "k": 1884,
+       "n": 4000,
+       "p": 0.471,
+       "lo": 0.455566429843681,
+       "hi": 0.48648921786712174
+      },
+      "behind": {
+       "k": 2083,
+       "n": 4000,
+       "p": 0.52075,
+       "lo": 0.5052559803181247,
+       "hi": 0.5362042027853529
+      },
+      "records_sha256": "03994b44fb4321227f1adf189f354fc51bf4e7aec493e499b28ea0474fd0d6cb",
+      "engine": "core"
+     },
+     {
+      "seed": 731000004,
+      "net": {
+       "n": 4000,
+       "mean": -0.394,
+       "sd": 11.078855954579227,
+       "se": 0.1751720934269466,
+       "lo": -0.7373309942133008,
+       "hi": -0.05066900578669914
+      },
+      "ahead": {
+       "k": 1922,
+       "n": 4000,
+       "p": 0.4805,
+       "lo": 0.4650430397193218,
+       "hi": 0.49599437856897666
+      },
+      "behind": {
+       "k": 2043,
+       "n": 4000,
+       "p": 0.51075,
+       "lo": 0.49525582170148214,
+       "hi": 0.5262235502677892
+      },
+      "records_sha256": "4c99f4f6da1ed7f4acb224ae15556c87778edcc943e701d873a6fe5c8549bfa8",
+      "engine": "core"
+     },
+     {
+      "seed": 731000005,
+      "net": {
+       "n": 4000,
+       "mean": -0.34285,
+       "sd": 11.091182870274274,
+       "se": 0.1753669990775527,
+       "lo": -0.6865630022688722,
+       "hi": 0.0008630022688722039
+      },
+      "ahead": {
+       "k": 1916,
+       "n": 4000,
+       "p": 0.479,
+       "lo": 0.46354636034721186,
+       "hi": 0.4944939362709557
+      },
+      "behind": {
+       "k": 2061,
+       "n": 4000,
+       "p": 0.51525,
+       "lo": 0.4997551260506324,
+       "hi": 0.5307156109290319
+      },
+      "records_sha256": "1a066f306b06f037601ec6e384ba40129a5067b92f40511091a2427cd3137957",
+      "engine": "core"
+     }
+    ],
+    "pooled": {
+     "sessions": 20000,
+     "net": {
+      "n": 20000,
+      "mean": -0.45901000000000003,
+      "sd": 11.184344696861542,
+      "se": 0.07908525978278598,
+      "lo": -0.6140142608822545,
+      "hi": -0.30400573911774553
+     },
+     "ahead": {
+      "k": 9565,
+      "n": 20000,
+      "p": 0.47825,
+      "lo": 0.47133188045894703,
+      "hi": 0.4851764731094935
+     },
+     "tied": {
+      "k": 159,
+      "n": 20000,
+      "p": 0.00795,
+      "lo": 0.0068101987906726315,
+      "hi": 0.00927878389213993
+     },
+     "behind": {
+      "k": 10276,
+      "n": 20000,
+      "p": 0.5138,
+      "lo": 0.5068711352289804,
+      "hi": 0.5207235645758711
+     },
+     "mean_rounds_observed": 968.14485,
+     "mean_wagers_scored": 100.0,
+     "net_sd_per_session": 11.184344696861542
+    },
+    "earlier": {
+     "source": "results/stress_full.json",
+     "sessions": 200000,
+     "seed": 20240229,
+     "net": {
+      "mean": -0.557193,
+      "se": 0.025003458854097136,
+      "lo": -0.6061988788429595,
+      "hi": -0.5081871211570406
+     }
+    },
+    "fresh_vs_earlier": {
+     "diff": 0.09818300000000002,
+     "se": 0.08294366322739354,
+     "z": 1.18373117583229,
+     "p_two_sided": 0.23651949386185633
+    },
+    "replications_whose_interval_covers_earlier_estimate": 5
+   }
+  ]
+ },
+ "synthetic_recordings": {
+  "recordings_per_profile": 2,
+  "tables_per_recording": 4,
+  "shoes_per_table": 25,
+  "holdout_fraction": 0.5,
+  "split": "within each recording, chronological by whole shoe; the later half is reserved",
+  "seed_base": 880000,
+  "profiles": [
+   {
+    "profile": "table_3seats",
+    "label": "Three-seat table, 3 to 2",
+    "description": "Finite six-deck shoe, three seats, one unseen burn card, down card seen only when turned.",
+    "source_ids": "SYNTHETIC-table_3seats-seed880000 .. seed880001",
+    "events": 106843,
+    "shoes_total": 200,
+    "importer_rejections": 0,
+    "replay_exclusions": 0,
+    "unknown_boundary_rounds": 97,
+    "sealed_pass": {
+     "shoes_left_sealed": 100,
+     "rounds_left_sealed": 2142,
+     "holdout_rounds_or_decisions_visible_while_sealed": 0
+    },
+    "exploration_identical_in_both_passes": true,
+    "exploration": {
+     "shoes": 100,
+     "rounds": 2156,
+     "rounds_selected": 348,
+     "selected_fraction": {
+      "k": 348,
+      "n": 2156,
+      "p": 0.1614100185528757,
+      "lo": 0.14648463761209346,
+      "hi": 0.1775398207399645
+     },
+     "selected_rounds_scored": 348,
+     "selected_rounds_outcome_unknown": 0,
+     "unknown_reasons": {},
+     "scored_selected_wagers_per_shoe": 3.48,
+     "rounds_per_shoe": 21.56,
+     "net_per_wager_selected": {
+      "wagers": 348,
+      "net": 8.0,
+      "point": 0.022988505747126436,
+      "lo": -0.09862674936386769,
+      "hi": 0.15117380839378933,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_not_selected": {
+      "wagers": 1808,
+      "net": 35.5,
+      "point": 0.01963495575221239,
+      "lo": -0.036583891989445755,
+      "hi": 0.07362162665342742,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_every_round": {
+      "wagers": 2156,
+      "net": 43.5,
+      "point": 0.020176252319109463,
+      "lo": -0.02890831168480601,
+      "hi": 0.06886258749028838,
+      "usable_resamples": 2000
+     },
+     "selected_minus_not_selected": {
+      "point": 0.003353549994914048,
+      "lo": -0.12440775004984547,
+      "hi": 0.1397317906696511,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected": {
+      "observed": {
+       "k": 140,
+       "n": 348,
+       "p": 0.40229885057471265,
+       "lo": 0.35211659881882423,
+       "hi": 0.45461453449354
+      },
+      "point": 0.40229885057471265,
+      "lo": 0.35962242604408357,
+      "hi": 0.45,
+      "usable_resamples": 2000
+     },
+     "first_card_high_not_selected": {
+      "observed": {
+       "k": 685,
+       "n": 1808,
+       "p": 0.3788716814159292,
+       "lo": 0.3567900266393065,
+       "hi": 0.4014669677198529
+      },
+      "point": 0.3788716814159292,
+      "lo": 0.35648366543792265,
+      "hi": 0.4003259767627123,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "point": 0.017683465959328015,
+      "lo": -0.024992958571301082,
+      "hi": 0.06538461538461537,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_not_selected": {
+      "point": 0.023427169158783456,
+      "lo": -0.02309386648729442,
+      "hi": 0.07088953257504638,
+      "usable_resamples": 2000
+     },
+     "fresh_deck_probability": 0.38461538461538464,
+     "brier_model_minus_constant": {
+      "point": -0.00022852324555336367,
+      "lo": -0.0010545396598104454,
+      "hi": 0.0006466818161736981,
+      "usable_resamples": 2000
+     },
+     "calibration": [
+      {
+       "p_from": 0.0,
+       "p_to": 0.355,
+       "rounds": 118,
+       "mean_model_probability": 0.3414493813559322,
+       "observed": {
+        "k": 37,
+        "n": 118,
+        "p": 0.3135593220338983,
+        "lo": 0.23684990597759867,
+        "hi": 0.40202506789519576
+       }
+      },
+      {
+       "p_from": 0.355,
+       "p_to": 0.37,
+       "rounds": 228,
+       "mean_model_probability": 0.3637839605263157,
+       "observed": {
+        "k": 83,
+        "n": 228,
+        "p": 0.36403508771929827,
+        "lo": 0.3043113210289994,
+        "hi": 0.4282645507957603
+       }
+      },
+      {
+       "p_from": 0.37,
+       "p_to": 0.385,
+       "rounds": 694,
+       "mean_model_probability": 0.37930393227665676,
+       "observed": {
+        "k": 272,
+        "n": 694,
+        "p": 0.3919308357348703,
+        "lo": 0.35630064100132164,
+        "hi": 0.4287508229035458
+       }
+      },
+      {
+       "p_from": 0.385,
+       "p_to": 0.4,
+       "rounds": 597,
+       "mean_model_probability": 0.3911976716917926,
+       "observed": {
+        "k": 223,
+        "n": 597,
+        "p": 0.37353433835845895,
+        "lo": 0.3356548356625163,
+        "hi": 0.4130309486101329
+       }
+      },
+      {
+       "p_from": 0.4,
+       "p_to": 0.415,
+       "rounds": 264,
+       "mean_model_probability": 0.4061921628787876,
+       "observed": {
+        "k": 104,
+        "n": 264,
+        "p": 0.3939393939393939,
+        "lo": 0.3369237949734783,
+        "hi": 0.45399729600859734
+       }
+      },
+      {
+       "p_from": 0.415,
+       "p_to": 0.43,
+       "rounds": 124,
+       "mean_model_probability": 0.42094648387096767,
+       "observed": {
+        "k": 49,
+        "n": 124,
+        "p": 0.3951612903225806,
+        "lo": 0.31350701447738827,
+        "hi": 0.4831160822875925
+       }
+      },
+      {
+       "p_from": 0.43,
+       "p_to": 1.0,
+       "rounds": 131,
+       "mean_model_probability": 0.4463395114503817,
+       "observed": {
+        "k": 57,
+        "n": 131,
+        "p": 0.4351145038167939,
+        "lo": 0.3532632308838599,
+        "hi": 0.520662784536918
+       }
+      }
+     ],
+     "selection_bias_check": {
+      "scored": {
+       "rounds": 348,
+       "mean_model_probability": 0.4241760545977012,
+       "first_card_high": {
+        "k": 140,
+        "n": 348,
+        "p": 0.40229885057471265,
+        "lo": 0.35211659881882423,
+        "hi": 0.45461453449354
+       }
+      },
+      "outcome_unknown": {
+       "rounds": 0,
+       "mean_model_probability": null,
+       "first_card_high": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+       }
+      }
+     },
+     "by_recording": {
+      "columns": [
+       "selected_wagers",
+       "selected_net",
+       "other_wagers",
+       "other_net",
+       "selected_first_card_high",
+       "selected_first_cards"
+      ],
+      "rows": [
+       [
+        175,
+        10.0,
+        907,
+        -31.5,
+        70,
+        175
+       ],
+       [
+        173,
+        -2.0,
+        901,
+        67.0,
+        70,
+        173
+       ]
+      ]
+     },
+     "bootstrap_resamples": 2000
+    },
+    "holdout": {
+     "shoes": 100,
+     "rounds": 2142,
+     "rounds_selected": 353,
+     "selected_fraction": {
+      "k": 353,
+      "n": 2142,
+      "p": 0.16479925303454715,
+      "lo": 0.14969065462428352,
+      "hi": 0.1811079959017469
+     },
+     "selected_rounds_scored": 353,
+     "selected_rounds_outcome_unknown": 0,
+     "unknown_reasons": {},
+     "scored_selected_wagers_per_shoe": 3.53,
+     "rounds_per_shoe": 21.42,
+     "net_per_wager_selected": {
+      "wagers": 353,
+      "net": 15.5,
+      "point": 0.043909348441926344,
+      "lo": -0.0618018003432309,
+      "hi": 0.1529090994195843,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_not_selected": {
+      "wagers": 1789,
+      "net": -3.0,
+      "point": -0.0016769144773616546,
+      "lo": -0.05558966573350345,
+      "hi": 0.05142138193688788,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_every_round": {
+      "wagers": 2142,
+      "net": 12.5,
+      "point": 0.005835667600373483,
+      "lo": -0.04482120466351508,
+      "hi": 0.0536479466185636,
+      "usable_resamples": 2000
+     },
+     "selected_minus_not_selected": {
+      "point": 0.045586262919287995,
+      "lo": -0.07368030631511205,
+      "hi": 0.16420458542146507,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected": {
+      "observed": {
+       "k": 155,
+       "n": 353,
+       "p": 0.43909348441926344,
+       "lo": 0.38825364109067495,
+       "hi": 0.4912446656864905
+      },
+      "point": 0.43909348441926344,
+      "lo": 0.38018558169725275,
+      "hi": 0.4953634405707363,
+      "usable_resamples": 2000
+     },
+     "first_card_high_not_selected": {
+      "observed": {
+       "k": 697,
+       "n": 1789,
+       "p": 0.38960313024035775,
+       "lo": 0.3672651623971896,
+       "hi": 0.4124141851231286
+      },
+      "point": 0.38960313024035775,
+      "lo": 0.3650975765252623,
+      "hi": 0.41246413683012717,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "point": 0.0544780998038788,
+      "lo": -0.004429802918131906,
+      "hi": 0.11074805595535163,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_not_selected": {
+      "point": 0.04949035417890568,
+      "lo": -0.013098975296688336,
+      "hi": 0.11340393478003795,
+      "usable_resamples": 2000
+     },
+     "fresh_deck_probability": 0.38461538461538464,
+     "brier_model_minus_constant": {
+      "point": -0.0005536651095987555,
+      "lo": -0.0016400669827609294,
+      "hi": 0.0005273683710411055,
+      "usable_resamples": 2000
+     },
+     "calibration": [
+      {
+       "p_from": 0.0,
+       "p_to": 0.355,
+       "rounds": 181,
+       "mean_model_probability": 0.33832815469613264,
+       "observed": {
+        "k": 66,
+        "n": 181,
+        "p": 0.36464088397790057,
+        "lo": 0.29800796600796137,
+        "hi": 0.43689999072087754
+       }
+      },
+      {
+       "p_from": 0.355,
+       "p_to": 0.37,
+       "rounds": 272,
+       "mean_model_probability": 0.3638307463235294,
+       "observed": {
+        "k": 103,
+        "n": 272,
+        "p": 0.3786764705882353,
+        "lo": 0.32309958217031526,
+        "hi": 0.4376325417019626
+       }
+      },
+      {
+       "p_from": 0.37,
+       "p_to": 0.385,
+       "rounds": 724,
+       "mean_model_probability": 0.3788899820441985,
+       "observed": {
+        "k": 275,
+        "n": 724,
+        "p": 0.3798342541436464,
+        "lo": 0.34520290577872415,
+        "hi": 0.4157340429327048
+       }
+      },
+      {
+       "p_from": 0.385,
+       "p_to": 0.4,
+       "rounds": 506,
+       "mean_model_probability": 0.3914011482213439,
+       "observed": {
+        "k": 212,
+        "n": 506,
+        "p": 0.4189723320158103,
+        "lo": 0.37675110422647723,
+        "hi": 0.46241458428054855
+       }
+      },
+      {
+       "p_from": 0.4,
+       "p_to": 0.415,
+       "rounds": 243,
+       "mean_model_probability": 0.4063980411522633,
+       "observed": {
+        "k": 99,
+        "n": 243,
+        "p": 0.4074074074074074,
+        "lo": 0.3475355145377599,
+        "hi": 0.47016123618235284
+       }
+      },
+      {
+       "p_from": 0.415,
+       "p_to": 0.43,
+       "rounds": 111,
+       "mean_model_probability": 0.4216301261261262,
+       "observed": {
+        "k": 50,
+        "n": 111,
+        "p": 0.45045045045045046,
+        "lo": 0.36109608671838495,
+        "hi": 0.5431196894224019
+       }
+      },
+      {
+       "p_from": 0.43,
+       "p_to": 1.0,
+       "rounds": 105,
+       "mean_model_probability": 0.45031540000000003,
+       "observed": {
+        "k": 47,
+        "n": 105,
+        "p": 0.44761904761904764,
+        "lo": 0.3560327891916607,
+        "hi": 0.5429027807723413
+       }
+      }
+     ],
+     "selection_bias_check": {
+      "scored": {
+       "rounds": 353,
+       "mean_model_probability": 0.4222052804532577,
+       "first_card_high": {
+        "k": 155,
+        "n": 353,
+        "p": 0.43909348441926344,
+        "lo": 0.38825364109067495,
+        "hi": 0.4912446656864905
+       }
+      },
+      "outcome_unknown": {
+       "rounds": 0,
+       "mean_model_probability": null,
+       "first_card_high": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+       }
+      }
+     },
+     "by_recording": {
+      "columns": [
+       "selected_wagers",
+       "selected_net",
+       "other_wagers",
+       "other_net",
+       "selected_first_card_high",
+       "selected_first_cards"
+      ],
+      "rows": [
+       [
+        174,
+        5.5,
+        893,
+        -13.0,
+        86,
+        174
+       ],
+       [
+        179,
+        10.0,
+        896,
+        10.0,
+        69,
+        179
+       ]
+      ]
+     },
+     "bootstrap_resamples": 2000
+    },
+    "elapsed_seconds": 1.1,
+    "exploration_vs_holdout": {
+     "net_per_wager_selected": {
+      "diff": 0.020920842694799907,
+      "se": 0.08402934568275953,
+      "z": 0.2489706723860909,
+      "p_two_sided": 0.8033834672626329
+     },
+     "selected_minus_not_selected": {
+      "diff": 0.042232712924373944,
+      "se": 0.09068112165527244,
+      "z": 0.46572772980161325,
+      "p_two_sided": 0.6414104010252712
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "diff": 0.036794633844550784,
+      "se": 0.03734788411249658,
+      "z": 0.9851865699732992,
+      "p_two_sided": 0.32453243620909145
+     }
+    },
+    "simulator_cross_check": {
+     "simulator": {
+      "net_per_wager": 0.0139825,
+      "lo": 0.010513564839052851,
+      "hi": 0.01745143516094715,
+      "se": 0.001769897400314326,
+      "sessions": 4000,
+      "seed": 731000101,
+      "selected_share_of_rounds": 0.14178454279092947,
+      "config": {
+       "cut": 234,
+       "natural_payout_tenths": 15,
+       "dealer_hits_soft17": false,
+       "dealer_plays_when_all_bust": false,
+       "burn_cards": 1,
+       "other_seats": 2,
+       "hole_visibility": "when_played",
+       "miss_ppm": 0,
+       "miss_aware": true,
+       "burn_count_known": true,
+       "estimator": "pool",
+       "join_mid_shoe": false,
+       "phantom_seat": true,
+       "no_mid_shoe_entry": false,
+       "tc_threshold": 2,
+       "start_balance_tenths": 1000,
+       "target_wagers": 100,
+       "max_observed": 3000,
+       "window": 100
+      }
+     },
+     "replay_all_shoes": {
+      "net_per_wager": 0.033523537803138374,
+      "se": 0.04197069972252163,
+      "lo": -0.04873903365300402,
+      "hi": 0.11578610925928076,
+      "wagers": 701,
+      "selected_share_of_rounds": 0.1630991158678455
+     },
+     "difference": {
+      "diff": 0.019541037803138372,
+      "se": 0.04200800128553746,
+      "z": 0.46517418599170474,
+      "p_two_sided": 0.6418067231155553
+     },
+     "agreement_expected": true,
+     "note": null
+    }
+   },
+   {
+    "profile": "six_to_five",
+    "label": "Three-seat table, 6 to 5",
+    "description": "The same table with naturals paying 6 to 5.",
+    "source_ids": "SYNTHETIC-six_to_five-seed881000 .. seed881001",
+    "events": 107184,
+    "shoes_total": 200,
+    "importer_rejections": 0,
+    "replay_exclusions": 0,
+    "unknown_boundary_rounds": 101,
+    "sealed_pass": {
+     "shoes_left_sealed": 100,
+     "rounds_left_sealed": 2160,
+     "holdout_rounds_or_decisions_visible_while_sealed": 0
+    },
+    "exploration_identical_in_both_passes": true,
+    "exploration": {
+     "shoes": 100,
+     "rounds": 2171,
+     "rounds_selected": 267,
+     "selected_fraction": {
+      "k": 267,
+      "n": 2171,
+      "p": 0.12298479963150621,
+      "lo": 0.10983198819699377,
+      "hi": 0.13746946756628664
+     },
+     "selected_rounds_scored": 267,
+     "selected_rounds_outcome_unknown": 0,
+     "unknown_reasons": {},
+     "scored_selected_wagers_per_shoe": 2.67,
+     "rounds_per_shoe": 21.71,
+     "net_per_wager_selected": {
+      "wagers": 267,
+      "net": 23.4,
+      "point": 0.08764044943820225,
+      "lo": -0.03940573743187966,
+      "hi": 0.21796976821682465,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_not_selected": {
+      "wagers": 1904,
+      "net": -86.4,
+      "point": -0.04537815126050421,
+      "lo": -0.096039402181883,
+      "hi": 0.0058561343065169184,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_every_round": {
+      "wagers": 2171,
+      "net": -63.0,
+      "point": -0.029018885306310457,
+      "lo": -0.07304425217273239,
+      "hi": 0.015329898898725436,
+      "usable_resamples": 2000
+     },
+     "selected_minus_not_selected": {
+      "point": 0.13301860069870647,
+      "lo": -0.005622756217317073,
+      "hi": 0.2718754881917063,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected": {
+      "observed": {
+       "k": 114,
+       "n": 267,
+       "p": 0.42696629213483145,
+       "lo": 0.3690846299665658,
+       "hi": 0.4869196901629486
+      },
+      "point": 0.42696629213483145,
+      "lo": 0.38056350114416476,
+      "hi": 0.47863636363636364,
+      "usable_resamples": 2000
+     },
+     "first_card_high_not_selected": {
+      "observed": {
+       "k": 759,
+       "n": 1904,
+       "p": 0.39863445378151263,
+       "lo": 0.3768674252384293,
+       "hi": 0.42080968350906567
+      },
+      "point": 0.39863445378151263,
+      "lo": 0.3779895990278612,
+      "hi": 0.42001610755406343,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "point": 0.04235090751944681,
+      "lo": -0.004051883471219893,
+      "hi": 0.094020979020979,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_not_selected": {
+      "point": 0.028331838353318817,
+      "lo": -0.02124716077249511,
+      "hi": 0.08399840424116341,
+      "usable_resamples": 2000
+     },
+     "fresh_deck_probability": 0.38461538461538464,
+     "brier_model_minus_constant": {
+      "point": 0.0003836969079669128,
+      "lo": -0.0006504271024174363,
+      "hi": 0.0014089888739074157,
+      "usable_resamples": 2000
+     },
+     "calibration": [
+      {
+       "p_from": 0.0,
+       "p_to": 0.355,
+       "rounds": 292,
+       "mean_model_probability": 0.33460918150684943,
+       "observed": {
+        "k": 115,
+        "n": 292,
+        "p": 0.3938356164383562,
+        "lo": 0.33952066582534124,
+        "hi": 0.4509076255738793
+       }
+      },
+      {
+       "p_from": 0.355,
+       "p_to": 0.37,
+       "rounds": 325,
+       "mean_model_probability": 0.3630033446153847,
+       "observed": {
+        "k": 120,
+        "n": 325,
+        "p": 0.36923076923076925,
+        "lo": 0.318575853452968,
+        "hi": 0.4229409239484254
+       }
+      },
+      {
+       "p_from": 0.37,
+       "p_to": 0.385,
+       "rounds": 633,
+       "mean_model_probability": 0.379398770932069,
+       "observed": {
+        "k": 259,
+        "n": 633,
+        "p": 0.40916271721958924,
+        "lo": 0.37151982161321434,
+        "hi": 0.44790148268918223
+       }
+      },
+      {
+       "p_from": 0.385,
+       "p_to": 0.4,
+       "rounds": 526,
+       "mean_model_probability": 0.3914101863117873,
+       "observed": {
+        "k": 207,
+        "n": 526,
+        "p": 0.3935361216730038,
+        "lo": 0.352703090683976,
+        "hi": 0.43591292239796287
+       }
+      },
+      {
+       "p_from": 0.4,
+       "p_to": 0.415,
+       "rounds": 245,
+       "mean_model_probability": 0.4063077551020407,
+       "observed": {
+        "k": 111,
+        "n": 245,
+        "p": 0.4530612244897959,
+        "lo": 0.39193232884055706,
+        "hi": 0.5156393430625041
+       }
+      },
+      {
+       "p_from": 0.415,
+       "p_to": 0.43,
+       "rounds": 76,
+       "mean_model_probability": 0.42125848684210526,
+       "observed": {
+        "k": 28,
+        "n": 76,
+        "p": 0.3684210526315789,
+        "lo": 0.26875422603103505,
+        "hi": 0.48074934898610644
+       }
+      },
+      {
+       "p_from": 0.43,
+       "p_to": 1.0,
+       "rounds": 74,
+       "mean_model_probability": 0.44463383783783783,
+       "observed": {
+        "k": 33,
+        "n": 74,
+        "p": 0.44594594594594594,
+        "lo": 0.3381582232846784,
+        "hi": 0.5590687798933092
+       }
+      }
+     ],
+     "selection_bias_check": {
+      "scored": {
+       "rounds": 267,
+       "mean_model_probability": 0.41875526591760304,
+       "first_card_high": {
+        "k": 114,
+        "n": 267,
+        "p": 0.42696629213483145,
+        "lo": 0.3690846299665658,
+        "hi": 0.4869196901629486
+       }
+      },
+      "outcome_unknown": {
+       "rounds": 0,
+       "mean_model_probability": null,
+       "first_card_high": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+       }
+      }
+     },
+     "by_recording": {
+      "columns": [
+       "selected_wagers",
+       "selected_net",
+       "other_wagers",
+       "other_net",
+       "selected_first_card_high",
+       "selected_first_cards"
+      ],
+      "rows": [
+       [
+        179,
+        12.8,
+        908,
+        -77.6,
+        80,
+        179
+       ],
+       [
+        88,
+        10.6,
+        996,
+        -8.8,
+        34,
+        88
+       ]
+      ]
+     },
+     "bootstrap_resamples": 2000
+    },
+    "holdout": {
+     "shoes": 100,
+     "rounds": 2160,
+     "rounds_selected": 305,
+     "selected_fraction": {
+      "k": 305,
+      "n": 2160,
+      "p": 0.1412037037037037,
+      "lo": 0.12715437452498562,
+      "hi": 0.15652697205353922
+     },
+     "selected_rounds_scored": 305,
+     "selected_rounds_outcome_unknown": 0,
+     "unknown_reasons": {},
+     "scored_selected_wagers_per_shoe": 3.05,
+     "rounds_per_shoe": 21.6,
+     "net_per_wager_selected": {
+      "wagers": 305,
+      "net": 1.8000000000000016,
+      "point": 0.0059016393442623,
+      "lo": -0.1457949465500486,
+      "hi": 0.16048648007590136,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_not_selected": {
+      "wagers": 1855,
+      "net": -14.800000000000013,
+      "point": -0.007978436657681947,
+      "lo": -0.06508418356793914,
+      "hi": 0.05074994414655943,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_every_round": {
+      "wagers": 2160,
+      "net": -13.000000000000009,
+      "point": -0.006018518518518523,
+      "lo": -0.059449212943023466,
+      "hi": 0.04907706302147812,
+      "usable_resamples": 2000
+     },
+     "selected_minus_not_selected": {
+      "point": 0.013880076001944248,
+      "lo": -0.1465707407793622,
+      "hi": 0.17723888547400535,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected": {
+      "observed": {
+       "k": 129,
+       "n": 305,
+       "p": 0.42295081967213116,
+       "lo": 0.36880337711457856,
+       "hi": 0.4790149819248176
+      },
+      "point": 0.42295081967213116,
+      "lo": 0.36531365313653136,
+      "hi": 0.4833441558441558,
+      "usable_resamples": 2000
+     },
+     "first_card_high_not_selected": {
+      "observed": {
+       "k": 735,
+       "n": 1855,
+       "p": 0.39622641509433965,
+       "lo": 0.3742049123879292,
+       "hi": 0.41867683222075003
+      },
+      "point": 0.39622641509433965,
+      "lo": 0.37374424778835863,
+      "hi": 0.4177900396550994,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "point": 0.038335435056746525,
+      "lo": -0.01930173147885328,
+      "hi": 0.09872877122877115,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_not_selected": {
+      "point": 0.026724404577791516,
+      "lo": -0.036233508016523655,
+      "hi": 0.09292393920436616,
+      "usable_resamples": 2000
+     },
+     "fresh_deck_probability": 0.38461538461538464,
+     "brier_model_minus_constant": {
+      "point": -0.0015252478626734123,
+      "lo": -0.0025565173009704906,
+      "hi": -0.00047568734885182696,
+      "usable_resamples": 2000
+     },
+     "calibration": [
+      {
+       "p_from": 0.0,
+       "p_to": 0.355,
+       "rounds": 224,
+       "mean_model_probability": 0.33437930803571436,
+       "observed": {
+        "k": 66,
+        "n": 224,
+        "p": 0.29464285714285715,
+        "lo": 0.2388091644541733,
+        "hi": 0.3574012861100419
+       }
+      },
+      {
+       "p_from": 0.355,
+       "p_to": 0.37,
+       "rounds": 229,
+       "mean_model_probability": 0.3638899344978167,
+       "observed": {
+        "k": 74,
+        "n": 229,
+        "p": 0.3231441048034934,
+        "lo": 0.26592018009325225,
+        "hi": 0.3862036280539203
+       }
+      },
+      {
+       "p_from": 0.37,
+       "p_to": 0.385,
+       "rounds": 632,
+       "mean_model_probability": 0.37926919303797413,
+       "observed": {
+        "k": 254,
+        "n": 632,
+        "p": 0.40189873417721517,
+        "lo": 0.3643785276555518,
+        "hi": 0.4406043052821039
+       }
+      },
+      {
+       "p_from": 0.385,
+       "p_to": 0.4,
+       "rounds": 589,
+       "mean_model_probability": 0.39155002207130746,
+       "observed": {
+        "k": 247,
+        "n": 589,
+        "p": 0.41935483870967744,
+        "lo": 0.38015251598711586,
+        "hi": 0.4596022808704149
+       }
+      },
+      {
+       "p_from": 0.4,
+       "p_to": 0.415,
+       "rounds": 288,
+       "mean_model_probability": 0.4063579826388887,
+       "observed": {
+        "k": 137,
+        "n": 288,
+        "p": 0.4756944444444444,
+        "lo": 0.41871661522843856,
+        "hi": 0.5333121333373998
+       }
+      },
+      {
+       "p_from": 0.415,
+       "p_to": 0.43,
+       "rounds": 118,
+       "mean_model_probability": 0.42016329661016955,
+       "observed": {
+        "k": 56,
+        "n": 118,
+        "p": 0.4745762711864407,
+        "lo": 0.38670795460749935,
+        "hi": 0.5640477236478817
+       }
+      },
+      {
+       "p_from": 0.43,
+       "p_to": 1.0,
+       "rounds": 80,
+       "mean_model_probability": 0.4535099125000001,
+       "observed": {
+        "k": 30,
+        "n": 80,
+        "p": 0.375,
+        "lo": 0.27694178701531175,
+        "hi": 0.48451274536857
+       }
+      }
+     ],
+     "selection_bias_check": {
+      "scored": {
+       "rounds": 305,
+       "mean_model_probability": 0.4224479573770492,
+       "first_card_high": {
+        "k": 129,
+        "n": 305,
+        "p": 0.42295081967213116,
+        "lo": 0.36880337711457856,
+        "hi": 0.4790149819248176
+       }
+      },
+      "outcome_unknown": {
+       "rounds": 0,
+       "mean_model_probability": null,
+       "first_card_high": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+       }
+      }
+     },
+     "by_recording": {
+      "columns": [
+       "selected_wagers",
+       "selected_net",
+       "other_wagers",
+       "other_net",
+       "selected_first_card_high",
+       "selected_first_cards"
+      ],
+      "rows": [
+       [
+        159,
+        -4.2,
+        919,
+        26.0,
+        67,
+        159
+       ],
+       [
+        146,
+        6.0,
+        936,
+        -40.8,
+        62,
+        146
+       ]
+      ]
+     },
+     "bootstrap_resamples": 2000
+    },
+    "elapsed_seconds": 1.1,
+    "exploration_vs_holdout": {
+     "net_per_wager_selected": {
+      "diff": -0.08173881009393995,
+      "se": 0.10205690664082266,
+      "z": -0.8009140467250309,
+      "p_two_sided": 0.4231814075886944
+     },
+     "selected_minus_not_selected": {
+      "diff": -0.11913852469676223,
+      "se": 0.1087877709545226,
+      "z": -1.095146298627321,
+      "p_two_sided": 0.27345254791571416
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "diff": -0.004015472462700287,
+      "se": 0.03914755550565946,
+      "z": -0.10257275098875025,
+      "p_two_sided": 0.9183020703029962
+     }
+    },
+    "simulator_cross_check": {
+     "simulator": {
+      "net_per_wager": -0.0020750000000000005,
+      "lo": -0.0054859155581835715,
+      "hi": 0.0013359155581835701,
+      "se": 0.0017402950182189253,
+      "sessions": 4000,
+      "seed": 731000101,
+      "selected_share_of_rounds": 0.14178454279092947,
+      "config": {
+       "cut": 234,
+       "natural_payout_tenths": 12,
+       "dealer_hits_soft17": false,
+       "dealer_plays_when_all_bust": false,
+       "burn_cards": 1,
+       "other_seats": 2,
+       "hole_visibility": "when_played",
+       "miss_ppm": 0,
+       "miss_aware": true,
+       "burn_count_known": true,
+       "estimator": "pool",
+       "join_mid_shoe": false,
+       "phantom_seat": true,
+       "no_mid_shoe_entry": false,
+       "tc_threshold": 2,
+       "start_balance_tenths": 1000,
+       "target_wagers": 100,
+       "max_observed": 3000,
+       "window": 100
+      }
+     },
+     "replay_all_shoes": {
+      "net_per_wager": 0.044055944055944055,
+      "se": 0.05172024327017371,
+      "lo": -0.057315732753596416,
+      "hi": 0.14542762086548452,
+      "wagers": 572,
+      "selected_share_of_rounds": 0.13207111521588547
+     },
+     "difference": {
+      "diff": 0.046130944055944055,
+      "se": 0.05174951391729575,
+      "z": 0.8914275819028736,
+      "p_two_sided": 0.3726998261353345
+     },
+     "agreement_expected": true,
+     "note": null
+    }
+   },
+   {
+    "profile": "sloppy_player",
+    "label": "Recorded seat misplays and sits out",
+    "description": "The recorded seat departs from the frozen tables on some decisions and sits out some rounds, so part of the selected rounds cannot be scored.",
+    "source_ids": "SYNTHETIC-sloppy_player-seed882000 .. seed882001",
+    "events": 107030,
+    "shoes_total": 200,
+    "importer_rejections": 0,
+    "replay_exclusions": 0,
+    "unknown_boundary_rounds": 114,
+    "sealed_pass": {
+     "shoes_left_sealed": 100,
+     "rounds_left_sealed": 2261,
+     "holdout_rounds_or_decisions_visible_while_sealed": 0
+    },
+    "exploration_identical_in_both_passes": true,
+    "exploration": {
+     "shoes": 100,
+     "rounds": 2260,
+     "rounds_selected": 335,
+     "selected_fraction": {
+      "k": 335,
+      "n": 2260,
+      "p": 0.14823008849557523,
+      "lo": 0.13417775333362633,
+      "hi": 0.16347624367892036
+     },
+     "selected_rounds_scored": 231,
+     "selected_rounds_outcome_unknown": 104,
+     "unknown_reasons": {
+      "seat_did_not_wager": 78,
+      "divergence": 26
+     },
+     "scored_selected_wagers_per_shoe": 2.31,
+     "rounds_per_shoe": 22.6,
+     "net_per_wager_selected": {
+      "wagers": 231,
+      "net": 24.0,
+      "point": 0.1038961038961039,
+      "lo": -0.05272984562607204,
+      "hi": 0.28826766817838245,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_not_selected": {
+      "wagers": 1361,
+      "net": 9.0,
+      "point": 0.006612784717119765,
+      "lo": -0.051779207895279324,
+      "hi": 0.06635895416357789,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_every_round": {
+      "wagers": 1592,
+      "net": 33.0,
+      "point": 0.0207286432160804,
+      "lo": -0.03454618094542171,
+      "hi": 0.07931109585219835,
+      "usable_resamples": 2000
+     },
+     "selected_minus_not_selected": {
+      "point": 0.09728331917898414,
+      "lo": -0.07457341761980987,
+      "hi": 0.28362632804102506,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected": {
+      "observed": {
+       "k": 132,
+       "n": 335,
+       "p": 0.3940298507462687,
+       "lo": 0.34318902637922327,
+       "hi": 0.4472734505351755
+      },
+      "point": 0.3940298507462687,
+      "lo": 0.3455629691409508,
+      "hi": 0.44079635281168694,
+      "usable_resamples": 2000
+     },
+     "first_card_high_not_selected": {
+      "observed": {
+       "k": 717,
+       "n": 1925,
+       "p": 0.37246753246753245,
+       "lo": 0.35114446676924704,
+       "hi": 0.39429858260392403
+      },
+      "point": 0.37246753246753245,
+      "lo": 0.35032171935297723,
+      "hi": 0.39452663600791343,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "point": 0.009414466130884036,
+      "lo": -0.039052415474433846,
+      "hi": 0.05618096819630232,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_not_selected": {
+      "point": 0.021562318278736226,
+      "lo": -0.030400887325903042,
+      "hi": 0.06949763912529035,
+      "usable_resamples": 2000
+     },
+     "fresh_deck_probability": 0.38461538461538464,
+     "brier_model_minus_constant": {
+      "point": -0.0007752504461722154,
+      "lo": -0.0017431921084259915,
+      "hi": 0.00026608230381758595,
+      "usable_resamples": 2000
+     },
+     "calibration": [
+      {
+       "p_from": 0.0,
+       "p_to": 0.355,
+       "rounds": 213,
+       "mean_model_probability": 0.3379183333333335,
+       "observed": {
+        "k": 69,
+        "n": 213,
+        "p": 0.323943661971831,
+        "lo": 0.264696735068225,
+        "hi": 0.3894284474135191
+       }
+      },
+      {
+       "p_from": 0.355,
+       "p_to": 0.37,
+       "rounds": 294,
+       "mean_model_probability": 0.36359787414966,
+       "observed": {
+        "k": 105,
+        "n": 294,
+        "p": 0.35714285714285715,
+        "lo": 0.30453730359236664,
+        "hi": 0.4134334573198356
+       }
+      },
+      {
+       "p_from": 0.37,
+       "p_to": 0.385,
+       "rounds": 732,
+       "mean_model_probability": 0.37903047540983587,
+       "observed": {
+        "k": 272,
+        "n": 732,
+        "p": 0.37158469945355194,
+        "lo": 0.33733396092307194,
+        "hi": 0.4071762216082297
+       }
+      },
+      {
+       "p_from": 0.385,
+       "p_to": 0.4,
+       "rounds": 587,
+       "mean_model_probability": 0.3912550017035776,
+       "observed": {
+        "k": 221,
+        "n": 587,
+        "p": 0.37649063032367974,
+        "lo": 0.33821829468161907,
+        "hi": 0.4163690013936823
+       }
+      },
+      {
+       "p_from": 0.4,
+       "p_to": 0.415,
+       "rounds": 247,
+       "mean_model_probability": 0.4065448502024289,
+       "observed": {
+        "k": 106,
+        "n": 247,
+        "p": 0.4291497975708502,
+        "lo": 0.3689740980606394,
+        "hi": 0.4914955381607852
+       }
+      },
+      {
+       "p_from": 0.415,
+       "p_to": 0.43,
+       "rounds": 127,
+       "mean_model_probability": 0.42111267716535433,
+       "observed": {
+        "k": 48,
+        "n": 127,
+        "p": 0.3779527559055118,
+        "lo": 0.29837699354203334,
+        "hi": 0.4646950458603814
+       }
+      },
+      {
+       "p_from": 0.43,
+       "p_to": 1.0,
+       "rounds": 60,
+       "mean_model_probability": 0.44695305,
+       "observed": {
+        "k": 28,
+        "n": 60,
+        "p": 0.4666666666666667,
+        "lo": 0.34627906041438494,
+        "hi": 0.5910657297284211
+       }
+      }
+     ],
+     "selection_bias_check": {
+      "scored": {
+       "rounds": 231,
+       "mean_model_probability": 0.4174484285714286,
+       "first_card_high": {
+        "k": 98,
+        "n": 231,
+        "p": 0.42424242424242425,
+        "lo": 0.36225923435025326,
+        "hi": 0.48870404881209856
+       }
+      },
+      "outcome_unknown": {
+       "rounds": 104,
+       "mean_model_probability": 0.4183824711538462,
+       "first_card_high": {
+        "k": 34,
+        "n": 104,
+        "p": 0.3269230769230769,
+        "lo": 0.2443398527182713,
+        "hi": 0.4218367699491159
+       }
+      }
+     },
+     "by_recording": {
+      "columns": [
+       "selected_wagers",
+       "selected_net",
+       "other_wagers",
+       "other_net",
+       "selected_first_card_high",
+       "selected_first_cards"
+      ],
+      "rows": [
+       [
+        155,
+        23.5,
+        642,
+        10.0,
+        95,
+        229
+       ],
+       [
+        76,
+        0.5,
+        719,
+        -1.0,
+        37,
+        106
+       ]
+      ]
+     },
+     "bootstrap_resamples": 2000
+    },
+    "holdout": {
+     "shoes": 100,
+     "rounds": 2261,
+     "rounds_selected": 313,
+     "selected_fraction": {
+      "k": 313,
+      "n": 2261,
+      "p": 0.1384343210968598,
+      "lo": 0.12481123452897432,
+      "hi": 0.15328393030815002
+     },
+     "selected_rounds_scored": 226,
+     "selected_rounds_outcome_unknown": 87,
+     "unknown_reasons": {
+      "seat_did_not_wager": 65,
+      "divergence": 22
+     },
+     "scored_selected_wagers_per_shoe": 2.26,
+     "rounds_per_shoe": 22.61,
+     "net_per_wager_selected": {
+      "wagers": 226,
+      "net": -6.5,
+      "point": -0.028761061946902654,
+      "lo": -0.17115576323987539,
+      "hi": 0.1274254736464038,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_not_selected": {
+      "wagers": 1391,
+      "net": 21.5,
+      "point": 0.015456506110711718,
+      "lo": -0.0403809691011236,
+      "hi": 0.07137527183548971,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_every_round": {
+      "wagers": 1617,
+      "net": 15.0,
+      "point": 0.00927643784786642,
+      "lo": -0.042792542486919015,
+      "hi": 0.06359115916349477,
+      "usable_resamples": 2000
+     },
+     "selected_minus_not_selected": {
+      "point": -0.04421756805761437,
+      "lo": -0.20190661086577083,
+      "hi": 0.12374116525532614,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected": {
+      "observed": {
+       "k": 126,
+       "n": 313,
+       "p": 0.402555910543131,
+       "lo": 0.34972503588470444,
+       "hi": 0.45774965436875475
+      },
+      "point": 0.402555910543131,
+      "lo": 0.36153846153846153,
+      "hi": 0.4493755149427009,
+      "usable_resamples": 2000
+     },
+     "first_card_high_not_selected": {
+      "observed": {
+       "k": 738,
+       "n": 1948,
+       "p": 0.3788501026694045,
+       "lo": 0.35756645291700334,
+       "hi": 0.4006106275692451
+      },
+      "point": 0.3788501026694045,
+      "lo": 0.356072247751005,
+      "hi": 0.4024586575037062,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "point": 0.017940525927746365,
+      "lo": -0.023076923076923106,
+      "hi": 0.06476013032731624,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_not_selected": {
+      "point": 0.023705807873726503,
+      "lo": -0.022002591037949774,
+      "hi": 0.07328350604489413,
+      "usable_resamples": 2000
+     },
+     "fresh_deck_probability": 0.38461538461538464,
+     "brier_model_minus_constant": {
+      "point": -0.0005429184785158692,
+      "lo": -0.0016008357413767396,
+      "hi": 0.0005293983039981571,
+      "usable_resamples": 2000
+     },
+     "calibration": [
+      {
+       "p_from": 0.0,
+       "p_to": 0.355,
+       "rounds": 260,
+       "mean_model_probability": 0.33553040384615385,
+       "observed": {
+        "k": 93,
+        "n": 260,
+        "p": 0.3576923076923077,
+        "lo": 0.3018905431802137,
+        "hi": 0.4176379936511029
+       }
+      },
+      {
+       "p_from": 0.355,
+       "p_to": 0.37,
+       "rounds": 316,
+       "mean_model_probability": 0.3637581170886076,
+       "observed": {
+        "k": 119,
+        "n": 316,
+        "p": 0.37658227848101267,
+        "lo": 0.3249432056072004,
+        "hi": 0.43118597074286286
+       }
+      },
+      {
+       "p_from": 0.37,
+       "p_to": 0.385,
+       "rounds": 787,
+       "mean_model_probability": 0.379007970775095,
+       "observed": {
+        "k": 300,
+        "n": 787,
+        "p": 0.3811944091486658,
+        "lo": 0.34791696384147286,
+        "hi": 0.41562603467702275
+       }
+      },
+      {
+       "p_from": 0.385,
+       "p_to": 0.4,
+       "rounds": 489,
+       "mean_model_probability": 0.3911948220858898,
+       "observed": {
+        "k": 187,
+        "n": 489,
+        "p": 0.3824130879345603,
+        "lo": 0.3404146363694758,
+        "hi": 0.4262446047682723
+       }
+      },
+      {
+       "p_from": 0.4,
+       "p_to": 0.415,
+       "rounds": 239,
+       "mean_model_probability": 0.4062419999999999,
+       "observed": {
+        "k": 88,
+        "n": 239,
+        "p": 0.3682008368200837,
+        "lo": 0.3095876634353254,
+        "hi": 0.4309838176208931
+       }
+      },
+      {
+       "p_from": 0.415,
+       "p_to": 0.43,
+       "rounds": 110,
+       "mean_model_probability": 0.42172200000000015,
+       "observed": {
+        "k": 52,
+        "n": 110,
+        "p": 0.4727272727272727,
+        "lo": 0.381932067205923,
+        "hi": 0.5653630565376131
+       }
+      },
+      {
+       "p_from": 0.43,
+       "p_to": 1.0,
+       "rounds": 60,
+       "mean_model_probability": 0.44132973333333336,
+       "observed": {
+        "k": 25,
+        "n": 60,
+        "p": 0.4166666666666667,
+        "lo": 0.30064278558341617,
+        "hi": 0.5427191897735989
+       }
+      }
+     ],
+     "selection_bias_check": {
+      "scored": {
+       "rounds": 226,
+       "mean_model_probability": 0.4150408672566372,
+       "first_card_high": {
+        "k": 90,
+        "n": 226,
+        "p": 0.39823008849557523,
+        "lo": 0.33662092526756493,
+        "hi": 0.463241117742326
+       }
+      },
+      "outcome_unknown": {
+       "rounds": 87,
+       "mean_model_probability": 0.41786732183908043,
+       "first_card_high": {
+        "k": 36,
+        "n": 87,
+        "p": 0.41379310344827586,
+        "lo": 0.3160931236316698,
+        "hi": 0.5187840327380061
+       }
+      }
+     },
+     "by_recording": {
+      "columns": [
+       "selected_wagers",
+       "selected_net",
+       "other_wagers",
+       "other_net",
+       "selected_first_card_high",
+       "selected_first_cards"
+      ],
+      "rows": [
+       [
+        123,
+        15.5,
+        692,
+        26.0,
+        69,
+        167
+       ],
+       [
+        103,
+        -22.0,
+        699,
+        -4.5,
+        57,
+        146
+       ]
+      ]
+     },
+     "bootstrap_resamples": 2000
+    },
+    "elapsed_seconds": 1.4,
+    "exploration_vs_holdout": {
+     "net_per_wager_selected": {
+      "diff": -0.13265716584300655,
+      "se": 0.11562345135036808,
+      "z": -1.1473205849998547,
+      "p_two_sided": 0.25124914939505405
+     },
+     "selected_minus_not_selected": {
+      "diff": -0.1415008872365985,
+      "se": 0.12349508816158615,
+      "z": -1.1458017427499045,
+      "p_two_sided": 0.25187719392549135
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "diff": 0.008526059796862329,
+      "se": 0.033049988363036645,
+      "z": 0.2579746686506534,
+      "p_two_sided": 0.7964264571730197
+     }
+    },
+    "simulator_cross_check": {
+     "simulator": {
+      "net_per_wager": 0.0139825,
+      "lo": 0.010513564839052851,
+      "hi": 0.01745143516094715,
+      "se": 0.001769897400314326,
+      "sessions": 4000,
+      "seed": 731000101,
+      "selected_share_of_rounds": 0.14178454279092947,
+      "config": {
+       "cut": 234,
+       "natural_payout_tenths": 15,
+       "dealer_hits_soft17": false,
+       "dealer_plays_when_all_bust": false,
+       "burn_cards": 1,
+       "other_seats": 2,
+       "hole_visibility": "when_played",
+       "miss_ppm": 0,
+       "miss_aware": true,
+       "burn_count_known": true,
+       "estimator": "pool",
+       "join_mid_shoe": false,
+       "phantom_seat": true,
+       "no_mid_shoe_entry": false,
+       "tc_threshold": 2,
+       "start_balance_tenths": 1000,
+       "target_wagers": 100,
+       "max_observed": 3000,
+       "window": 100
+      }
+     },
+     "replay_all_shoes": {
+      "net_per_wager": 0.038293216630196934,
+      "se": 0.05789864851295604,
+      "lo": -0.0751881344551969,
+      "hi": 0.15177456771559078,
+      "wagers": 457,
+      "selected_share_of_rounds": 0.14333112143331123
+     },
+     "difference": {
+      "diff": 0.024310716630196932,
+      "se": 0.057925694095405246,
+      "z": 0.4196879642073257,
+      "p_two_sided": 0.6747134186856251
+     },
+     "agreement_expected": false,
+     "note": "Only rounds where the recorded seat followed the frozen tables are scored. A misplay can only happen on a hand that needs a decision, so the scored rounds are not a fair sample and need not match the simulator."
+    }
+   },
+   {
+    "profile": "negative_control",
+    "label": "Negative control (count carries no information)",
+    "description": "Every round is dealt from a freshly shuffled shoe while the record claims ordinary shoes. This is also how a continuous shuffling machine behaves.",
+    "source_ids": "SYNTHETIC-negative_control-seed883000 .. seed883001",
+    "events": 103864,
+    "shoes_total": 200,
+    "importer_rejections": 0,
+    "replay_exclusions": 92,
+    "unknown_boundary_rounds": 139,
+    "sealed_pass": {
+     "shoes_left_sealed": 100,
+     "rounds_left_sealed": 2100,
+     "holdout_rounds_or_decisions_visible_while_sealed": 0
+    },
+    "exploration_identical_in_both_passes": true,
+    "exploration": {
+     "shoes": 100,
+     "rounds": 2041,
+     "rounds_selected": 445,
+     "selected_fraction": {
+      "k": 445,
+      "n": 2041,
+      "p": 0.21803037726604604,
+      "lo": 0.20065560180168676,
+      "hi": 0.2364645744178391
+     },
+     "selected_rounds_scored": 413,
+     "selected_rounds_outcome_unknown": 32,
+     "unknown_reasons": {
+      "round_incomplete": 32
+     },
+     "scored_selected_wagers_per_shoe": 4.13,
+     "rounds_per_shoe": 20.41,
+     "net_per_wager_selected": {
+      "wagers": 413,
+      "net": -6.0,
+      "point": -0.014527845036319613,
+      "lo": -0.14453776041666666,
+      "hi": 0.11766104539641936,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_not_selected": {
+      "wagers": 1578,
+      "net": -78.0,
+      "point": -0.049429657794676805,
+      "lo": -0.1029061126982331,
+      "hi": 0.003986273824568066,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_every_round": {
+      "wagers": 1991,
+      "net": -84.0,
+      "point": -0.04218985434455048,
+      "lo": -0.09496894826778272,
+      "hi": 0.011222927320331982,
+      "usable_resamples": 2000
+     },
+     "selected_minus_not_selected": {
+      "point": 0.034901812758357194,
+      "lo": -0.09998588537358143,
+      "hi": 0.17733179304067767,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected": {
+      "observed": {
+       "k": 164,
+       "n": 445,
+       "p": 0.3685393258426966,
+       "lo": 0.325021314971082,
+       "hi": 0.41430757789142014
+      },
+      "point": 0.3685393258426966,
+      "lo": 0.3146878027238019,
+      "hi": 0.42350980219973217,
+      "usable_resamples": 2000
+     },
+     "first_card_high_not_selected": {
+      "observed": {
+       "k": 593,
+       "n": 1596,
+       "p": 0.37155388471177947,
+       "lo": 0.3481817750874963,
+       "hi": 0.39554283103552107
+      },
+      "point": 0.37155388471177947,
+      "lo": 0.34674265400760423,
+      "hi": 0.3964977080962067,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "point": -0.01607605877268803,
+      "lo": -0.06992758189158271,
+      "hi": 0.038894417584347515,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_not_selected": {
+      "point": -0.0030145588690828617,
+      "lo": -0.0660926067414863,
+      "hi": 0.057938637538745535,
+      "usable_resamples": 2000
+     },
+     "fresh_deck_probability": 0.38461538461538464,
+     "brier_model_minus_constant": {
+      "point": 0.0009326545841711331,
+      "lo": -0.0008549472565333955,
+      "hi": 0.003007287869253615,
+      "usable_resamples": 2000
+     },
+     "calibration": [
+      {
+       "p_from": 0.0,
+       "p_to": 0.355,
+       "rounds": 229,
+       "mean_model_probability": 0.32962896506550227,
+       "observed": {
+        "k": 85,
+        "n": 229,
+        "p": 0.37117903930131,
+        "lo": 0.3112134825402782,
+        "hi": 0.4353952172212426
+       }
+      },
+      {
+       "p_from": 0.355,
+       "p_to": 0.37,
+       "rounds": 178,
+       "mean_model_probability": 0.36316893258426963,
+       "observed": {
+        "k": 61,
+        "n": 178,
+        "p": 0.34269662921348315,
+        "lo": 0.2769571303610186,
+        "hi": 0.41508229583375716
+       }
+      },
+      {
+       "p_from": 0.37,
+       "p_to": 0.385,
+       "rounds": 550,
+       "mean_model_probability": 0.3795126163636358,
+       "observed": {
+        "k": 206,
+        "n": 550,
+        "p": 0.37454545454545457,
+        "lo": 0.33509689685649785,
+        "hi": 0.4157343242408788
+       }
+      },
+      {
+       "p_from": 0.385,
+       "p_to": 0.4,
+       "rounds": 514,
+       "mean_model_probability": 0.39147930933852154,
+       "observed": {
+        "k": 189,
+        "n": 514,
+        "p": 0.36770428015564205,
+        "lo": 0.3271443502804217,
+        "hi": 0.41022700598425527
+       }
+      },
+      {
+       "p_from": 0.4,
+       "p_to": 0.415,
+       "rounds": 241,
+       "mean_model_probability": 0.4060785020746886,
+       "observed": {
+        "k": 95,
+        "n": 241,
+        "p": 0.3941908713692946,
+        "lo": 0.3346178410475815,
+        "hi": 0.4570841025462563
+       }
+      },
+      {
+       "p_from": 0.415,
+       "p_to": 0.43,
+       "rounds": 120,
+       "mean_model_probability": 0.42147959166666676,
+       "observed": {
+        "k": 35,
+        "n": 120,
+        "p": 0.2916666666666667,
+        "lo": 0.2178156362103854,
+        "hi": 0.3784423497974078
+       }
+      },
+      {
+       "p_from": 0.43,
+       "p_to": 1.0,
+       "rounds": 209,
+       "mean_model_probability": 0.4647802918660287,
+       "observed": {
+        "k": 86,
+        "n": 209,
+        "p": 0.41148325358851673,
+        "lo": 0.34695027776904186,
+        "hi": 0.4792114098786159
+       }
+      }
+     ],
+     "selection_bias_check": {
+      "scored": {
+       "rounds": 413,
+       "mean_model_probability": 0.42970340677966107,
+       "first_card_high": {
+        "k": 152,
+        "n": 413,
+        "p": 0.36803874092009686,
+        "lo": 0.322941688403886,
+        "hi": 0.4155680070847128
+       }
+      },
+      "outcome_unknown": {
+       "rounds": 32,
+       "mean_model_probability": 0.47799925,
+       "first_card_high": {
+        "k": 12,
+        "n": 32,
+        "p": 0.375,
+        "lo": 0.22933887309454212,
+        "hi": 0.5474559264692255
+       }
+      }
+     },
+     "by_recording": {
+      "columns": [
+       "selected_wagers",
+       "selected_net",
+       "other_wagers",
+       "other_net",
+       "selected_first_card_high",
+       "selected_first_cards"
+      ],
+      "rows": [
+       [
+        206,
+        -9.5,
+        803,
+        -70.5,
+        95,
+        221
+       ],
+       [
+        207,
+        3.5,
+        775,
+        -7.5,
+        69,
+        224
+       ]
+      ]
+     },
+     "bootstrap_resamples": 2000
+    },
+    "holdout": {
+     "shoes": 100,
+     "rounds": 2033,
+     "rounds_selected": 281,
+     "selected_fraction": {
+      "k": 281,
+      "n": 2033,
+      "p": 0.1382193802262666,
+      "lo": 0.12389787400633125,
+      "hi": 0.15390551435768468
+     },
+     "selected_rounds_scored": 263,
+     "selected_rounds_outcome_unknown": 18,
+     "unknown_reasons": {
+      "round_incomplete": 18
+     },
+     "scored_selected_wagers_per_shoe": 2.63,
+     "rounds_per_shoe": 20.33,
+     "net_per_wager_selected": {
+      "wagers": 263,
+      "net": -1.0,
+      "point": -0.0038022813688212928,
+      "lo": -0.17333673469387756,
+      "hi": 0.17370718462823714,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_not_selected": {
+      "wagers": 1728,
+      "net": -16.5,
+      "point": -0.009548611111111112,
+      "lo": -0.06528216717073888,
+      "hi": 0.04627038138209921,
+      "usable_resamples": 2000
+     },
+     "net_per_wager_every_round": {
+      "wagers": 1991,
+      "net": -17.5,
+      "point": -0.008789552988448015,
+      "lo": -0.06050787826394235,
+      "hi": 0.04170960444937236,
+      "usable_resamples": 2000
+     },
+     "selected_minus_not_selected": {
+      "point": 0.0057463297422898196,
+      "lo": -0.17688108240577102,
+      "hi": 0.19460202658401324,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected": {
+      "observed": {
+       "k": 93,
+       "n": 281,
+       "p": 0.3309608540925267,
+       "lo": 0.2785467603720381,
+       "hi": 0.3879343748063843
+      },
+      "point": 0.3309608540925267,
+      "lo": 0.27974153330623003,
+      "hi": 0.39286803135888493,
+      "usable_resamples": 2000
+     },
+     "first_card_high_not_selected": {
+      "observed": {
+       "k": 685,
+       "n": 1752,
+       "p": 0.3909817351598174,
+       "lo": 0.36839462904227827,
+       "hi": 0.41404586518288433
+      },
+      "point": 0.3909817351598174,
+      "lo": 0.37085168613251906,
+      "hi": 0.4115035210063925,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "point": -0.05365453052285796,
+      "lo": -0.1048738513091546,
+      "hi": 0.008252646743500314,
+      "usable_resamples": 2000
+     },
+     "first_card_high_selected_minus_not_selected": {
+      "point": -0.0600208810672907,
+      "lo": -0.11739431085032871,
+      "hi": 0.0032455692684199974,
+      "usable_resamples": 2000
+     },
+     "fresh_deck_probability": 0.38461538461538464,
+     "brier_model_minus_constant": {
+      "point": 0.0034693804353488067,
+      "lo": 0.001987267425503203,
+      "hi": 0.0050766833219997,
+      "usable_resamples": 2000
+     },
+     "calibration": [
+      {
+       "p_from": 0.0,
+       "p_to": 0.355,
+       "rounds": 331,
+       "mean_model_probability": 0.3262322447129909,
+       "observed": {
+        "k": 144,
+        "n": 331,
+        "p": 0.4350453172205438,
+        "lo": 0.38268429965737555,
+        "hi": 0.48889671617189107
+       }
+      },
+      {
+       "p_from": 0.355,
+       "p_to": 0.37,
+       "rounds": 270,
+       "mean_model_probability": 0.36330985925925924,
+       "observed": {
+        "k": 101,
+        "n": 270,
+        "p": 0.37407407407407406,
+        "lo": 0.3185022472779475,
+        "hi": 0.43317888861417086
+       }
+      },
+      {
+       "p_from": 0.37,
+       "p_to": 0.385,
+       "rounds": 570,
+       "mean_model_probability": 0.37972420877192936,
+       "observed": {
+        "k": 226,
+        "n": 570,
+        "p": 0.39649122807017545,
+        "lo": 0.35715504842721485,
+        "hi": 0.43721324235034115
+       }
+      },
+      {
+       "p_from": 0.385,
+       "p_to": 0.4,
+       "rounds": 429,
+       "mean_model_probability": 0.39123095571095595,
+       "observed": {
+        "k": 163,
+        "n": 429,
+        "p": 0.37995337995337997,
+        "lo": 0.33528061441043666,
+        "hi": 0.42675696793985296
+       }
+      },
+      {
+       "p_from": 0.4,
+       "p_to": 0.415,
+       "rounds": 193,
+       "mean_model_probability": 0.406207896373057,
+       "observed": {
+        "k": 64,
+        "n": 193,
+        "p": 0.3316062176165803,
+        "lo": 0.2690420440507162,
+        "hi": 0.40074296775815543
+       }
+      },
+      {
+       "p_from": 0.415,
+       "p_to": 0.43,
+       "rounds": 105,
+       "mean_model_probability": 0.42138950476190484,
+       "observed": {
+        "k": 34,
+        "n": 105,
+        "p": 0.3238095238095238,
+        "lo": 0.24189996231126903,
+        "hi": 0.418156045749465
+       }
+      },
+      {
+       "p_from": 0.43,
+       "p_to": 1.0,
+       "rounds": 135,
+       "mean_model_probability": 0.4610345333333333,
+       "observed": {
+        "k": 46,
+        "n": 135,
+        "p": 0.34074074074074073,
+        "lo": 0.2661873326726216,
+        "hi": 0.4241069038959233
+       }
+      }
+     ],
+     "selection_bias_check": {
+      "scored": {
+       "rounds": 263,
+       "mean_model_probability": 0.42936220912547524,
+       "first_card_high": {
+        "k": 89,
+        "n": 263,
+        "p": 0.33840304182509506,
+        "lo": 0.2839096068194844,
+        "hi": 0.3975491875685484
+       }
+      },
+      "outcome_unknown": {
+       "rounds": 18,
+       "mean_model_probability": 0.4660686111111111,
+       "first_card_high": {
+        "k": 4,
+        "n": 18,
+        "p": 0.2222222222222222,
+        "lo": 0.09000928108601694,
+        "hi": 0.45214584316212625
+       }
+      }
+     },
+     "by_recording": {
+      "columns": [
+       "selected_wagers",
+       "selected_net",
+       "other_wagers",
+       "other_net",
+       "selected_first_card_high",
+       "selected_first_cards"
+      ],
+      "rows": [
+       [
+        121,
+        -3.0,
+        870,
+        8.0,
+        44,
+        129
+       ],
+       [
+        142,
+        2.0,
+        858,
+        -24.5,
+        49,
+        152
+       ]
+      ]
+     },
+     "bootstrap_resamples": 2000
+    },
+    "elapsed_seconds": 1.2,
+    "exploration_vs_holdout": {
+     "net_per_wager_selected": {
+      "diff": 0.010725563667498321,
+      "se": 0.11095844882404297,
+      "z": 0.09666288399999927,
+      "p_two_sided": 0.9229941160313789
+     },
+     "selected_minus_not_selected": {
+      "diff": -0.029155483016067373,
+      "se": 0.118259757970228,
+      "z": -0.2465376516617537,
+      "p_two_sided": 0.8052660618691749
+     },
+     "first_card_high_selected_minus_fresh_deck": {
+      "diff": -0.03757847175016993,
+      "se": 0.040043571492729906,
+      "z": -0.9384395634388524,
+      "p_two_sided": 0.3480185620366477
+     }
+    },
+    "simulator_cross_check": null
+   }
+  ]
+ },
+ "real_recordings": {
+  "status": "not tested",
+  "reason": "No real recordings were supplied. Nothing in this project measures a real table.",
+  "how_to_test": [
+   "Record completed rounds in the event CSV format (docs/EVENT_SCHEMA.md).",
+   "python -m bjlab replay your_file.csv            (earlier shoes only; later shoes stay sealed)",
+   "python -m bjlab replay your_file.csv --unlock-holdout   (open the reserved shoes once)",
+   "or: python -m bjlab holdout --recording your_file.csv [--unlock-holdout]"
+  ]
+ },
+ "planning": {
+  "note": "Planning figures for 80% power at the two-sided 5% level, per data split, if a real table matched the model.",
+  "assumed_rounds_per_hour": 60,
+  "inputs": {
+   "net_per_wager_effect": 0.012986500000000002,
+   "net_per_wager_sd": 1.1213752520444684,
+   "first_card_high_on_selected_rounds": 0.42082738944365194,
+   "fresh_deck_probability": 0.38461538461538464,
+   "selected_share_of_rounds": 0.1630991158678455,
+   "rounds_per_shoe": 21.49
+  },
+  "outcome_test": {
+   "what": "net per $1 wager on selected rounds differs from zero",
+   "selected_rounds": 58523,
+   "rounds_observed": 358818,
+   "shoes": 16697,
+   "hours_at_assumed_pace": 5980.0
+  },
+  "first_card_test": {
+   "what": "first exposed card is high more often than 5 in 13 on selected rounds",
+   "selected_rounds": 1430,
+   "rounds_observed": 8764,
+   "shoes": 408,
+   "hours_at_assumed_pace": 146.0
+  }
+ },
+ "verdicts": {
+  "S1": {
+   "result": "supported",
+   "estimate": 1.29865,
+   "lo": 1.1432381749660487,
+   "hi": 1.4540618250339514,
+   "sessions": 20000
+  },
+  "S2": {
+   "result": "supported",
+   "estimate": 1.746825,
+   "lo": 1.5245880307327464,
+   "hi": 1.9690619692672537,
+   "sessions": 20000
+  },
+  "S3": {
+   "result": "supported",
+   "estimate": 1.124075,
+   "lo": 0.96640534470363,
+   "hi": 1.2817446552963698,
+   "sessions": 20000
+  },
+  "S4": {
+   "result": "supported",
+   "estimate": -0.45901000000000003,
+   "lo": -0.6140142608822545,
+   "hi": -0.30400573911774553,
+   "sessions": 20000
+  },
+  "R1": {
+   "result": "inconclusive",
+   "estimate": 0.0544780998038788,
+   "lo": -0.004429802918131906,
+   "hi": 0.11074805595535163,
+   "shoes": 100
+  },
+  "R2": {
+   "result": "inconclusive",
+   "estimate": 0.045586262919287995,
+   "lo": -0.07368030631511205,
+   "hi": 0.16420458542146507,
+   "shoes": 100
+  },
+  "R3": {
+   "result": "inconclusive",
+   "estimate": 0.043909348441926344,
+   "lo": -0.0618018003432309,
+   "hi": 0.1529090994195843,
+   "shoes": 100
+  },
+  "N1": {
+   "result": "as required: no effect found",
+   "first_card_effect": {
+    "result": "inconclusive",
+    "estimate": -0.05365453052285796,
+    "lo": -0.1048738513091546,
+    "hi": 0.008252646743500314,
+    "shoes": 100
+   },
+   "selected_minus_not_selected": {
+    "result": "inconclusive",
+    "estimate": 0.0057463297422898196,
+    "lo": -0.17688108240577102,
+    "hi": 0.19460202658401324,
+    "shoes": 100
+   }
+  },
+  "REAL": {
+   "result": "not tested",
+   "reason": "No real recordings were supplied. Nothing in this project measures a real table."
+  },
+  "cross_check": {
+   "checks": [
+    {
+     "profile": "table_3seats",
+     "label": "Three-seat table, 3 to 2",
+     "z": 0.46517418599170474,
+     "agreement_expected": true,
+     "replay": 0.033523537803138374,
+     "simulator": 0.0139825
+    },
+    {
+     "profile": "six_to_five",
+     "label": "Three-seat table, 6 to 5",
+     "z": 0.8914275819028736,
+     "agreement_expected": true,
+     "replay": 0.044055944055944055,
+     "simulator": -0.0020750000000000005
+    },
+    {
+     "profile": "sloppy_player",
+     "label": "Recorded seat misplays and sits out",
+     "z": 0.4196879642073257,
+     "agreement_expected": false,
+     "replay": 0.038293216630196934,
+     "simulator": 0.0139825
+    }
+   ],
+   "result": "agrees: replay matches the simulator within 3 standard errors"
+  },
+  "protocol": {
+   "reserved_rounds_visible_while_sealed": 0,
+   "exploration_results_unchanged_by_opening_the_reserve": true,
+   "result": "held"
+  }
+ },
+ "conclusion": [
+  "Unseen simulated sessions (fresh seeds): average net above zero in the reference model is supported; the gain over the shuffled control is supported; the ordinary-table scenario at 3 to 2 is supported; a loss at 6 to 5 is supported.",
+  "Unseen shoes of synthetic recordings: the first-card effect is inconclusive; selected rounds beating the other rounds is inconclusive; net above zero on selected rounds is inconclusive.",
+  "Negative control: as required: no effect found.",
+  "Holdout discipline: held (0 reserved rounds were visible while sealed).",
+  "Replay against simulator on the same table: agrees: replay matches the simulator within 3 standard errors.",
+  "Partly scored recordings (Recorded seat misplays and sits out): the scored rounds show +3.83 cents per dollar against +1.40 from the simulator (+0.4 standard errors apart). Rounds that can be scored are not a fair sample of selected rounds, so a result from a partly scored recording must not be read as the strategy's result.",
+  "Real recordings: NOT TESTED. Every number above comes from this project's own simulator, so it shows that the software is consistent with its own model and that its holdout procedure does not leak. It does not show that any real table matches the model, and it is not evidence that a casino game can be beaten."
+ ],
+ "elapsed_seconds": {
+  "simulation": 3.0,
+  "recordings": 5.6
+ },
+ "code_version": {
+  "package_version": "1.0.0",
+  "source_tree_sha256": "44ea31158ea674d0019403559f0a3786d46cbd11f77d4df0574595bd066ca678",
+  "core_source_sha256": "699d76a4a056405b2edfdc4f2f26181976769099cfc8209ca6a8cab8c48ce58c",
+  "core_build": {
+   "source_sha256": "699d76a4a056405b2edfdc4f2f26181976769099cfc8209ca6a8cab8c48ce58c",
+   "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+   "command": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-pthread",
+    "/home/user/AlphaOS/blackjack-lab/core/bjcore.cpp",
+    "-o",
+    "/home/user/AlphaOS/blackjack-lab/build/bjcore"
+   ]
+  },
+  "git_commit": "d9e59a7746e3982a8e8351cf9d82576169fb9d50",
+  "git_dirty": true
+ }
+}

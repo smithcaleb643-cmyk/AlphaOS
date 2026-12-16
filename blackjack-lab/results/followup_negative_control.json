@@ -1,0 +1,228 @@
+{
+ "created_utc": "2026-12-16T20:29:17Z",
+ "quick": false,
+ "question": "Was the N1 alarm in the full Phase 5 run chance, or a fault in the pipeline?",
+ "rule_written_before_the_followup_data_existed": "If the 95% interval for selected minus other rounds on the new recordings excludes zero, treat it as a pipeline fault and find it before concluding anything. If it includes zero, attribute the N1 alarm to chance. Either way N1 stays reported exactly as it came out.",
+ "study_recordings_with_ground_truth": {
+  "seeds": "883000 .. 883159",
+  "recordings": 160,
+  "tables_per_recording": 5,
+  "claimed_shoes_per_table": 50,
+  "events": 20578275,
+  "impossible_shoe_exclusions": 16594,
+  "scored_rounds_where_engine_and_ground_truth_disagree": 0,
+  "engine_scoring": {
+   "selected": {
+    "n": 133887,
+    "mean": 0.0034842815209841136,
+    "se": 0.003155731986685971
+   },
+   "other": {
+    "n": 664001,
+    "mean": -0.003985686768544023,
+    "se": 0.0014157282340564908
+   },
+   "selected_minus_other": {
+    "diff": 0.007469968289528136,
+    "se": 0.00345874699920328,
+    "lo": 0.0006909486859816788,
+    "hi": 0.014248987893074595,
+    "z": 2.159732495972917
+   }
+  },
+  "ground_truth_all_rounds": {
+   "note": "Every decided round, including those the engine could not score, using the generator's own results.",
+   "selected": {
+    "n": 142286,
+    "mean": 0.002670677368117735,
+    "se": 0.0030690573659522533
+   },
+   "other": {
+    "n": 672196,
+    "mean": -0.003767502335628299,
+    "se": 0.0014074597470094658
+   },
+   "selected_minus_other": {
+    "diff": 0.006438179703746034,
+    "se": 0.0033763969042394488,
+    "lo": -0.00017943667827473309,
+    "hi": 0.013055796085766801,
+    "z": 1.9068195731556827
+   }
+  },
+  "rounds_the_engine_could_not_score": {
+   "note": "Rounds cut short when the impossible-shoe check fired. Ground-truth result of those rounds minus the scored rounds.",
+   "selected": {
+    "not_scored": {
+     "n": 8399,
+     "mean": -0.010298845100607214,
+     "se": 0.013138299708358949
+    },
+    "scored": {
+     "n": 133887,
+     "mean": 0.0034842815209841136,
+     "se": 0.003155731986685971
+    },
+    "difference": {
+     "diff": -0.013783126621591328,
+     "se": 0.013511978522720416,
+     "lo": -0.040266118094896525,
+     "hi": 0.01269986485171387,
+     "z": -1.020067238740424
+    }
+   },
+   "other": {
+    "not_scored": {
+     "n": 8195,
+     "mean": 0.013910921293471629,
+     "se": 0.013027802910201556
+    },
+    "scored": {
+     "n": 664001,
+     "mean": -0.003985686768544023,
+     "se": 0.0014157282340564908
+    },
+    "difference": {
+     "diff": 0.01789660806201565,
+     "se": 0.013104500566590124,
+     "lo": -0.0077877412864805935,
+     "hi": 0.04358095741051189,
+     "z": 1.3656840999834048
+    }
+   }
+  },
+  "first_card_high_on_selected_rounds": {
+   "n": 142286,
+   "rate": 0.38271509494960854,
+   "minus_5_in_13": -0.0019002896657761004,
+   "lo": -0.004425791182249408,
+   "hi": 0.0006252118506972076
+  },
+  "seconds": 93.4
+ },
+ "followup_new_recordings": {
+  "seeds": "990000 .. 990639",
+  "recordings": 640,
+  "tables_per_recording": 5,
+  "claimed_shoes_per_table": 50,
+  "events": 82298485,
+  "impossible_shoe_exclusions": 66448,
+  "scored_rounds_where_engine_and_ground_truth_disagree": 0,
+  "engine_scoring": {
+   "selected": {
+    "n": 533635,
+    "mean": -0.003319684803283143,
+    "se": 0.0015774114512917842
+   },
+   "other": {
+    "n": 2658191,
+    "mean": -0.004443623501847685,
+    "se": 0.0007072393286823532
+   },
+   "selected_minus_other": {
+    "diff": 0.0011239386985645418,
+    "se": 0.0017287030845988326,
+    "lo": -0.0022642571139381245,
+    "hi": 0.004512134511067209,
+    "z": 0.6501629508142898
+   }
+  },
+  "ground_truth_all_rounds": {
+   "note": "Every decided round, including those the engine could not score, using the generator's own results.",
+   "selected": {
+    "n": 567030,
+    "mean": -0.0035042237624111597,
+    "se": 0.0015335498726754564
+   },
+   "other": {
+    "n": 2691244,
+    "mean": -0.0044011245357165685,
+    "se": 0.0007032109829469696
+   },
+   "selected_minus_other": {
+    "diff": 0.0008969007733054088,
+    "se": 0.0016870924392338885,
+    "lo": -0.0024097396722652003,
+    "hi": 0.004203541218876018,
+    "z": 0.5316251513240691
+   }
+  },
+  "rounds_the_engine_could_not_score": {
+   "note": "Rounds cut short when the impossible-shoe check fired. Ground-truth result of those rounds minus the scored rounds.",
+   "selected": {
+    "not_scored": {
+     "n": 33395,
+     "mean": -0.006453061835604132,
+     "se": 0.006532302600836834
+    },
+    "scored": {
+     "n": 533635,
+     "mean": -0.003319684803283143,
+     "se": 0.0015774114512917842
+    },
+    "difference": {
+     "diff": -0.0031333770323209893,
+     "se": 0.0067200598327370655,
+     "lo": -0.01630445238233166,
+     "hi": 0.010037698317689681,
+     "z": -0.4662721925564719
+    }
+   },
+   "other": {
+    "not_scored": {
+     "n": 33053,
+     "mean": -0.0009832692947690073,
+     "se": 0.006579185940577743
+    },
+    "scored": {
+     "n": 2658191,
+     "mean": -0.004443623501847685,
+     "se": 0.0007072393286823532
+    },
+    "difference": {
+     "diff": 0.0034603542070786777,
+     "se": 0.006617089625260557,
+     "lo": -0.009508903243205505,
+     "hi": 0.016429611657362862,
+     "z": 0.5229420187795055
+    }
+   }
+  },
+  "first_card_high_on_selected_rounds": {
+   "n": 567030,
+   "rate": 0.38475389309207625,
+   "minus_5_in_13": 0.00013850847669161226,
+   "lo": -0.0011278627216976006,
+   "hi": 0.0014048796750808252
+  },
+  "seconds": 380.3
+ },
+ "verdict": "chance: on four times as much new data the interval includes zero",
+ "script_sha256": "0cdbd1b6f667bfb61eaad080208da51f798380b80bfaac613dda94cb75c8d4b5",
+ "code_version": {
+  "package_version": "1.0.0",
+  "source_tree_sha256": "44ea31158ea674d0019403559f0a3786d46cbd11f77d4df0574595bd066ca678",
+  "core_source_sha256": "699d76a4a056405b2edfdc4f2f26181976769099cfc8209ca6a8cab8c48ce58c",
+  "core_build": {
+   "source_sha256": "699d76a4a056405b2edfdc4f2f26181976769099cfc8209ca6a8cab8c48ce58c",
+   "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+   "command": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-pthread",
+    "/home/user/AlphaOS/blackjack-lab/core/bjcore.cpp",
+    "-o",
+    "/home/user/AlphaOS/blackjack-lab/build/bjcore"
+   ]
+  },
+  "git_commit": "d9e59a7746e3982a8e8351cf9d82576169fb9d50",
+  "git_dirty": true
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "machine": "x86_64"
+ }
+}

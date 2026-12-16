@@ -1,11 +1,12 @@
 {
  "mode": "fast",
+ "created_utc": "2026-12-16T19:57:18Z",
  "sessions_per_scenario": 4000,
  "seed": 20240229,
  "observation_limit": 3000,
  "code_version": {
   "package_version": "1.0.0",
-  "source_tree_sha256": "962629910337f08a50d608b5edd314be8148af0fa77eb4d7e67f0a9a8e5409d6",
+  "source_tree_sha256": "44ea31158ea674d0019403559f0a3786d46cbd11f77d4df0574595bd066ca678",
   "core_source_sha256": "699d76a4a056405b2edfdc4f2f26181976769099cfc8209ca6a8cab8c48ce58c",
   "core_build": {
    "source_sha256": "699d76a4a056405b2edfdc4f2f26181976769099cfc8209ca6a8cab8c48ce58c",
@@ -20,7 +21,7 @@
     "/home/user/AlphaOS/blackjack-lab/build/bjcore"
    ]
   },
-  "git_commit": "9ff76509e3219a862f3d92cf2ccf59f8e61cdd81",
+  "git_commit": "d9e59a7746e3982a8e8351cf9d82576169fb9d50",
   "git_dirty": true
  },
  "scenarios": [
@@ -65,7 +66,7 @@
      "records_sha256": "b4022800bd57930930508e67ee614a5147b42e765818d8902b270ff023a011aa",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.14
+    "elapsed_seconds": 0.09
    },
    "summary": {
     "sessions": 4000,
@@ -3985,7 +3986,7 @@
      "records_sha256": "44dce4a49e84814cd7530bb563500ad83db99d5e2e3670b35be483048d214f2f",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.16
+    "elapsed_seconds": 0.13
    },
    "summary": {
     "sessions": 4000,
@@ -7925,7 +7926,7 @@
      "records_sha256": "0b6476560210baa020af17b83e2b4f56a312ddb3b258c78bcd5703659fd7bf50",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.12
+    "elapsed_seconds": 0.09
    },
    "summary": {
     "sessions": 4000,
@@ -11865,7 +11866,7 @@
      "records_sha256": "44fd19d464fa3abc913b9f3e438ad1f468dd69571da407160597d6ad49070b9f",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.14
+    "elapsed_seconds": 0.1
    },
    "summary": {
     "sessions": 4000,
@@ -15861,7 +15862,7 @@
      "records_sha256": "f60e7813b119ed00960fb4ac8243d00963b196d864c58432a8b8e2f2f19181e0",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.12
+    "elapsed_seconds": 0.09
    },
    "summary": {
     "sessions": 4000,
@@ -19801,7 +19802,7 @@
      "records_sha256": "b425d097d540514cb7d9721b804be2eac74322d167211ede9810fabb4390cf48",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.12
+    "elapsed_seconds": 0.09
    },
    "summary": {
     "sessions": 4000,
@@ -23741,7 +23742,7 @@
      "records_sha256": "cfde00962cff5b818f849f7eb22e63553981b5cf46bec49111171eeed3a072a8",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.11
+    "elapsed_seconds": 0.09
    },
    "summary": {
     "sessions": 4000,
@@ -27681,7 +27682,7 @@
      "records_sha256": "397d464d5d8cf21c66e0eff2ffd4c192ac00662eb25efe526a549bce80e49cd3",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.15
+    "elapsed_seconds": 0.12
    },
    "summary": {
     "sessions": 4000,
@@ -31621,7 +31622,7 @@
      "records_sha256": "3bf47787fd7a5e7243298b0d4aa4a71c402464d07fb9bd3c96650939df16ccaf",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.13
+    "elapsed_seconds": 0.1
    },
    "summary": {
     "sessions": 4000,
@@ -35561,7 +35562,7 @@
      "records_sha256": "e4184f3430a2a0f5b941509723a06df9b64ad02836b8e9c858889a00f44e74b0",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.1
+    "elapsed_seconds": 0.09
    },
    "summary": {
     "sessions": 4000,
@@ -39501,7 +39502,7 @@
      "records_sha256": "cb5233d7d32964a6b8258f098c30b18675a6b07461e6baee61816f147b6a93a1",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.23
+    "elapsed_seconds": 0.18
    },
    "summary": {
     "sessions": 4000,
@@ -43441,7 +43442,7 @@
      "records_sha256": "211b2500cee3109b21d7d845adc6f2901853d12a6ddd3c785db33b79eba6de5f",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.41
+    "elapsed_seconds": 0.34
    },
    "summary": {
     "sessions": 4000,
@@ -47381,7 +47382,7 @@
      "records_sha256": "6406af61dcecb7a39cd260da2fb2d11ee9d69469c7d77dd44fd61b212442bdc3",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.2
+    "elapsed_seconds": 0.15
    },
    "summary": {
     "sessions": 4000,
@@ -54959,7 +54960,7 @@
      "records_sha256": "1f588fa02666b54d3c9113aeaf8fc5662bd9deb6e8ec8ffbcc3e603aa51d7be4",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.59
+    "elapsed_seconds": 0.49
    },
    "summary": {
     "sessions": 4000,
@@ -58748,7 +58749,7 @@
      "records_sha256": "bd5697efe1280f9340a526cd4736e02632434cdf891efb91774672569cc4f99c",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.12
+    "elapsed_seconds": 0.1
    },
    "summary": {
     "sessions": 4000,
@@ -62688,7 +62689,7 @@
      "records_sha256": "2bf27725984a27974bbfcadd4f7b6627cce7f65c844d35ae3f274a04466bc920",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.11
+    "elapsed_seconds": 0.08
    },
    "summary": {
     "sessions": 4000,
@@ -66564,7 +66565,7 @@
      "records_sha256": "dc8c446ea747a338a635cabaf51c9a77a0831d780c01c982e9c175f9705706d1",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.12
+    "elapsed_seconds": 0.09
    },
    "summary": {
     "sessions": 4000,
@@ -70504,7 +70505,7 @@
      "records_sha256": "c4014817bccfc722d4b0160ed08430132ec58d30064ab0c20ed25b4727f0b893",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.19
+    "elapsed_seconds": 0.16
    },
    "summary": {
     "sessions": 4000,
@@ -74293,7 +74294,7 @@
      "records_sha256": "87c1646140412ba9e613fd5c78809a118e980b4b2a39a1c6e4180036f9973565",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.28
+    "elapsed_seconds": 0.23
    },
    "summary": {
     "sessions": 4000,
@@ -78082,7 +78083,7 @@
      "records_sha256": "d8ce750fcbacc3fe4aa13c864879141e71d2761fc0f52e5dba72a59d4b3fda16",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.62
+    "elapsed_seconds": 0.55
    },
    "summary": {
     "sessions": 4000,
@@ -81871,7 +81872,7 @@
      "records_sha256": "73976dc9cd009c657f8337074c2c84afcf3d754568a7b78231dc9983f9f6d7b0",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.3
+    "elapsed_seconds": 0.23
    },
    "summary": {
     "sessions": 4000,
@@ -85596,7 +85597,7 @@
      "records_sha256": "f71020f146c86264054daf7168b8368627cd4a6a5a40b9705011e486a30a6f48",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.68
+    "elapsed_seconds": 0.54
    },
    "summary": {
     "sessions": 4000,
@@ -89321,7 +89322,7 @@
      "records_sha256": "1f588fa02666b54d3c9113aeaf8fc5662bd9deb6e8ec8ffbcc3e603aa51d7be4",
      "sessions": 4000
     },
-    "elapsed_seconds": 0.78
+    "elapsed_seconds": 0.71
    },
    "summary": {
     "sessions": 4000,

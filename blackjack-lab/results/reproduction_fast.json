@@ -109,7 +109,7 @@
  },
  "A2_frozen_program_rerun": {
   "status": "identical",
-  "command": "g++ -O3 -std=c++17 -fopenmp /home/user/AlphaOS/blackjack-lab/reference/equal.cpp -o /tmp/bjlab_frozen_mps1ll9y/equal",
+  "command": "g++ -O3 -std=c++17 -fopenmp /home/user/AlphaOS/blackjack-lab/reference/equal.cpp -o /tmp/bjlab_frozen_9bnlgv7e/equal",
   "rows_identical": 32,
   "note": null
  },
@@ -122,7 +122,7 @@
   "rows_identical": 4,
   "mismatches": [],
   "sessions_touching_a_bankroll_limit": 0,
-  "elapsed_seconds": 5.969
+  "elapsed_seconds": 5.592
  },
  "C_independent_randomness": {
   "sessions": 20000,
@@ -130,7 +130,7 @@
   "engine": "core",
   "manifest": {
    "name": "reproduce_fast",
-   "created_utc": "2026-12-16T18:42:50Z",
+   "created_utc": "2026-12-16T19:57:13Z",
    "seeds": {
     "master_seed": 20240229,
     "first_session": 0,
@@ -139,7 +139,7 @@
    },
    "code_version": {
     "package_version": "1.0.0",
-    "source_tree_sha256": "ce012ae12d084619d9ca390d6b0f75fa204b1c671ebc0ab1c05862ba3445a910",
+    "source_tree_sha256": "44ea31158ea674d0019403559f0a3786d46cbd11f77d4df0574595bd066ca678",
     "core_source_sha256": "699d76a4a056405b2edfdc4f2f26181976769099cfc8209ca6a8cab8c48ce58c",
     "core_build": {
      "source_sha256": "699d76a4a056405b2edfdc4f2f26181976769099cfc8209ca6a8cab8c48ce58c",
@@ -154,7 +154,7 @@
       "/home/user/AlphaOS/blackjack-lab/build/bjcore"
      ]
     },
-    "git_commit": "2a0ab9075cc1db747cb7b34601ed2a16631724fb",
+    "git_commit": "d9e59a7746e3982a8e8351cf9d82576169fb9d50",
     "git_dirty": true
    },
    "data": {
@@ -163,7 +163,7 @@
     "records_sha256": "cb2ee751bfd7383f60137cd9da4073a880d5a98fe98deacd0f839c8798b63636",
     "sessions": 20000
    },
-   "elapsed_seconds": 0.46
+   "elapsed_seconds": 0.41
   },
   "models": [
    {

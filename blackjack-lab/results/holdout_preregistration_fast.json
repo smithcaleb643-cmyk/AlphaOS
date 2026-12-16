@@ -1,0 +1,458 @@
+{
+ "written_utc": "2026-12-16T19:57:18Z",
+ "mode": "fast",
+ "frozen_strategy": {
+  "spec": {
+   "count": {
+    "2-6": 1,
+    "7-9": 0,
+    "10,J,Q,K,A": -1
+   },
+   "selection": "52*running_count >= 2*(312 - cards_accounted)",
+   "tc_threshold": 2,
+   "stake": "flat 1 unit on selected rounds, 0 otherwise",
+   "max_hands": 4,
+   "max_units": 8,
+   "split": {
+    "1": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "2": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "3": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "4": [
+     5,
+     6
+    ],
+    "5": [],
+    "6": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "7": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "8": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "9": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9
+    ],
+    "10": []
+   },
+   "double_hard": {
+    "9": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "10": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "11": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "double_soft": {
+    "13": [
+     5,
+     6
+    ],
+    "14": [
+     5,
+     6
+    ],
+    "15": [
+     4,
+     5,
+     6
+    ],
+    "16": [
+     4,
+     5,
+     6
+    ],
+    "17": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "18": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "stand": {
+    "hard": {
+     "4": [],
+     "5": [],
+     "6": [],
+     "7": [],
+     "8": [],
+     "9": [],
+     "10": [],
+     "11": [],
+     "12": [
+      4,
+      5,
+      6
+     ],
+     "13": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "14": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "15": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "16": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "17": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "18": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "19": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "20": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "21": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    "soft": {
+     "12": [],
+     "13": [],
+     "14": [],
+     "15": [],
+     "16": [],
+     "17": [],
+     "18": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "19": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "20": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "21": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "split_aces": "one card each, no resplit",
+   "double_after_split": true
+  },
+  "sha256": "a8082c96c84c4a681e4ec9fd0bd2dc00110e4cd33582c7f6f92c3aace2d888bb"
+ },
+ "hypotheses": [
+  {
+   "id": "S1",
+   "data": "simulation, fresh seeds, reference model",
+   "claim": "Average net after 100 selected $1 wagers is above zero.",
+   "pass_rule": "Supported if the pooled 95% interval lies above zero; contradicted if it lies below zero; otherwise inconclusive."
+  },
+  {
+   "id": "S2",
+   "data": "simulation, fresh seeds, reference model",
+   "claim": "Selected rounds earn more than the shuffled control (same number of wagers, no selection).",
+   "pass_rule": "Supported if the pooled paired 95% interval lies above zero."
+  },
+  {
+   "id": "S3",
+   "data": "simulation, fresh seeds, ordinary-table scenario",
+   "claim": "Average net stays above zero under the assumed ordinary conditions with 3 to 2 naturals.",
+   "pass_rule": "Supported if the pooled 95% interval lies above zero."
+  },
+  {
+   "id": "S4",
+   "data": "simulation, fresh seeds, ordinary-table scenario with 6 to 5 naturals",
+   "claim": "Average net is below zero when naturals pay 6 to 5.",
+   "pass_rule": "Supported if the pooled 95% interval lies below zero."
+  },
+  {
+   "id": "R1",
+   "data": "synthetic recordings, reserved shoes, three-seat table",
+   "claim": "On selected rounds the first exposed card is a ten-value card or an ace more often than 5 in 13.",
+   "pass_rule": "Supported if the whole-shoe bootstrap 95% interval of (selected frequency - 5/13) lies above zero."
+  },
+  {
+   "id": "R2",
+   "data": "synthetic recordings, reserved shoes, three-seat table",
+   "claim": "Net per $1 wager is higher on selected rounds than on the other rounds.",
+   "pass_rule": "Supported if the whole-shoe bootstrap 95% interval of the difference lies above zero."
+  },
+  {
+   "id": "R3",
+   "data": "synthetic recordings, reserved shoes, three-seat table",
+   "claim": "Net per $1 wager on selected rounds is above zero.",
+   "pass_rule": "Supported if the whole-shoe bootstrap 95% interval lies above zero."
+  },
+  {
+   "id": "N1",
+   "data": "synthetic recordings, reserved shoes, negative control",
+   "claim": "Where the count carries no information the pipeline finds no first-card effect and no outcome difference.",
+   "pass_rule": "As required if both 95% intervals (first-card effect, selected minus not selected) include zero. Each interval excludes zero by chance about 5% of the time."
+  },
+  {
+   "id": "REAL",
+   "data": "real recordings, reserved shoes",
+   "claim": "The effects above appear at a real table.",
+   "pass_rule": "Can only be evaluated on real recordings replayed with the reserved shoes opened once."
+  }
+ ],
+ "seeds": {
+  "fresh_simulation_seeds": [
+   731000001,
+   731000002,
+   731000003,
+   731000004,
+   731000005
+  ],
+  "seed_used_by_earlier_phases": 20240229,
+  "recording_seed_base": 880000,
+  "cross_check_seed": 731000101
+ },
+ "cross_checks": [
+  "Replay against simulator: for each recording type dealt from real shoes, net per wager on selected rounds measured by the replay engine is compared with the simulator's direct result for the same table. This checks the pipeline, not the strategy."
+ ],
+ "sizes": {
+  "simulation_sessions_per_seed": 4000,
+  "recordings_per_profile": 2,
+  "tables_per_recording": 4,
+  "shoes_per_table": 25,
+  "bootstrap_resamples": 2000
+ },
+ "earlier_estimates": {
+  "reference": {
+   "source": "results/reproduction_full.json",
+   "sessions": 500000,
+   "seed": 20240229,
+   "net": {
+    "mean": 1.3303530000000023,
+    "se": 0.01600361818534709,
+    "lo": 1.2989864847343853,
+    "hi": 1.3617195152656194
+   },
+   "selected_minus_control": {
+    "mean": 1.734256,
+    "se": 0.02285403620516231,
+    "lo": 1.6894629121365075,
+    "hi": 1.7790490878634926
+   }
+  },
+  "ordinary": {
+   "source": "results/stress_full.json",
+   "sessions": 200000,
+   "seed": 20240229,
+   "net": {
+    "mean": 1.02087,
+    "se": 0.025429261795268013,
+    "lo": 0.9710295627278343,
+    "hi": 1.0707104372721656
+   }
+  },
+  "ordinary_6to5": {
+   "source": "results/stress_full.json",
+   "sessions": 200000,
+   "seed": 20240229,
+   "net": {
+    "mean": -0.557193,
+    "se": 0.025003458854097136,
+    "lo": -0.6061988788429595,
+    "hi": -0.5081871211570406
+   }
+  }
+ },
+ "brief_benchmark_selected_net": 1.3335,
+ "code_version": {
+  "package_version": "1.0.0",
+  "source_tree_sha256": "44ea31158ea674d0019403559f0a3786d46cbd11f77d4df0574595bd066ca678",
+  "core_source_sha256": "699d76a4a056405b2edfdc4f2f26181976769099cfc8209ca6a8cab8c48ce58c",
+  "core_build": {
+   "source_sha256": "699d76a4a056405b2edfdc4f2f26181976769099cfc8209ca6a8cab8c48ce58c",
+   "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+   "command": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-pthread",
+    "/home/user/AlphaOS/blackjack-lab/core/bjcore.cpp",
+    "-o",
+    "/home/user/AlphaOS/blackjack-lab/build/bjcore"
+   ]
+  },
+  "git_commit": "d9e59a7746e3982a8e8351cf9d82576169fb9d50",
+  "git_dirty": true
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "machine": "x86_64"
+ }
+}
