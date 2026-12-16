@@ -25,6 +25,7 @@ Start with `REPORT.md` (what was run and what came out) and `dashboard.html` (th
 | `docs/INVESTIGATION_LOG.md` | every result that looked wrong during the work, and what it turned out to be |
 | `studies/negative_control_followup.py` | the follow-up run after the negative control raised an alarm (see the log, entry 6) |
 | `studies/ten_dollar_stake.py` | the same simulation with a $10 flat stake, from $1,000 and from $100 (result in `results/ten_dollar_stake.json`) |
+| `studies/one_week.py` | one simulated week from $1,000 at flat stakes of $5 to $100 (results in `results/one_week_40h.json` and `results/one_week_168h.json`) |
 | `REPORT.md`, `dashboard.html` | generated from `results/` |
 
 ## Windows quick start
