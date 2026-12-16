@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bjlab"
+version = "1.0.0"
+description = "Offline blackjack experiment: simulator, replay tool and reports (pretend money only)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+bjlab = "bjlab.cli:main"
+
+[tool.setuptools]
+packages = ["bjlab", "bjlab.replay"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["full: long-running checks (full 500,000-session reproduction)"]

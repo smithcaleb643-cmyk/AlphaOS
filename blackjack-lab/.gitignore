@@ -1,0 +1,7 @@
+# build products and raw run data are reproducible from source + seeds
+build/
+runs/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
