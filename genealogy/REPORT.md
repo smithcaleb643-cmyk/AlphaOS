@@ -134,6 +134,17 @@ their wedding in November 1922. They were back in Kansas by 1925, at Oakley thro
 moved to Tucson in 1947, where the Wilford Construction Co. they founded came to specialise in
 adobe restoration.
 
+**Grandpa Smith in the 1950 census.** The census sheet for Newman, Illinois lists John A. Smith, 19, single,
+born in Illinois, working 62 hours a week as a butcher in a retail meat shop. He shared a home with
+a sister, Patricia, 21, who worked at a bobby-pin factory. The age and town match your grandfather.
+If it is him, he was still in Illinois in April 1950, and "Clinton" is more likely Clinton, Illinois
+than Clinton, Ohio.
+
+**Melba at four.** The 1950 census sheet for Monument, Kansas lists Wilson Fink, 34, farming his own
+land; Evelyn, 24; Garry, 6; and Melba, 4. Mattie Fink, 74, widowed and born in Arkansas, lived in the
+next house. A man listed as Wilson's brother, R. Gibson, 52 and born in Arkansas, worked on the farm.
+His different surname suggests Mattie had an earlier marriage; that is a lead, not a finding.
+
 **Others.** John S. King drowned in 1858 crossing a flooded creek in a wagon, having told his son
 to get down and wait. Evelyn Fink went back and finished high school at 41. Grace King Potterf took
 in her ten-year-old brother when their mother died. Two of Grace's brothers fought in the
@@ -158,7 +169,7 @@ Spanish-American War and stayed in the Philippines for decades.
 
 | Name | Born | Died | How sure |
 |---|---|---|---|
-| John Austin Smith | 26 Jun 1930, Clinton (state uncertain; probably Vermillion County, Indiana) | 21 Sep 1999, Russell Springs, Logan County, Kansas | Strongly supported |
+| John Austin Smith | 26 Jun 1930, Clinton (state uncertain; probably Illinois) | 21 Sep 1999, Russell Springs, Logan County, Kansas | Strongly supported |
 | Marie Wilma Escudero | 10 Nov 1928, Junction City, Geary County, Kansas | 5 Mar 1996, Colorado Springs, Colorado | Strongly supported |
 | Johnny Lee Fairchild | not known | living | Verified |
 | Melba Laine Fink | 4 Feb 1946, Quinter, Gove County, Kansas | 23 May 2006, Wichita, Kansas | Verified |
@@ -189,7 +200,7 @@ Spanish-American War and stayed in the Philippines for decades.
 | Mary Catherine Pickett | 8 Jan 1855, Tama County, Iowa | 7 Sep 1936, Barrett, Marshall County, Kansas | Strongly supported |
 | Hidy (father not identified) | not known | not known | Probable |
 | William Jefferson Fink | 18 Mar 1859 | 3 Mar 1935, Logan County, Kansas | Strongly supported |
-| Mattie P. Cone | 31 Aug 1875 | 25 Jan 1964, Logan County, Kansas | Strongly supported |
+| Mattie P. Cone | 31 Aug 1875, Arkansas | 25 Jan 1964, Logan County, Kansas | Strongly supported |
 | Lloyd H. Wilford | 22 Sep 1902, Republic, Republic County, Kansas | 5 Nov 1993, Tucson, Arizona | Verified |
 | Myrtle Arloah Wineinger | 14 Jun 1903, Alton, Osborne County, Kansas | Oct 1976, Tucson, Arizona | Verified |
 
@@ -228,8 +239,8 @@ Spanish-American War and stayed in the Philippines for decades.
 | Grace Jane Draper | 18 Jul 1840, Osmaston by Derby, Derbyshire, England | 25 Mar 1890, Republic County, Kansas | Strongly supported |
 | Samuel Wineinger | 3 Oct 1818, Hawkins County, Tennessee | 25 Jan 1914, New Market, Iowa | Verified |
 | Elizabeth Jane Hankins | 11 Sep 1823, Dubois County, Indiana | 14 Mar 1893, New Market, Iowa | Verified |
-| William (Thomas) Nash | abt 1821, North Carolina | 23 Dec 1886, Mason Township, Taylor County, Iowa | Probable |
-| Harrietta E. Ingels | abt 1822, Meigs County, Ohio | Dec 1892, Taylor County, Iowa | Probable |
+| William (Thomas) Nash | abt 1821, North Carolina | 23 Dec 1886, Mason Township, Taylor County, Iowa | Strongly supported |
+| Harrietta E. Ingels | abt 1822, Meigs County, Ohio | Dec 1892, Taylor County, Iowa | Strongly supported |
 
 **Generation 8: 5th great-grandparents**
 
@@ -246,8 +257,8 @@ Spanish-American War and stayed in the Philippines for decades.
 | Margery Pace | 4 Mar 1788, Virginia | 19 Aug 1859, Dubois County, Indiana | Strongly supported |
 | Samuel C. Nash | Nov 1793, Pasquotank County, North Carolina | 7 Aug 1877, Nodaway County, Missouri | Probable |
 | Nancy Gray | 4 Feb 1797, Elizabeth City, North Carolina | 1873, Nodaway County, Missouri | Probable |
-| Joseph Ingels | Apr 1790, Maryland or Virginia | 24 Mar 1850, Van Buren County, Iowa | Probable |
-| Nancy Crooks | Jun 1791, Baltimore, Maryland | 2 Apr 1865, Van Buren County, Iowa | Probable |
+| Joseph Ingels | Apr 1790, Maryland or Virginia | 24 Mar 1850, Van Buren County, Iowa | Strongly supported |
+| Nancy Crooks | Jun 1791, Baltimore, Maryland | 2 Apr 1865, Van Buren County, Iowa | Strongly supported |
 
 **Generation 9: 6th great-grandparents**
 
@@ -295,11 +306,11 @@ Spanish-American War and stayed in the Philippines for decades.
 | Pickett | William M. Pickett and Melissa Early | Ohio | Tradition: Spanish and Dutch |
 | Hidy | William E. F. Hidy, b. 1855 (probable grandfather of Nellie) | Indiana | Claimed, unproven: Johann Henrich Heyde, Germany, arrived 1765 |
 | Fink | William Jefferson Fink, b. 1859 | Arkansas Ozarks | Nothing found |
-| Cone | Mattie P. Cone, b. 1875 | Unknown; Arkansas suspected | Nothing found |
+| Cone | Mattie P. Cone, b. 1875 | **Arkansas** (1950 census) | Nothing found |
 | Wilford | Richard Wilford, b. 1830 | **England** (married in Derbyshire, 1867) | Birthplace in England unproven |
 | Draper | Isaac Draper and Elizabeth Bell | **Osmaston, Derbyshire, England** | Nothing found |
 | Wineinger | George W. Wininger, b. 1786, Virginia | Probably via Nicholas Weininger, **German-speaking Europe**, arrived about 1750 | Village unknown |
-| Nash | William Nash, b. about 1821 (probable) | North Carolina | Samuel C. Nash, b. 1793, Pasquotank County |
+| Nash | William Nash, b. about 1821 | North Carolina | Probably Samuel C. Nash, b. 1793, Pasquotank County |
 | Hankins | Elizabeth Jane Hankins, b. 1823 | Dubois County, Indiana | Nothing found |
 
 **Immigrant ancestors actually identified**
@@ -353,7 +364,7 @@ the Regular Army in 1863 aged nine and served into the 1890s.
 | by 1931 | Fink family: Natoma → Monument, Logan County |
 | about 1941 | Escudero family: Columbus, Ohio → Winona, Kansas |
 | 1947 | Lloyd and Arloah Wilford: Oakley, Kansas → Tucson, Arizona |
-| 1948–1976 | John Austin Smith: Illinois → Colorado → Kansas → Winona → Russell Springs |
+| 1950–1976 | John Austin Smith: Newman, Illinois (still there in April 1950) → Colorado and Kansas → Winona → Russell Springs |
 
 ## 10. The farms
 
@@ -449,7 +460,7 @@ not open from the research machine.
 | Who was Nellie Hidy's father? | 1920 census and 1925 Kansas census, Marshall County: which Hidy household has a Nellie | FamilySearch |
 | Is the Revolutionary War line proven? | Samuel Potterf's will, Preble County Will Book C, p.185; or the 1850 census of his household, looking for Emanuel, 13 | FamilySearch |
 | Where was William Fink from? | 1900 census, Big Creek Township, Fulton County, Arkansas, taken weeks before the deaths | FamilySearch |
-| Who were Mattie Cone's parents? | Her Kansas death certificate, 25 Jan 1964; the Fink–Cone marriage record, 1900–1907 | Kansas Historical Society; county clerks |
+| Who were Mattie Cone's parents, and was she married before? | Her Kansas death certificate, 25 Jan 1964; the Fink–Cone marriage record, 1900–1907; records of the Gibson family at Monument | Kansas Historical Society; county clerks |
 | Where in England was Richard Wilford from? | The Osmaston by Derby marriage register, 28 Jan 1867, which names his father | Derbyshire Record Office; FamilySearch |
 
 ## 14. Photographs
@@ -472,10 +483,10 @@ open normally in a browser:
 ## 15. What this research could not reach
 
 Honesty about limits: the research machine could not open Find a Grave, FamilySearch, Ancestry,
-the Oakley newspaper archive, the federal land-patent site, the Illinois death index, the Illinois
-newspaper archive, or the 1940 and 1950 census images. Much of what is reported from those sites
-came through search-engine summaries, not the pages themselves. No census image was read directly
-for anyone. That is why so many links are "strongly supported" and so few are "verified", and why
+the Oakley newspaper archive, the federal land-patent site, the Illinois death index, or the Illinois
+newspaper archive. Much of what is reported from those sites came through search-engine summaries,
+not the pages themselves. Only two census sheets were read directly, both from 1950: the Smith
+household at Newman, Illinois and the Fink household at Monument, Kansas. That is why so many links are "strongly supported" and so few are "verified", and why
 section 13 matters: a few hours in a normal browser would firm up most of this tree.
 
 ## 16. Main sources
@@ -500,5 +511,8 @@ section 13 matters: a few hours in a normal browser would firm up most of this t
   and Washington (Republic County), Green Lawn (Columbus, Ohio).
 - Newspaper transcriptions: *Cuba Daylight*, 24 Nov 1922; the July 1900 wire reports of the Fink
   poisoning.
+- 1950 census sheets, National Archives: Newman city, Douglas County, Illinois (district 21-20, sheet 4)
+  and Monument township, Logan County, Kansas (district 55-6).
+- Pat O'Dell's Taylor County, Iowa census transcription, 1850–1900.
 - WikiTree profiles and their cited census records, read through the WikiTree public API; and two
   family trees entered by a granddaughter of John Austin Smith.

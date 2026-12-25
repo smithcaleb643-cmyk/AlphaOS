@@ -44,16 +44,19 @@
 1 SEX M
 1 BIRT
 2 DATE 26 JUN 1930
-2 PLAC Clinton (state uncertain; probably Vermillion County, Indiana)
+2 PLAC Clinton (state uncertain; probably Illinois)
 1 DEAT
 2 DATE 21 SEP 1999
 2 PLAC Russell Springs, Logan County, Kansas
 1 FAMS @F2@
 1 FAMC @F4@
 1 NOTE Generation 3. CONFIDENCE: Strongly supported. Farmer, rancher and truck driver. Grew up in the Newman and Danville area of Illinois; his mother died when he was 13. Left for Colora
-2 CONC do in 1948 at 18, Kansas in 1950, Winona in 1958, the Russell Springs area in 1976. Married Marie Escudero on 10 Dec 1951 at Raton, New Mexico. His obituary and photograph are in t
-2 CONC he Oakley Graphic, 29 Sep 1999, p.4, which could not be opened. CAUTION: Birthplace is unsettled. The family says Clinton, Ohio. His parents' home ground makes Clinton, Vermillion 
-2 CONC County, Indiana the best candidate. No birth record was seen.
+2 CONC do in 1948 at 18, Kansas in 1950, Winona in 1958, the Russell Springs area in 1976. Married Marie Escudero on 10 Dec 1951 at Raton, New Mexico. The 1950 census lists a John A. Smit
+2 CONC h, 19, single, born in Illinois, working 62 hours a week as a butcher in a retail meat shop at Newman, Illinois, and sharing a home with a sister Patricia, 21. His obituary and pho
+2 CONC tograph are in the Oakley Graphic, 29 Sep 1999, p.4, which could not be opened. CAUTION: Birthplace is unsettled. The family says Clinton, Ohio, but the 1950 census says he was bor
+2 CONC n in Illinois, which points to Clinton, Illinois. No birth record was seen. The census also shows him still in Illinois in April 1950, later than the family account of a move to Co
+2 CONC lorado in 1948. Sources: 1950 census, Newman city, Douglas County, Illinois, district 21-20, sheet 4, line 4 <https://1950census.archives.gov/search/?county=Douglas&ed=21-20&name=S
+2 CONC mith%20John%20A&page=1&state=IL>
 0 @P5@ INDI
 1 NAME Marie Wilma /Escudero/
 1 SEX F
@@ -181,8 +184,9 @@
 1 FAMS @F7@
 1 FAMC @F13@
 1 NOTE Generation 4. CONFIDENCE: Strongly supported. Wheat and cattle farmer near Monument, Logan County, on a farm bought soon after his 1941 marriage. The last of his father's ten child
-2 CONC ren; five of his half-siblings had died in 1900, fifteen years before he was born. Buried Monument Cemetery. Sources: Evelyn L. Fink obituary <https://www.kennedykosterfh.com/obitu
-2 CONC aries/evelyn-fink>
+2 CONC ren; five of his half-siblings had died in 1900, fifteen years before he was born. The 1950 census shows him at Monument, 34, farming his own land, with Evelyn, 24, and their child
+2 CONC ren Garry, 6, and Melba, 4. Buried Monument Cemetery. Sources: Evelyn L. Fink obituary <https://www.kennedykosterfh.com/obituaries/evelyn-fink>; 1950 census, Monument township, Log
+2 CONC an County, Kansas, district 55-6 <https://1950census.archives.gov/search/?county=Logan&ed=55-6&name=Fink&page=1&state=KS>
 0 @P15@ INDI
 1 NAME Evelyn Leona /Wilford/
 1 SEX F
@@ -304,13 +308,16 @@
 1 SEX F
 1 BIRT
 2 DATE 31 AUG 1875
+2 PLAC Arkansas
 1 DEAT
 2 DATE 25 JAN 1964
 2 PLAC Logan County, Kansas
 1 FAMS @F13@
-1 NOTE Generation 5. CONFIDENCE: Strongly supported. Called Martha Powell Cone in family trees. Second wife of William Fink; mother of Jeffie (1908), Mary Ella (1910) and Wilson (1915). L
-2 CONC ived with Wilson and Evelyn until her death. Buried Monument Cemetery. CAUTION: Her birthplace and parents are unknown; Arkansas is suspected. The supposed brother Allen Cone could
-2 CONC  not be confirmed.
+1 NOTE Generation 5. CONFIDENCE: Strongly supported. Called Martha Powell Cone in family trees. Second wife of William Fink; mother of Jeffie (1908), Mary Ella (1910) and Wilson (1915). T
+2 CONC he 1950 census lists her at Monument, 74, widowed and born in Arkansas, in the house next to Wilson. Buried Monument Cemetery. CAUTION: Her parents are unknown, and the supposed br
+2 CONC other Allen Cone could not be confirmed. In 1950 a man listed as Wilson's brother, R. Gibson, 52 and born in Arkansas, lived in Wilson's household; the different surname suggests M
+2 CONC attie had an earlier marriage, which is not confirmed. Sources: 1950 census, Monument township, Logan County, Kansas, district 55-6 <https://1950census.archives.gov/search/?county=
+2 CONC Logan&ed=55-6&name=Fink&page=1&state=KS>
 0 @P26@ INDI
 1 NAME Lloyd H. /Wilford/
 1 SEX M
@@ -642,9 +649,10 @@
 2 PLAC Mason Township, Taylor County, Iowa
 1 FAMS @F29@
 1 FAMC @F35@
-1 NOTE Generation 7. CONFIDENCE: Probable. Raised in Madison County, Indiana; farmed near Pickering, Missouri; entered land in Taylor County, Iowa in 1853 and kept a store at Bedford, whe
-2 CONC re Bellazora was born. Father of fifteen. CAUTION: No census or marriage record naming Bellazora in his household could be opened. The case is circumstantial. Sources: History of T
-2 CONC aylor County, Iowa (1910), pp.275-277 <https://archive.org/details/historyoftaylorc00cros>
+1 NOTE Generation 7. CONFIDENCE: Strongly supported. Raised in Madison County, Indiana; farmed near Pickering, Missouri; entered land in Taylor County, Iowa in 1853 and kept a store at Be
+2 CONC dford, where Bellazora was born. Father of fifteen. CAUTION: The 1860 census of Bedford lists a daughter Bellzone, 3, in his household, and the 1870 census of Mason Township lists 
+2 CONC Bellzona, 12. Those censuses do not state relationships, so the link is strong but not formally proven. Sources: Taylor County, Iowa census transcription <https://iagenweb.org/tayl
+2 CONC or/census/CEN159.htm>; History of Taylor County, Iowa (1910), pp.275-277 <https://archive.org/details/historyoftaylorc00cros>
 0 @P55@ INDI
 1 NAME Harrietta E. /Ingels/
 1 SEX F
@@ -656,7 +664,7 @@
 2 PLAC Taylor County, Iowa
 1 FAMS @F29@
 1 FAMC @F36@
-1 NOTE Generation 7. CONFIDENCE: Probable. Married William Nash on 5 Mar 1840 in Hancock County, Indiana.
+1 NOTE Generation 7. CONFIDENCE: Strongly supported. Married William Nash on 5 Mar 1840 in Hancock County, Indiana.
 0 @P56@ INDI
 1 NAME Gasper /Potterf/
 1 SEX M
@@ -790,7 +798,7 @@
 2 DATE 24 MAR 1850
 2 PLAC Van Buren County, Iowa
 1 FAMS @F36@
-1 NOTE Generation 8. CONFIDENCE: Probable.
+1 NOTE Generation 8. CONFIDENCE: Strongly supported.
 0 @P68@ INDI
 1 NAME Nancy /Crooks/
 1 SEX F
@@ -801,7 +809,7 @@
 2 DATE 2 APR 1865
 2 PLAC Van Buren County, Iowa
 1 FAMS @F36@
-1 NOTE Generation 8. CONFIDENCE: Probable.
+1 NOTE Generation 8. CONFIDENCE: Strongly supported.
 0 @P69@ INDI
 1 NAME Hermanus /Batdorf/
 1 SEX M
