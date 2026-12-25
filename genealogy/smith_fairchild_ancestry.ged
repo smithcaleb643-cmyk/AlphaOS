@@ -1,0 +1,777 @@
+0 HEAD
+1 SOUR Caleb-Smith-Genealogy
+2 NAME Independent genealogical investigation
+1 DEST ANY
+1 DATE 25 DEC 2026
+1 FILE smith_fairchild_ancestry.ged
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 NOTE Compiled from published obituaries, cemetery transcriptions, census citations, court
+2 CONT records and collaborative genealogy databases. Every person carries a CONFIDENCE note:
+2 CONT Verified, Strongly supported, Probable or Speculative. Links marked Probable or
+2 CONT Speculative are NOT proven and should be tested against primary records.
+0 @I1@ INDI
+1 NAME Caleb /Smith/
+1 SEX M
+1 BIRT
+2 DATE 18 JUN 2005
+2 PLAC Wellington, Sumner, Kansas, USA
+1 FAMC @F1@
+1 NOTE Generation 1 from Caleb Smith. CONFIDENCE: Verified (family testimony). Living - details as supplied by the family.
+0 @I2@ INDI
+1 NAME John Austin /Smith/ II
+1 SEX M
+1 BIRT
+2 DATE 1969
+1 FAMS @F1@
+1 FAMC @F2@
+1 NOTE Generation 2 from Caleb Smith. CONFIDENCE: Verified. Raised near Winona, Logan County, Kansas. Named with his wife in the Melba Fairchild Memorial Scholarship notice.
+0 @I3@ INDI
+1 NAME Melanie Leigh /Fairchild/
+1 SEX F
+1 BIRT
+2 DATE 1969
+1 FAMS @F1@
+1 FAMC @F3@
+1 NOTE Generation 2 from Caleb Smith. CONFIDENCE: Verified. Quinter High School class of 1988 (scholarship notice). Named as 'Melanie (John) Smith' in her mother's 2006 obituary.
+0 @I4@ INDI
+1 NAME John A. /Smith/
+1 SEX M
+1 BIRT
+2 DATE 26 JUN 1930
+2 PLAC Clinton, Ohio, USA
+1 DEAT
+2 DATE 21 SEP 1999
+1 FAMS @F2@
+1 FAMC @F4@
+1 NOTE Generation 3 from Caleb Smith. CONFIDENCE: Strongly supported. Farmer, rancher and truck driver. Illinois (Danville area) to Colorado 1948, Kansas 1950, Winona 1958, Russell Springs 1976. Obituary wit
+2 CONT h photograph: Oakley Graphic, 29 Sep 1999, p.4.
+0 @I5@ INDI
+1 NAME Marie Wilma /Escudero/
+1 SEX F
+1 BIRT
+2 DATE 10 NOV 1928
+2 PLAC Junction City, Geary, Kansas, USA
+1 DEAT
+2 DATE 05 MAR 1996
+1 FAMS @F2@
+1 FAMC @F5@
+1 NOTE Generation 3 from Caleb Smith. CONFIDENCE: Strongly supported. Married John A. Smith 10 Dec 1951 at Raton, New Mexico. Birth at Junction City fits the Potterf-King family's Geary County base.
+0 @I6@ INDI
+1 NAME Johnny Lee /Fairchild/
+1 SEX M
+1 FAMS @F3@
+1 FAMC @F6@
+1 NOTE Generation 3 from Caleb Smith. CONFIDENCE: Verified. Of Wellington, Kansas. Named as surviving brother in the obituaries of Kenneth E. Fairchild (2019) and Larry Dean Fairchild (2016), and as Melba's 
+2 CONT husband in the scholarship notice.
+0 @I7@ INDI
+1 NAME Melba Laine /Fink/
+1 SEX F
+1 BIRT
+2 DATE 1946
+1 DEAT
+2 DATE 23 MAY 2006
+2 PLAC Wichita, Sedgwick, Kansas, USA
+1 FAMS @F3@
+1 FAMC @F7@
+1 NOTE Generation 3 from Caleb Smith. CONFIDENCE: Verified. Ran Farmer in the Dell Preschool. Married Johnny Fairchild 16 Feb 1966 at Monument, Kansas. Second of six children. Memorial scholarship at Quinter
+2 CONT  High School.
+0 @I8@ INDI
+1 NAME Vern H. /Smith/
+1 SEX M
+1 FAMS @F4@
+1 NOTE Generation 4 from Caleb Smith. CONFIDENCE: Speculative. Named by the family as father of John A. Smith (1930-1999). No independent record located in this research.
+0 @I9@ INDI
+1 NAME Elizabeth /Ford/
+1 SEX F
+1 FAMS @F4@
+1 NOTE Generation 4 from Caleb Smith. CONFIDENCE: Speculative. Named by the family as mother of John A. Smith. No independent record located.
+0 @I10@ INDI
+1 NAME William Syrus /Escudero/
+1 SEX M
+1 BIRT
+2 DATE 10 JUN 1883
+2 PLAC South Dakota, USA
+1 DEAT
+2 DATE 05 NOV 1945
+2 PLAC Winona, Logan, Kansas, USA
+1 FAMS @F5@
+1 FAMC @F8@
+1 NOTE Generation 4 from Caleb Smith. CONFIDENCE: Strongly supported. Career U.S. Army band leader and recruiter. Moved family from Ohio to Winona, Kansas, at the start of WWII. Retired, then a guard at Camd
+2 CONT en, Arkansas; died at Winona. Birth in Dakota Territory fits a soldier's family at the frontier posts.
+0 @I11@ INDI
+1 NAME Marie Elizabeth /Potterf/
+1 SEX F
+1 BIRT
+2 DATE 15 JUL 1901
+2 PLAC Delphos, Ottawa, Kansas, USA
+1 DEAT
+2 DATE 30 JUL 1979
+2 PLAC Cheyenne Wells, Cheyenne, Colorado, USA
+1 FAMS @F5@
+1 FAMC @F9@
+1 NOTE Generation 4 from Caleb Smith. CONFIDENCE: Strongly supported. Christened Mary; called Marie after a quarrel between her mother and mother-in-law. Cared for in later life by her son Bill at Cheyenne W
+2 CONT ells.
+0 @I12@ INDI
+1 NAME Elias Rich /Fairchild/ Jr
+1 SEX M
+1 BIRT
+2 DATE 20 AUG 1893
+2 PLAC Barrett, Marshall, Kansas, USA
+1 DEAT
+2 DATE 31 MAY 1982
+2 PLAC Marysville, Marshall, Kansas, USA
+1 FAMS @F6@
+1 FAMC @F10@
+1 NOTE Generation 4 from Caleb Smith. CONFIDENCE: Verified. Known as Dick. Farmed in Vermillion Township. First married Anna Wells, 14 Jan 1914 (Kansas marriages); Nellie Hidy was his second wife. Buried Ver
+2 CONT million Cemetery.
+0 @I13@ INDI
+1 NAME Nellie Marie /Hidy/
+1 SEX F
+1 BIRT
+2 DATE 10 FEB 1912
+2 PLAC Kansas, USA
+1 DEAT
+2 DATE 1966
+1 FAMS @F6@
+1 NOTE Generation 4 from Caleb Smith. CONFIDENCE: Strongly supported. Mother of at least fifteen Fairchild children. Sources conflict on her death year: a Hidy family compilation gives 22 Jul 1966; Find a Gr
+2 CONT ave gives 1988.
+0 @I14@ INDI
+1 NAME Wilson Jake /Fink/
+1 SEX M
+1 BIRT
+2 DATE 14 AUG 1915
+2 PLAC Natoma, Osborne, Kansas, USA
+1 DEAT
+2 DATE 04 OCT 1989
+1 FAMS @F7@
+1 FAMC @F11@
+1 NOTE Generation 4 from Caleb Smith. CONFIDENCE: Strongly supported. Wheat and cattle farmer near Monument, Logan County, bought shortly after his 1941 marriage. He and Evelyn kept his mother in their home 
+2 CONT for the rest of her life and hosted five of Evelyn's younger siblings through high school. Obituary: Oakley Graphic, 18 Oct 1989, p.11.
+0 @I15@ INDI
+1 NAME Evelyn Leona /Wilford/
+1 SEX F
+1 BIRT
+2 DATE 30 JUN 1925
+2 PLAC Republic County, Kansas, USA
+1 DEAT
+2 DATE 15 OCT 2014
+2 PLAC Colby, Thomas, Kansas, USA
+1 FAMS @F7@
+1 FAMC @F12@
+1 NOTE Generation 4 from Caleb Smith. CONFIDENCE: Verified. Born at her grandmother's home. Finished high school at Monument in 1966, aged 41, then worked 7.5 years in the Logan County Treasurer's office. Bu
+2 CONT ried Monument Cemetery.
+0 @I16@ INDI
+1 NAME William W. A. /Escudero/
+1 SEX M
+1 BIRT
+2 DATE 14 NOV 1857
+1 DEAT
+2 DATE 25 NOV 1905
+2 PLAC Columbus, Franklin, Ohio, USA
+1 FAMS @F8@
+1 FAMC @F13@
+1 NOTE Generation 5 from Caleb Smith. CONFIDENCE: Probable. Buried Green Lawn Cemetery, Columbus; cemetery register names his father as Antone. An infant son Edward Escudero was buried there in Aug 1895. Ide
+2 CONT ntification as William Syrus Escudero's father rests on place, period and the family's own naming, not on a document linking them.
+0 @I17@ INDI
+1 NAME Louise /Schmidt/
+1 SEX F
+1 FAMS @F8@
+1 NOTE Generation 5 from Caleb Smith. CONFIDENCE: Probable. Named as William Syrus Escudero's mother in his son's 2025 obituary. No record of her located independently.
+0 @I18@ INDI
+1 NAME John Florida /Potterf/
+1 SEX M
+1 BIRT
+2 DATE 10 OCT 1869
+2 PLAC Camden, Preble, Ohio, USA
+1 DEAT
+2 DATE 1949
+2 PLAC Logan County, Kansas, USA
+1 FAMS @F9@
+1 FAMC @F14@
+1 NOTE Generation 5 from Caleb Smith. CONFIDENCE: Verified. Farmed south of Winona near Russell Springs. In the 1940 census for Russell Springs, Logan County. His 1947 stroke and the management of the home p
+2 CONT lace by his son Clarence are recounted in Newcom v. Potterf, 182 Kan. 73 (1957). Sources conflict: 9 Nov 1949 at Colby vs 25 Nov 1949 at Winona.
+0 @I19@ INDI
+1 NAME Grace Lloyd /King/
+1 SEX F
+1 BIRT
+2 DATE 23 APR 1881
+2 PLAC Delphos, Ottawa, Kansas, USA
+1 DEAT
+2 DATE 11 FEB 1946
+2 PLAC Colby, Thomas, Kansas, USA
+1 FAMS @F9@
+1 FAMC @F15@
+1 NOTE Generation 5 from Caleb Smith. CONFIDENCE: Strongly supported. Buried Winona Cemetery, Logan County.
+0 @I20@ INDI
+1 NAME Elias Richard /Fairchild/ Sr
+1 SEX M
+1 BIRT
+2 DATE 06 NOV 1843
+2 PLAC Swanton Township, Lucas, Ohio, USA
+1 DEAT
+2 DATE 23 OCT 1921
+2 PLAC Barrett, Marshall, Kansas, USA
+1 FAMS @F10@
+1 FAMC @F16@
+1 NOTE Generation 5 from Caleb Smith. CONFIDENCE: Verified. Union veteran: drew an invalid pension from Kansas from 1891. Ohio to Kansas by 1875. Farmer, head of household at Vermillion through the 1880-1910
+2 CONT  censuses. Allen Scott Fairchild's memorial calls him 'my uncle Dick Fairchild' of Barrett.
+0 @I21@ INDI
+1 NAME William Jefferson /Fink/
+1 SEX M
+1 BIRT
+2 DATE 1859
+1 DEAT
+2 DATE 1935
+1 FAMS @F11@
+1 NOTE Generation 5 from Caleb Smith. CONFIDENCE: Probable. Named as Wilson's father. A separate tree makes a William Jefferson Fink the father of Dean Fink by Retta May Mathis - either an earlier marriage o
+2 CONT r a different man.
+0 @I22@ INDI
+1 NAME Martha Powell /Cone/
+1 SEX F
+1 BIRT
+2 DATE 1875
+1 DEAT
+2 DATE 1964
+1 FAMS @F11@
+1 NOTE Generation 5 from Caleb Smith. CONFIDENCE: Probable. Called Mattie. Lived with her son Wilson and his wife Evelyn to the end of her life. The suggested brother Allen Cone of Arkansas could not be conf
+2 CONT irmed.
+0 @I23@ INDI
+1 NAME Lloyd H. /Wilford/
+1 SEX M
+1 BIRT
+2 DATE 22 SEP 1902
+2 PLAC Republic, Republic, Kansas, USA
+1 DEAT
+2 DATE 05 NOV 1993
+2 PLAC Tucson, Pima, Arizona, USA
+1 FAMS @F12@
+1 FAMC @F18@
+1 NOTE Generation 5 from Caleb Smith. CONFIDENCE: Strongly supported. Grew up on a farm; the family was 'flat broke' until they founded the Wilford Construction Co. in Tucson. Buried East Lawn Palms Cemetery
+2 CONT .
+0 @I24@ INDI
+1 NAME Myrtle Arloah /Wineinger/
+1 SEX F
+1 BIRT
+2 DATE 14 JUN 1903
+2 PLAC Alton, Osborne, Kansas, USA
+1 DEAT
+2 DATE 01 OCT 1976
+2 PLAC Tucson, Pima, Arizona, USA
+1 FAMS @F12@
+1 FAMC @F17@
+1 NOTE Generation 5 from Caleb Smith. CONFIDENCE: Strongly supported. Secretary-treasurer of the family construction company until illness forced her to retire. Her given name passes to her great-granddaught
+2 CONT er Arloah Shadle.
+0 @I25@ INDI
+1 NAME Antone /Escudero/
+1 SEX M
+1 FAMS @F13@
+1 NOTE Generation 6 from Caleb Smith. CONFIDENCE: Probable. Named as father of William W. A. Escudero in the Green Lawn Cemetery register, Columbus, Ohio. Nothing more about him was established.
+0 @I26@ INDI
+1 NAME Emanuel /Potterf/
+1 SEX M
+1 BIRT
+2 DATE 04 MAR 1837
+2 PLAC Ohio, USA
+1 DEAT
+2 DATE 22 FEB 1903
+2 PLAC Junction City, Geary, Kansas, USA
+1 FAMS @F14@
+1 FAMC @F19@
+1 NOTE Generation 6 from Caleb Smith. CONFIDENCE: Verified. Ohio-born; farming at Sheridan, Ottawa County, Kansas, in the 1880 census with his son John F. Buried Highland Cemetery, Junction City.
+0 @I27@ INDI
+1 NAME Mary L. /Potterf/
+1 SEX F
+1 FAMS @F14@
+1 NOTE Generation 6 from Caleb Smith. CONFIDENCE: Probable. Named as John Florida Potterf's mother; her maiden name was not established.
+0 @I28@ INDI
+1 NAME Martin Van Buren /King/
+1 SEX M
+1 BIRT
+2 DATE 21 MAR 1840
+2 PLAC Findlay Township, Allegheny, Pennsylvania, USA
+1 DEAT
+2 DATE 09 MAR 1903
+2 PLAC Junction City, Geary, Kansas, USA
+1 FAMS @F15@
+1 FAMC @F20@
+1 NOTE Generation 6 from Caleb Smith. CONFIDENCE: Verified. Civil War: Company G, 6th Regiment, West Virginia Infantry (Union); enlisted a private, mustered out a sergeant. Farming at Sheridan, Ottawa County
+2 CONT , Kansas, by 1870. Obituary in the Junction City Weekly Union, 13 Mar 1903.
+0 @I29@ INDI
+1 NAME Elias /Fairchild/
+1 SEX M
+1 BIRT
+2 DATE 14 FEB 1796
+2 PLAC Danbury, Fairfield, Connecticut, USA
+1 DEAT
+2 DATE 18 JAN 1846
+2 PLAC Swanton, Fulton, Ohio, USA
+1 FAMS @F16@
+1 FAMC @F21@
+1 NOTE Generation 6 from Caleb Smith. CONFIDENCE: Strongly supported. Moved the family from Connecticut to the Ohio frontier; buried East Swanton Cemetery.
+0 @I30@ INDI
+1 NAME George Washington /Wineinger/
+1 SEX M
+1 BIRT
+2 DATE 26 JAN 1854
+2 PLAC Taylor County, Iowa, USA
+1 DEAT
+2 DATE 07 DEC 1918
+2 PLAC Alton, Osborne, Kansas, USA
+1 FAMS @F17@
+1 FAMC @F22@
+1 NOTE Generation 6 from Caleb Smith. CONFIDENCE: Verified. Married Bellazora Nash in 1874; eleven children. Buried Pleasant Plain Cemetery, Osborne County, where the transcription records him as George W. W
+2 CONT ineinger, Jan 26 1854 - Dec 7 1918.
+0 @I31@ INDI
+1 NAME Bellazora Aurora /Nash/
+1 SEX F
+1 BIRT
+2 DATE 25 AUG 1858
+2 PLAC Bedford, Taylor, Iowa, USA
+1 DEAT
+2 DATE 19 MAY 1927
+2 PLAC Natoma, Osborne, Kansas, USA
+1 FAMS @F17@
+1 NOTE Generation 6 from Caleb Smith. CONFIDENCE: Verified. Recorded at Pleasant Plain Cemetery as Belle A. Wineinger. Her parents are given in one user tree as William Thomas Nash and Harrietta E. - unconfi
+2 CONT rmed.
+0 @I32@ INDI
+1 NAME Richard /Wilford/
+1 SEX M
+1 BIRT
+2 DATE 12 OCT 1836
+2 PLAC Sneinton, Nottinghamshire, England
+1 DEAT
+2 DATE 17 JAN 1921
+2 PLAC Republic, Republic, Kansas, USA
+1 FAMS @F18@
+1 NOTE Generation 6 from Caleb Smith. CONFIDENCE: Probable. In the 1841 census of Sneinton, aged 6, in the household of Maria Wilford. Emigrated to Republic County, Kansas. His place in Lloyd Wilford's ances
+2 CONT try is inferred from surname, county and period only.
+0 @I33@ INDI
+1 NAME Samuel /Potterf/
+1 SEX M
+1 BIRT
+2 DATE 03 MAR 1787
+2 PLAC Rockbridge County, Virginia, USA
+1 DEAT
+2 DATE 25 AUG 1848
+2 PLAC Preble County, Ohio, USA
+1 FAMS @F19@
+1 FAMC @F23@
+1 NOTE Generation 7 from Caleb Smith. CONFIDENCE: Strongly supported. Born in the Virginia valley; came with his father to Preble County, Ohio, in 1806.
+0 @I34@ INDI
+1 NAME John S. /King/
+1 SEX M
+1 BIRT
+2 DATE 06 APR 1818
+2 PLAC Wood County, Virginia, USA
+1 DEAT
+2 DATE 05 AUG 1858
+2 PLAC Parkersburg, Wood, Virginia, USA
+1 FAMS @F20@
+1 NOTE Generation 7 from Caleb Smith. CONFIDENCE: Strongly supported. Drowned crossing Worthington Creek in a wagon after being warned of high water; he had told his son to get down and wait. Buried Harper H
+2 CONT ill (Five Mile) Cemetery.
+0 @I35@ INDI
+1 NAME Mary /Weaver/
+1 SEX F
+1 BIRT
+2 DATE 1818
+1 DEAT
+2 DATE 05 MAR 1853
+2 PLAC Parkersburg, Wood, Virginia, USA
+1 FAMS @F20@
+1 NOTE Generation 7 from Caleb Smith. CONFIDENCE: Probable.
+0 @I36@ INDI
+1 NAME Ezekial /Fairchild/
+1 SEX M
+1 BIRT
+2 DATE 29 AUG 1754
+2 PLAC Norwalk, Fairfield, Connecticut
+1 DEAT
+2 DATE 15 JUL 1827
+2 PLAC Remsen, Oneida, New York, USA
+1 FAMS @F21@
+1 FAMC @F24@
+1 NOTE Generation 7 from Caleb Smith. CONFIDENCE: Strongly supported. In the 1790 census at Stamford, Connecticut; later moved to the New York frontier.
+0 @I37@ INDI
+1 NAME Samuel /Wineinger/
+1 SEX M
+1 BIRT
+2 DATE 03 OCT 1818
+2 PLAC Hawkins County, Tennessee, USA
+1 DEAT
+2 DATE 25 JAN 1914
+2 PLAC New Market, Page, Iowa, USA
+1 FAMS @F22@
+1 FAMC @F25@
+1 NOTE Generation 7 from Caleb Smith. CONFIDENCE: Verified. Called the oldest resident of southwestern Iowa; sixty years in Taylor County. Married Elizabeth Jane Hankins in Orange County, Indiana, 24 Sep 184
+2 CONT 0. The 1870 census of Mason Township, Taylor County, lists him (as Wysinger), born Tennessee, with son George W., 16.
+0 @I38@ INDI
+1 NAME Elizabeth Jane /Hankins/
+1 SEX F
+1 BIRT
+2 DATE 1823
+1 DEAT
+2 DATE 1893
+1 FAMS @F22@
+1 NOTE Generation 7 from Caleb Smith. CONFIDENCE: Probable. Sources disagree: other compilations give her death as 3 Jul 1914 at New Market, Iowa.
+0 @I39@ INDI
+1 NAME John Casper /Batdorf/
+1 SEX M
+1 BIRT
+2 DATE 14 DEC 1758
+2 PLAC Lancaster, Pennsylvania
+1 DEAT
+2 DATE 04 OCT 1836
+2 PLAC Preble County, Ohio, USA
+1 FAMS @F23@
+1 FAMC @F26@
+1 NOTE Generation 8 from Caleb Smith. CONFIDENCE: Verified. Known in Ohio as Gasper Potterf - the surname shift from Batdorf to Potterf. Revolutionary War: drafted winter 1777 from Frederick County, Maryland
+2 CONT ; later Virginia militia under Capt. Charles Campbell, Col. Samuel Lewis. Chosen as one of the privates to stand guard at the surrender of Cornwallis, 19 Oct 1781, and afterwards guarded prisoners at 
+2 CONT Winchester Barracks. Pension application 23 Mar 1833 (file S17024). Settled Section 26 in 1806 as the second family in the township; Gasper Township, Preble County, is named for him.
+0 @I40@ INDI
+1 NAME Susanna /Reitenauer/
+1 SEX F
+1 BIRT
+2 DATE 1766
+2 PLAC Rockbridge County, Virginia, USA
+1 DEAT
+2 DATE 07 NOV 1831
+2 PLAC Preble County, Ohio, USA
+1 FAMS @F23@
+1 NOTE Generation 8 from Caleb Smith. CONFIDENCE: Strongly supported. Married Caspar in Frederick County, Maryland, in 1784. Her line runs back through Alsace to Gondiswil, Canton Bern, Switzerland.
+0 @I41@ INDI
+1 NAME Thomas Elihud /Fairchild/
+1 SEX M
+1 BIRT
+2 DATE 03 JUN 1718
+2 PLAC Norwalk, Fairfield, Connecticut
+1 DEAT
+2 DATE 1779
+2 PLAC Westchester, New York
+1 FAMS @F24@
+1 FAMC @F27@
+1 NOTE Generation 8 from Caleb Smith. CONFIDENCE: Strongly supported. Sold six acres at Norwalk in Feb 1779, by then already at Bedford, Westchester County, New York.
+0 @I42@ INDI
+1 NAME Ann /Raymond/
+1 SEX F
+1 BIRT
+2 DATE 1720
+2 PLAC Norwalk, Fairfield, Connecticut
+1 FAMS @F24@
+1 NOTE Generation 8 from Caleb Smith. CONFIDENCE: Strongly supported. Named as a daughter, Ann Fairchild, in her father Ephraim Raymond's will, proved 1 Apr 1765 in Westchester County.
+0 @I43@ INDI
+1 NAME George Washington /Wininger/
+1 SEX M
+1 BIRT
+2 DATE 1786
+1 DEAT
+2 DATE 1848
+1 FAMS @F25@
+1 NOTE Generation 8 from Caleb Smith. CONFIDENCE: Probable. Married Margery Pace in Washington County, Virginia, in 1807; lived in Hawkins County, Tennessee, 1815-1830; eleven children.
+0 @I44@ INDI
+1 NAME Margery /Pace/
+1 SEX F
+1 BIRT
+2 DATE 1788
+1 DEAT
+2 DATE 1859
+1 FAMS @F25@
+1 NOTE Generation 8 from Caleb Smith. CONFIDENCE: Probable. Daughter of William Pace, per the Pace family history.
+0 @I45@ INDI
+1 NAME Hermanus /Batdorf/
+1 SEX M
+1 BIRT
+2 DATE 13 JAN 1719
+2 PLAC Schoharie, Schoharie, New York
+1 DEAT
+2 DATE 1763
+2 PLAC Heidelberg Township, Berks, Pennsylvania
+1 FAMS @F26@
+1 FAMC @F28@
+1 NOTE Generation 9 from Caleb Smith. CONFIDENCE: Strongly supported. Died when his youngest son Caspar was about five.
+0 @I46@ INDI
+1 NAME Elizabetha Catharina /Rieth/
+1 SEX F
+1 BIRT
+2 DATE 06 OCT 1734
+2 PLAC Lancaster, Pennsylvania
+1 DEAT
+2 DATE 1780
+2 PLAC Pennsylvania
+1 FAMS @F26@
+1 NOTE Generation 9 from Caleb Smith. CONFIDENCE: Strongly supported. Remarried to George Gall after Hermanus died. Baptisms recorded at Christ Lutheran Church, Stouchsburg, Berks County.
+0 @I47@ INDI
+1 NAME Jonathan /Fairchild/
+1 SEX M
+1 BIRT
+2 DATE 1692
+2 PLAC Stratford, Fairfield, Connecticut
+1 DEAT
+2 DATE 1772
+2 PLAC Norwalk, Fairfield, Connecticut
+1 FAMS @F27@
+1 FAMC @F29@
+1 NOTE Generation 9 from Caleb Smith. CONFIDENCE: Verified. A clothier and fuller; his will of 1769 disposed of his home lot, buildings and fulling-mill on Mill Brook Road at the upper end of Norwalk. Congre
+2 CONT gational Church member.
+0 @I48@ INDI
+1 NAME Eleanor /Whitney/
+1 SEX F
+1 BIRT
+2 DATE 27 JAN 1693
+2 PLAC Norwalk, Fairfield, Connecticut
+1 DEAT
+2 DATE 25 JAN 1777
+2 PLAC Norwalk, Fairfield, Connecticut
+1 FAMS @F27@
+1 NOTE Generation 9 from Caleb Smith. CONFIDENCE: Strongly supported.
+0 @I49@ INDI
+1 NAME Johannes Martin /Batdorf/
+1 SEX M
+1 BIRT
+2 DATE 08 JAN 1695
+2 PLAC Bardorf, Helmershausen, Thuringia, Holy Roman Empire
+1 DEAT
+2 DATE 20 FEB 1782
+2 PLAC Tulpehocken Township, Berks, Pennsylvania, USA
+1 FAMS @F28@
+1 FAMC @F30@
+1 NOTE Generation 10 from Caleb Smith. CONFIDENCE: Strongly supported. The immigrant: Thuringia to the Tulpehocken settlement of Pennsylvania. Earliest documented ancestor of the Potterf branch.
+0 @I50@ INDI
+1 NAME Maria Elizabetha /Walborn/
+1 SEX F
+1 BIRT
+2 DATE 25 OCT 1696
+2 PLAC Wiesbach-Nassau, Holy Roman Empire
+1 DEAT
+2 DATE 29 MAR 1769
+2 PLAC Myerstown, Lebanon, Pennsylvania, USA
+1 FAMS @F28@
+1 NOTE Generation 10 from Caleb Smith. CONFIDENCE: Strongly supported.
+0 @I51@ INDI
+1 NAME Samuel /Fairchild/
+1 SEX M
+1 BIRT
+2 DATE 31 AUG 1640
+2 PLAC Stratford, Fairfield, Connecticut
+1 DEAT
+2 DATE 28 FEB 1705
+2 PLAC Stratford, Fairfield, Connecticut
+1 FAMS @F29@
+1 FAMC @F31@
+1 NOTE Generation 10 from Caleb Smith. CONFIDENCE: Verified. Recorded as the first child born at the new settlement of Stratford. A ship's carpenter; received land from his grandfather Seabrook in Dec 1688.
+0 @I52@ INDI
+1 NAME Mary /Wheeler/
+1 SEX F
+1 BIRT
+2 DATE 13 SEP 1655
+2 PLAC Stratford, Fairfield, Connecticut
+1 DEAT
+2 DATE 07 FEB 1735
+2 PLAC Wallingford, New Haven, Connecticut
+1 FAMS @F29@
+1 NOTE Generation 10 from Caleb Smith. CONFIDENCE: Strongly supported. Daughter of Moses Wheeler of Kent, England.
+0 @I53@ INDI
+1 NAME Peter /Batdorf/
+1 SEX M
+1 BIRT
+2 DATE 1661
+2 PLAC Bardorf, Helmershausen, Hesse, Holy Roman Empire
+1 DEAT
+2 DATE OCT 1709
+2 PLAC London, England
+1 FAMS @F30@
+1 NOTE Generation 11 from Caleb Smith. CONFIDENCE: Probable. Died at London, on the emigration route out of the Palatinate.
+0 @I54@ INDI
+1 NAME Kunigunda /Weygand/
+1 SEX F
+1 BIRT
+2 DATE 1662
+2 PLAC Helmershausen, Thuringia, Holy Roman Empire
+1 FAMS @F30@
+1 NOTE Generation 11 from Caleb Smith. CONFIDENCE: Probable.
+0 @I55@ INDI
+1 NAME Thomas /Fairchild/
+1 SEX M
+1 BIRT
+2 DATE 1610
+2 PLAC England
+1 DEAT
+2 DATE 14 DEC 1670
+2 PLAC Stratford, Fairfield, Connecticut
+1 FAMS @F31@
+1 NOTE Generation 11 from Caleb Smith. CONFIDENCE: Verified. The immigrant: bought land at Stratford (Indian name Cupheag) in 1638/9, coming directly from England, and was among the town's first settlers and
+2 CONT  leading men - called 'merchant' in one record, and repeatedly elected Stratford's representative. Ancestor of most Fairchilds in America. Earliest documented ancestor on any branch of this tree.
+0 @I56@ INDI
+1 NAME Emme /Seabrook/
+1 SEX F
+1 BIRT
+2 DATE 14 NOV 1621
+2 PLAC Chilcote, Derbyshire, England
+1 DEAT
+2 DATE 22 DEC 1662
+2 PLAC Stratford, Fairfield, Connecticut
+1 FAMS @F31@
+1 NOTE Generation 11 from Caleb Smith. CONFIDENCE: Strongly supported.
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+0 @F2@ FAM
+1 HUSB @I4@
+1 WIFE @I5@
+1 CHIL @I2@
+1 MARR
+2 DATE 10 DEC 1951
+2 PLAC Raton, Colfax, New Mexico, USA
+1 NOTE Children include Daniel Vern Smith, Gaylene Keith, Shirley Kuder and Carolyn Smith.
+0 @F3@ FAM
+1 HUSB @I6@
+1 WIFE @I7@
+1 CHIL @I3@
+1 MARR
+2 DATE 16 FEB 1966
+2 PLAC Monument, Logan, Kansas, USA
+1 NOTE Children: Arloah Shadle, Melanie Leigh Smith, Skyler Fairchild, Shane Fairchild.
+0 @F4@ FAM
+1 HUSB @I8@
+1 WIFE @I9@
+1 CHIL @I4@
+0 @F5@ FAM
+1 HUSB @I10@
+1 WIFE @I11@
+1 CHIL @I5@
+1 NOTE Six children, of whom William (Bill) John Escudero, b. 27 Apr 1931 Columbus, Ohio, d. 24 Jun 2025 Cheyenne Wells, Colorado, was the second.
+0 @F6@ FAM
+1 HUSB @I12@
+1 WIFE @I13@
+1 CHIL @I6@
+1 NOTE At least fifteen children: Oliver, Lyle, Wayne, Billy Mark, Larry, Ronnie, Kenneth, Robert, Jim, Johnny, Mildred Pearson, Helen Paden, Lois Iseman, Irene Joyce and an infant son.
+0 @F7@ FAM
+1 HUSB @I14@
+1 WIFE @I15@
+1 CHIL @I7@
+1 MARR
+2 DATE 14 SEP 1941
+2 PLAC Colby, Thomas, Kansas, USA
+1 NOTE Six children: Garry Eugene, Melba Laine, Marsha Lorraine, Dallas Leroy, Wilson Lee and Kimberly Kaye.
+0 @F8@ FAM
+1 HUSB @I16@
+1 WIFE @I17@
+1 CHIL @I10@
+1 NOTE An infant son Edward was buried at Green Lawn Cemetery, Columbus, in Aug 1895.
+0 @F9@ FAM
+1 HUSB @I18@
+1 WIFE @I19@
+1 CHIL @I11@
+1 NOTE Children include Clarence E. Potterf, who ran the home place after his father's 1947 stroke.
+0 @F10@ FAM
+1 HUSB @I20@
+1 CHIL @I12@
+1 NOTE Dick Fairchild's mother is not established; his father married Anna Wells in 1914, after Dick's birth, so she is not his mother.
+0 @F11@ FAM
+1 HUSB @I21@
+1 WIFE @I22@
+1 CHIL @I14@
+1 NOTE A daughter Jeffie Annabelle Fink was born 22 Jun 1908 in Kansas.
+0 @F12@ FAM
+1 HUSB @I23@
+1 WIFE @I24@
+1 CHIL @I15@
+1 NOTE Children include Evelyn, Max, Raymond W., Earl L., Eileen Smith, Ruth Weigel, Ruby Brown, Janis Hodges, Adeline Delfs, Jackie Bays and Carol Jean (b. and d. 1935, Oakley).
+0 @F13@ FAM
+1 HUSB @I25@
+1 CHIL @I16@
+0 @F14@ FAM
+1 HUSB @I26@
+1 WIFE @I27@
+1 CHIL @I18@
+0 @F15@ FAM
+1 HUSB @I28@
+1 CHIL @I19@
+1 NOTE Martin V. B. King had nine children; his wife in the 1900 census of Junction City is Laura B. King, born Ohio.
+0 @F16@ FAM
+1 HUSB @I29@
+1 CHIL @I20@
+0 @F17@ FAM
+1 HUSB @I30@
+1 WIFE @I31@
+1 CHIL @I24@
+1 MARR
+2 DATE 1874
+1 NOTE Eleven children.
+0 @F18@ FAM
+1 HUSB @I32@
+1 CHIL @I23@
+1 NOTE The generation between Richard Wilford and Lloyd H. Wilford is not documented.
+0 @F19@ FAM
+1 HUSB @I33@
+1 CHIL @I26@
+0 @F20@ FAM
+1 HUSB @I34@
+1 WIFE @I35@
+1 CHIL @I28@
+0 @F21@ FAM
+1 HUSB @I36@
+1 CHIL @I29@
+0 @F22@ FAM
+1 HUSB @I37@
+1 WIFE @I38@
+1 CHIL @I30@
+1 MARR
+2 DATE 24 SEP 1840
+2 PLAC Orange County, Indiana, USA
+0 @F23@ FAM
+1 HUSB @I39@
+1 WIFE @I40@
+1 CHIL @I33@
+1 MARR
+2 DATE 1784
+2 PLAC Frederick County, Maryland, USA
+1 NOTE Susanna died 1831; Caspar then married Nancy Longnecker in 1832 and had three more children.
+0 @F24@ FAM
+1 HUSB @I41@
+1 WIFE @I42@
+1 CHIL @I36@
+1 NOTE Children: Sarah 1742, Jonathan 1744, John 1747, Mary 1748, Ezekial, Hannah 1756, Stephen 1762, Benjamin 1763.
+0 @F25@ FAM
+1 HUSB @I43@
+1 WIFE @I44@
+1 CHIL @I37@
+1 MARR
+2 DATE 1807
+2 PLAC Washington County, Virginia, USA
+0 @F26@ FAM
+1 HUSB @I45@
+1 WIFE @I46@
+1 CHIL @I39@
+0 @F27@ FAM
+1 HUSB @I47@
+1 WIFE @I48@
+1 CHIL @I41@
+1 MARR
+2 DATE 1717
+1 NOTE Seven children.
+0 @F28@ FAM
+1 HUSB @I49@
+1 WIFE @I50@
+1 CHIL @I45@
+0 @F29@ FAM
+1 HUSB @I51@
+1 WIFE @I52@
+1 CHIL @I47@
+1 MARR
+2 DATE 1680
+2 PLAC Stratford, Fairfield, Connecticut
+1 NOTE Six children.
+0 @F30@ FAM
+1 HUSB @I53@
+1 WIFE @I54@
+1 CHIL @I49@
+0 @F31@ FAM
+1 HUSB @I55@
+1 WIFE @I56@
+1 CHIL @I51@
+1 NOTE Thomas had two wives: Emme Seabrook and Katherine Craig.
+0 TRLR
