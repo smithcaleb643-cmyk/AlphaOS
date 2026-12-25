@@ -1,367 +1,504 @@
-# Ancestry of Caleb Smith (b. 18 June 2005, Wellington, Kansas)
+# The ancestry of Caleb Smith
 
-**Independent investigation, December 2026.** Compiled from published obituaries, cemetery
-transcriptions, census and vital-record citations, a Kansas Supreme Court opinion, Revolutionary
-War pension abstracts and collaborative genealogy databases. Nothing here was taken on trust from
-the earlier ChatGPT research; every claim was re-checked, and where it failed, that is stated.
+**Second edition, December 2026.** This replaces the first edition. It folds in a second round of
+research by nine parallel researchers, and it corrects several things the first edition got wrong
+(listed in section 11).
 
-## Confidence scale
+## 1. The short version
 
-| Term | Meaning |
+- **You are mostly English and German**, from families that have been in America a long time.
+- **Spanish: yes.** It comes through your father's mother, Marie Escudero. There may also be a
+  trace on your mother's side, from a family tradition about one ancestor.
+- **Czech: no.** Nothing on any branch points to it.
+- **Everything from you back to your eight great-grandparents is solid.** Past them, three lines
+  are well documented (Potterf, Fairchild, Wilford), three are partly documented (Wineinger, King,
+  Escudero), and four stop almost at once (Smith, Ford, Fink, Hidy).
+- **The oldest ancestor on firm ground** is Peter Bardorf, born about 1661 in Helmershausen,
+  Thuringia, Germany. He died in London in 1709 on the way to America. His line is one document
+  short of proven.
+
+## 2. How to read "how sure"
+
+Each person has one of four labels. The label says how sure the research is **that this person is
+your ancestor**, so it can never be higher than the weakest link between you and them.
+
+| Label | Meaning |
 |---|---|
-| **Verified** | Two or more independent sources, or one primary record, agree. |
-| **Strongly supported** | One good source, consistent with everything else known. |
-| **Probable** | Plausible and consistent, but the connecting document was not found. |
-| **Speculative** | Family testimony only; no record located. |
-| **Disproved** | Contradicted by a reliable source. |
+| **Verified** | A primary record, or two independent sources, proves every link down to you. |
+| **Strongly supported** | Good evidence at every link, but at least one link lacks a record that names both people. |
+| **Probable** | The best explanation of the evidence, but a connecting record is missing. |
+| **Speculative** | Rests on family tradition, an unchecked online tree, or a compiler's guess. |
 
----
+## 3. Your eight great-grandparents
 
-## 1. The headline answers
+**On your father's side**
 
-**Your brother was right that there is Spanish ancestry and right that there is a second
-European strand — but he had the sides reversed, and the Czech part has no support at all.**
+1. **Vern Henry Smith** (died 1982, Newman, Illinois). Known only from your aunt's family trees.
+   Those trees place him in the Austin Smith family of Kingman, a farm town in Fountain County,
+   Indiana. His birth is given as 9 March 1886 in Chicago, but the year may really be 1896, and
+   nothing confirms Chicago. The Smith line stops here. *Strongly supported as your grandfather's
+   father; everything else about him is unverified.*
+2. **Elizabeth Ford** (1896–1944, Broadlands and Newman, Illinois). She died at 47, when your
+   grandfather was 13. Her parents are unknown. She is no known relation to the Ford Motor family.
+   *Probable.*
+3. **William Syrus Escudero** (1883–1945). Remembered as a career Army band leader. Born in Dakota
+   Territory, evidently to an Army family; posted at Fort Riley, Kansas and Fort Hayes, Ohio;
+   settled the family at Winona, Kansas when the Second World War began. No Army record of him
+   could be opened. *Strongly supported.*
+4. **Marie Elizabeth Potterf** (1901–1979). Her father's line is German and runs back to 1661;
+   her mother was a King, daughter of a Civil War sergeant. *Strongly supported.*
 
-- **The Spanish surname is on your FATHER's side, not your mother's.** It enters through
-  **Marie Wilma Escudero (1928–1996)**, your paternal grandmother. *Escudero* is a Spanish
-  surname (it means "shield-bearer", i.e. squire). There is **no Spanish ancestry anywhere on
-  your mother's side** — every traced maternal branch is English, German or Swiss.
-- **No Czech ancestry was found on any branch.** Not one record in this entire investigation
-  names Bohemia, Moravia, the Austrian Empire, Austria-Hungary or Czechoslovakia. See §7.
-- **Your deepest documented ancestry is English and German**, not Czech or Spanish: the
-  Fairchild line reaches **Thomas Fairchild, born in England about 1610**, a first settler of
-  Stratford, Connecticut in 1638/9, and the Potterf line reaches **Johannes Martin Batdorf, born
-  1695 in Bardorf, Helmershausen, Thuringia**.
+**On your mother's side**
 
-## 2. Verified family tree
+5. **Elias Rich "Dick" Fairchild Jr** (1893–1982, Marshall County, Kansas). Son of a Civil War
+   soldier and of Mary Catherine Pickett. The Fairchilds are an old Connecticut family. *Verified.*
+6. **Nellie Marie Hidy** (1912–1988). Dick's second wife. She probably belongs to the Hidy family
+   of Barrett, Kansas, which is likely of German descent, but her parents are not pinned down.
+   *Strongly supported as your grandfather's mother.*
+7. **Wilson Jake Fink** (1915–1989, Monument, Kansas). Wheat and cattle farmer. His father came
+   from the Arkansas Ozarks after losing most of his first family in 1900. *Strongly supported.*
+8. **Evelyn Leona Wilford** (1925–2014). Her father's family came from England about 1870; her
+   mother was a Wineinger, from a German-speaking family that landed in colonial Pennsylvania.
+   *Verified.*
 
-Generation numbers count back from you. Full dates, places and notes are in the GEDCOM.
+## 4. Spanish and Czech: what the evidence shows
 
-```
-GEN 1  Caleb Smith  b. 18 Jun 2005, Wellington, Kansas
+**Your brother said Czech on your father's side and Spanish on your mother's.**
 
-GEN 2  John Austin Smith II (b. 1969)  ×  Melanie Leigh Fairchild (b. 1969)   [VERIFIED]
+**Spanish, father's side: confirmed as a surname, origin unknown.** Escudero is a Spanish
+surname, and it is your paternal grandmother's. Where the family came from is not established.
+The strongest lead is an Army family: Antonio Escudero, a musician in Company H of the 12th U.S.
+Infantry from 1863 to 1868, and his son John G. Escudero, born at Fort Thorn, New Mexico Territory
+in 1854, who enlisted in his father's company at the age of nine. A William W. A. Escudero, born
+1857 and buried in Columbus, Ohio in 1905, had a father named "Antone" and could be John's brother
+and your great-great-great-grandfather. Two links in that chain are unproven, and no record that
+could be opened says where Antonio was born: Spain, Mexico, Cuba or New Mexico are all open.
 
-GEN 3  PATERNAL                                MATERNAL
-       John A. Smith  1930–1999                Johnny Lee Fairchild
-       × Marie Wilma Escudero  1928–1996       × Melba Laine Fink  1946–2006
-         m. 10 Dec 1951, Raton, New Mexico       m. 16 Feb 1966, Monument, Kansas
+**Spanish, mother's side: a family tradition, now with a source.** The published Fairchild
+genealogy (Gilmore, 2001) says that Mary Catherine Pickett, your mother's father's father's
+mother, "was of Spanish and Dutch descent". So your brother's version has a real basis. It is a
+tradition written down by a family informant, not a record: her parents were William M. Pickett
+and Melissa Early, both natives of Ohio, and nothing further is known of them.
 
-GEN 4  Vern H. Smith  × Elizabeth Ford         Elias Rich "Dick" Fairchild  1893–1982
-         [SPECULATIVE — no record found]       × Nellie Marie Hidy  b. 10 Feb 1912
-       William Syrus Escudero  1883–1945
-       × Marie Elizabeth Potterf  1901–1979    Wilson Jake Fink  1915–1989
-                                               × Evelyn Leona Wilford  1925–2014
+**Czech: no evidence.** Across 87 ancestors, no record names Bohemia, Moravia, Austria-Hungary or
+Czechoslovakia. The first edition suggested the story may have grown out of the family's German
+lines, which do sit on your father's side; that remains the likeliest explanation. The Smith line
+was the one gap where a Czech ancestor could have hidden, and it now points to rural Indiana, not
+to an immigrant city neighbourhood. It is not disproved, because the Smith, Ford, Fink and Cone
+lines are still short, but nothing supports it.
 
-GEN 5  William W. A. Escudero 1857–1905 [PROBABLE] × Louise Schmidt
-       John Florida Potterf  1869–1949  × Grace Lloyd King  1881–1946
-       Elias Richard Fairchild Sr  1843–1921  (Union veteran)
-       William Jefferson Fink 1859–1935 × Martha "Mattie" Powell Cone 1875–1964
-       Lloyd H. Wilford  1902–1993  × Myrtle Arloah Wineinger  1903–1976
+## 5. The stories worth knowing
 
-GEN 6  Antone Escudero [PROBABLE] · Emanuel Potterf 1837–1903 · Mary L. Potterf
-       Martin Van Buren King 1840–1903 (Sgt, 6th West Virginia Inf.)
-       Elias Fairchild 1796–1846 · George Washington Wineinger 1854–1918
-       × Bellazora Aurora Nash 1858–1927 · Richard Wilford 1836–1921 (England) [PROBABLE]
+**The mushroom poisoning of 1900 (Fink).** William Jefferson Fink lived in the Arkansas Ozarks.
+In late June and early July 1900 his wife Mary and five of their seven children died within about
+a week after eating poisonous wild mushrooms near Calico Rock. A wire story from Little Rock ran in
+newspapers across the country as the death of an entire family of nine. It was wrong: William and
+two sons, Ezekiel (about 13) and Chalen (about 9), survived. He took the boys to Kansas, married
+Mattie Cone, and had three more children. The youngest, Wilson, born in 1915, was your
+great-grandfather. So the family story that Wilson was "the youngest of ten" is true, counting
+half-siblings he never met.
 
-GEN 7  Samuel Potterf 1787–1848 · John S. King 1818–1858 × Mary Weaver
-       Ezekial Fairchild 1754–1827 · Samuel Wineinger 1818–1914 × Elizabeth Jane Hankins
+**The soldier at Yorktown (Potterf).** Gasper Potterf, born Johann Caspar Batdorf in December
+1759, was orphaned at about four and bound out. He served three militia tours in the Revolution.
+In his sworn pension declaration of 23 March 1833 he said he marched "to Williamsburg and from
+thence to York where Cornwallis was then stationed and where Cornwallis in a short time after
+surrendered, and that he assisted in guarding the prisoners to Winchester Barracks." He settled in
+Preble County, Ohio in 1806, built the township's first mill in 1808, and ran a distillery that
+sold whiskey to the forts during the War of 1812 at a dollar a gallon. He asked the county to cut
+his neighbourhood off as its own township, arguing that the county seat's wickedness would raise
+his taxes, and the commissioners agreed "more by way of a joke". Gasper Township, Ohio still
+carries his name.
 
-GEN 8  John Casper Batdorf alias "Gasper Potterf" 1758–1836 × Susanna Reitenauer
-       Thomas Elihud Fairchild 1718–1779 × Ann Raymond
-       George Washington Wininger 1786–1848 × Margery Pace
+**The Marine who did not come home (Smith).** Orel Austin Smith of Kingman, Indiana, who is
+probably your great-grandfather Vern's brother or half-brother, enlisted in the Marine Corps on
+3 April 1917, three days before the United States declared war, while still a high-school student.
+He fought with the 6th Marines at Belleau Wood, Château-Thierry and Soissons, and was killed in
+the Meuse-Argonne on 2 November 1918, nine days before the Armistice. Your grandfather's middle
+name, and your father's, is Austin.
 
-GEN 9  Hermanus Batdorf 1719–1763 × Elizabetha Catharina Rieth
-       Jonathan Fairchild 1692–1772 × Eleanor Whitney
+**The orphan stonemason (Fairchild).** Elias Richard Fairchild lost his father at two and his
+mother at four, and was raised by his sister. At 18 he enlisted in Company G, 13th Kansas Infantry,
+and was wounded in the left leg in December 1862, probably at the Battle of Prairie Grove. He
+served to the end of the war and later helped build the stone buildings of Frankfort, Kansas.
 
-GEN 10 Johannes Martin Batdorf 1695–1782  (IMMIGRANT, Thuringia → Pennsylvania)
-       × Maria Elizabetha Walborn
-       Samuel Fairchild 1640–1705  (first child born at Stratford, Connecticut)
-       × Mary Wheeler
+**The lawsuit over the home place (Potterf).** In August 1948, a year after a stroke, John F.
+Potterf deeded his Logan County farm to his son Clarence, who promised orally to share it equally
+among the seven children when their father died. John died on 25 November 1949. The promise was
+not kept, and the estate's suit to enforce it reached the Kansas Supreme Court as *Newcom v.
+Potterf* (1957). The county probate judge, Nell Potterf, had to step aside because she was related
+to the heirs. The case is still cited in Kansas probate law.
 
-GEN 11 Peter Batdorf 1661–1709 (d. London, en route out of the Palatinate)
-       Thomas Fairchild c.1610–1670  (IMMIGRANT, England → Stratford, Connecticut 1638/9)
-       × Emme Seabrook  1621–1662
-```
+**The baker who became a builder (Wilford).** Lloyd Wilford was head baker at a Belleville bakery
+at 19 and owned a bakery in Lead, South Dakota at 20. He and Arloah left for Lead straight after
+their wedding in November 1922. They were back in Kansas by 1925, at Oakley through the 1930s, and
+moved to Tucson in 1947, where the Wilford Construction Co. they founded came to specialise in
+adobe restoration.
 
-## 3. Earliest documented ancestor on each branch
+**Others.** John S. King drowned in 1858 crossing a flooded creek in a wagon, having told his son
+to get down and wait. Evelyn Fink went back and finished high school at 41. Grace King Potterf took
+in her ten-year-old brother when their mother died. Two of Grace's brothers fought in the
+Spanish-American War and stayed in the Philippines for decades.
 
-| Branch | Earliest documented ancestor | Origin | Confidence |
+## 6. The tree, generation by generation
+
+**Generation 1: You**
+
+| Name | Born | Died | How sure |
 |---|---|---|---|
-| Fairchild | Thomas Fairchild, b. c.1610 | **England** → Stratford, Conn. 1638/9 | Verified |
-| Potterf (via Batdorf) | Johannes Martin Batdorf, b. 1695 | **Bardorf, Helmershausen, Thuringia** | Strongly supported |
-| Potterf (maternal, Reitenauer) | Nicolaus Reitenauer, b. 1650 | **Gondiswil, Canton Bern, Switzerland** | Probable |
-| King | John S. King, b. 1818 Wood Co., Virginia | Scots-Irish/English, pre-1800 America | Strongly supported |
-| Wineinger | Samuel Wineinger, b. 1818 Hawkins Co., Tennessee | **Germany** (immigrant unproven) | Verified to 1818 |
-| Wilford | Richard Wilford, b. 1836 Sneinton, Nottinghamshire | **England** | Probable |
-| Escudero | Antone Escudero (named in cemetery register) | **Spanish-speaking; country unresolved** | Probable |
-| Hidy | Not connected to a documented line | likely **Germany** (see §9) | — |
-| Fink / Cone / Smith / Ford / Schmidt | Not traced beyond gen 4–5 | — | — |
+| Caleb Smith | 18 Jun 2005, Wellington, Sumner County, Kansas | living | Verified |
 
-## 4. Historically interesting ancestors and discoveries
+**Generation 2: Parents**
 
-**John Casper Batdorf, alias "Gasper Potterf" (1758–1836) — Revolutionary War, and a township
-named for him.** Your 7th-great-grandfather is the most striking find in this research. His
-pension file (Bureau of Pensions, 19 Apr 1905 abstract; claim S17024, applied 23 Mar 1833) records
-three terms of service: drafted in the winter of 1777 from Frederick County, Maryland, marching to
-Philadelphia and into New Jersey; then Virginia militia under Captain James Buchanan; then
-Rockbridge County militia under Captain Charles Campbell, Colonel Samuel Lewis. In that last term
-**he was chosen as one of the privates to stand guard at the surrender of Cornwallis on 19 October
-1781** — the surrender that ended the war — and afterwards guarded prisoners at Winchester
-Barracks. In 1806 he settled Section 26 in Preble County, Ohio, the second family in the township;
-**Gasper Township, Preble County, Ohio is named after him.** He is also the point where the
-surname changed: born *Batdorf*, known in Ohio as *Potterf*.
+| Name | Born | Died | How sure |
+|---|---|---|---|
+| John Austin Smith II | 1969 | living | Verified |
+| Melanie Leigh Fairchild | 1969 | living | Verified |
 
-**Martin Van Buren King (1840–1903) — Civil War.** Your 4th-great-grandfather served in Company
-G, 6th Regiment, West Virginia Infantry (Union), enlisting a private and mustering out a sergeant.
-He farmed at Sheridan, Ottawa County, Kansas by 1870 and died at Junction City; his obituary ran
-in the *Junction City Weekly Union*, 13 March 1903.
+**Generation 3: Grandparents**
 
-**Elias Richard Fairchild Sr (1843–1921) — Union veteran and Kansas homesteader.** Born in Swanton
-Township, Lucas County, Ohio; in Kansas by the 1875 state census; drew an **Army invalid pension
-from Kansas from 1891** until his death. He farmed at Vermillion, Marshall County, through five
-censuses. His nephew Allen Scott Fairchild's memorial records that in the late 1880s he "came to
-Barrett and for a time made his home with his uncle Dick Fairchild."
+| Name | Born | Died | How sure |
+|---|---|---|---|
+| John Austin Smith | 26 Jun 1930, Clinton (state uncertain; probably Vermillion County, Indiana) | 21 Sep 1999, Russell Springs, Logan County, Kansas | Strongly supported |
+| Marie Wilma Escudero | 10 Nov 1928, Junction City, Geary County, Kansas | 5 Mar 1996, Colorado Springs, Colorado | Strongly supported |
+| Johnny Lee Fairchild | not known | living | Verified |
+| Melba Laine Fink | 4 Feb 1946, Quinter, Gove County, Kansas | 23 May 2006, Wichita, Kansas | Verified |
 
-**Samuel Fairchild (1640–1705)** is recorded as **the first child born at the settlement of
-Stratford, Connecticut**. He was a ship's carpenter.
+**Generation 4: Great-grandparents**
 
-**Thomas Fairchild (c.1610–1670)** bought land at Stratford (Indian name *Cupheag*) in 1638/9,
-coming directly from England. He was among the town's first settlers, called "merchant" in one
-record, and was repeatedly elected Stratford's representative (1646, 1654, 1659, 1660 and after).
-He is the ancestor of most Fairchilds in America.
+| Name | Born | Died | How sure |
+|---|---|---|---|
+| Vern Henry Smith | 9 Mar 1886, Chicago, Illinois (family statement, unverified) | 5 Mar 1982, Newman, Douglas County, Illinois | Strongly supported |
+| Elizabeth Ford | 26 Jul 1896, Broadlands, Champaign County, Illinois | 27 Apr 1944, Newman, Douglas County, Illinois | Probable |
+| William Syrus Escudero | 10 Jun 1883, Dakota Territory (family statement) | 5 Nov 1945, Winona, Logan County, Kansas | Strongly supported |
+| Marie Elizabeth Potterf | 15 Jul 1901, Delphos, Ottawa County, Kansas | 30 Jul 1979, Cheyenne Wells, Colorado | Strongly supported |
+| Elias Rich “Dick” Fairchild Jr | 20 Aug 1893, Barrett, Marshall County, Kansas | 31 May 1982, Marysville, Kansas | Verified |
+| Nellie Marie Hidy | 10 Feb 1912 | 1988 | Strongly supported |
+| Wilson Jake Fink | 14 Aug 1915, Natoma, Osborne County, Kansas | 4 Oct 1989 | Strongly supported |
+| Evelyn Leona Wilford | 30 Jun 1925, Republic County, Kansas | 15 Oct 2014, Colby, Kansas | Verified |
 
-**John S. King (1818–1858) died dramatically**: he drowned in Worthington Creek, Wood County,
-Virginia, while crossing in a wagon after being warned the water was high. He had told his son to
-get down off the wagon and wait.
+**Generation 5: 2nd great-grandparents**
 
-**Evelyn Leona Wilford Fink (1925–2014)** was born at her grandmother's home in Republic County.
-She **finished high school at Monument in 1966, aged 41**, after all six of her children were in
-school, and then worked seven and a half years in the Logan County Treasurer's office. She and
-Wilson kept his mother Mattie in their home for the rest of her life, hosted five of Evelyn's
-younger siblings through high school, and later raised two great-nephews who had lost both parents.
+| Name | Born | Died | How sure |
+|---|---|---|---|
+| Francis Austin Smith | 19 Sep 1866 | 11 Oct 1944 | Probable |
+| William Escudero | not known | not known | Probable |
+| Louise Schmidt | not known | not known | Probable |
+| John Florida Potterf | 10 Oct 1869, Camden, Preble County, Ohio | 25 Nov 1949, Logan County, Kansas | Verified |
+| Grace Lloyd King | 23 Apr 1881, Delphos, Ottawa County, Kansas | 11 Feb 1946, Colby, Kansas | Strongly supported |
+| Elias Richard Fairchild Sr | 6 Nov 1843, Swanton, Lucas County, Ohio | 23 Oct 1921, Barrett, Marshall County, Kansas | Verified |
+| Mary Catherine Pickett | 8 Jan 1855, Tama County, Iowa | 7 Sep 1936, Barrett, Marshall County, Kansas | Strongly supported |
+| Hidy (father not identified) | not known | not known | Probable |
+| William Jefferson Fink | 18 Mar 1859 | 3 Mar 1935, Logan County, Kansas | Strongly supported |
+| Mattie P. Cone | 31 Aug 1875 | 25 Jan 1964, Logan County, Kansas | Strongly supported |
+| Lloyd H. Wilford | 22 Sep 1902, Republic, Republic County, Kansas | 5 Nov 1993, Tucson, Arizona | Verified |
+| Myrtle Arloah Wineinger | 14 Jun 1903, Alton, Osborne County, Kansas | Oct 1976, Tucson, Arizona | Verified |
 
-**Lloyd H. Wilford (1902–1993) and Myrtle Arloah Wineinger (1903–1976)** went from "flat broke" on
-a Kansas farm to founding the Wilford Construction Co. in Tucson, Arizona, where she was
-secretary-treasurer until illness forced her to retire. Your aunt **Arloah Shadle** carries Myrtle
-Arloah's name.
+**Generation 6: 3rd great-grandparents**
 
-**Newcom v. Potterf, 182 Kan. 73, 318 P.2d 1069 (Kan. 1957)** — your great-great-grandfather in
-the law reports. The Kansas Supreme Court opinion records that **in the spring of 1947 John F.
-Potterf suffered a stroke and from that day relied completely on the defendant to manage the
-farm.** The defendant was his son Clarence E. Potterf, who lived with him on the "home place" in
-Logan County. The administrator of John's estate sued to recover estate property Clarence held;
-the judgment was affirmed on 7 December 1957. The case is still cited in Kansas probate practice
-for the rule that heirs cannot sue to recover estate property.
+| Name | Born | Died | How sure |
+|---|---|---|---|
+| Antone Escudero | not known | not known | Speculative |
+| Emanuel Potterf | 4 Mar 1837, Ohio | 22 Feb 1903, Junction City, Kansas | Verified |
+| Mary Lucinda Fleming | 1848 | 1926 | Probable |
+| Martin Van Buren King | 21 Mar 1840, Findlay Township, Allegheny County, Pennsylvania | 9 Mar 1903, Junction City, Kansas | Strongly supported |
+| Laura B. (maiden name unknown) | abt 1852, Ohio | Feb 1907, Junction City, Kansas | Probable |
+| Elias Fairchild | 14 Feb 1796, Connecticut | 18 Jan 1846, Swanton, Lucas County, Ohio | Strongly supported |
+| Olive S. Scott | 2 Apr 1800, Bridgewater, New York | 16 Jan 1848, Waterville, Lucas County, Ohio | Strongly supported |
+| William M. Pickett | Ohio | not known | Strongly supported |
+| Melissa Early | Ohio | not known | Strongly supported |
+| William Ephraim Francisco Hidy | 8 Jul 1855 | 8 Jan 1940 | Probable |
+| Hattie May Parmentier | 1863 | not known | Probable |
+| Thomas D. “Tom” Wilford | 26 Sep 1875, Republic County, Kansas | 19 Jan 1938, Republic, Kansas | Strongly supported |
+| Hattie G. (maiden name unknown) | 1882 | 1968 | Probable |
+| George Washington Wineinger | 26 Jan 1854, Mason Township, Taylor County, Iowa | 7 Dec 1918, Alton, Osborne County, Kansas | Verified |
+| Bellazora Aurora Nash | 25 Aug 1858, Bedford, Taylor County, Iowa | 19 May 1927, Natoma, Osborne County, Kansas | Verified |
 
-## 5. Migration timeline
+**Generation 7: 4th great-grandparents**
 
-| Period | Movement |
+| Name | Born | Died | How sure |
+|---|---|---|---|
+| Samuel Potterf | abt 1787, Rockbridge County, Virginia | abt 1852, Preble County, Ohio | Strongly supported |
+| Mary Leathers | abt 1807, Fairfield County, Ohio | 1 Mar 1845, Preble County, Ohio | Strongly supported |
+| John S. King | 6 Apr 1818, Wood County, Virginia, or Washington County, Ohio | 5 Aug 1858, near Parkersburg, Virginia | Strongly supported |
+| Mary Weaver | abt 1818 | 5 Mar 1853, Parkersburg, Virginia | Strongly supported |
+| Ezekial Fairchild | abt 1754, Connecticut | 1827 or 1829, Remsen, Oneida County, New York | Probable |
+| Joel Hidy | 27 Sep 1823 | 20 Jul 1871 | Speculative |
+| Elizabeth Jane Lipps | 15 Dec 1826 | 15 Feb 1912 | Speculative |
+| Richard Wilford | 12 Oct 1830, England | 17 Jan 1921, Republic County, Kansas | Strongly supported |
+| Grace Jane Draper | 18 Jul 1840, Osmaston by Derby, Derbyshire, England | 25 Mar 1890, Republic County, Kansas | Strongly supported |
+| Samuel Wineinger | 3 Oct 1818, Hawkins County, Tennessee | 25 Jan 1914, New Market, Iowa | Verified |
+| Elizabeth Jane Hankins | 11 Sep 1823, Dubois County, Indiana | 14 Mar 1893, New Market, Iowa | Verified |
+| William (Thomas) Nash | abt 1821, North Carolina | 23 Dec 1886, Mason Township, Taylor County, Iowa | Probable |
+| Harrietta E. Ingels | abt 1822, Meigs County, Ohio | Dec 1892, Taylor County, Iowa | Probable |
+
+**Generation 8: 5th great-grandparents**
+
+| Name | Born | Died | How sure |
+|---|---|---|---|
+| Gasper Potterf (Johann Caspar Batdorf) | Dec 1759, Lancaster County, Pennsylvania | 4 Oct 1836, Preble County, Ohio | Strongly supported |
+| Susanna Ridenour (Reitenauer) | 1766 | 7 Nov 1831, Preble County, Ohio | Strongly supported |
+| Thomas Elihud Fairchild | 3 Jun 1718, Norwalk, Connecticut | 1779, Westchester County, New York | Speculative |
+| Ann Raymond | abt 1720, Norwalk, Connecticut | not known | Speculative |
+| William Hidy | 12 Mar 1796, near Crabbottom, Pendleton (now Highland) County, Virginia | 28 Jan 1863, North Manchester, Wabash County, Indiana | Speculative |
+| Isaac Draper | Osmaston, Derbyshire, England | not known | Probable |
+| Elizabeth Bell | Derbyshire, England | not known | Probable |
+| George Washington Wininger | 9 Apr 1786, Virginia | 12 Dec 1848, Dubois County, Indiana | Strongly supported |
+| Margery Pace | 4 Mar 1788, Virginia | 19 Aug 1859, Dubois County, Indiana | Strongly supported |
+| Samuel C. Nash | Nov 1793, Pasquotank County, North Carolina | 7 Aug 1877, Nodaway County, Missouri | Probable |
+| Nancy Gray | 4 Feb 1797, Elizabeth City, North Carolina | 1873, Nodaway County, Missouri | Probable |
+| Joseph Ingels | Apr 1790, Maryland or Virginia | 24 Mar 1850, Van Buren County, Iowa | Probable |
+| Nancy Crooks | Jun 1791, Baltimore, Maryland | 2 Apr 1865, Van Buren County, Iowa | Probable |
+
+**Generation 9: 6th great-grandparents**
+
+| Name | Born | Died | How sure |
+|---|---|---|---|
+| Hermanus Batdorf | abt 1719, Schoharie, New York | 1763, Heidelberg Township, Berks County, Pennsylvania | Strongly supported |
+| Catharina Elisabetha Rieth | 6 Oct 1734 | abt 1780 | Strongly supported |
+| Jonathan Fairchild | 1692, Stratford, Connecticut | 1772, Norwalk, Connecticut | Speculative |
+| Eleanor Whitney | 27 Jan 1693, Norwalk, Connecticut | 25 Jan 1777, Norwalk, Connecticut | Speculative |
+| Johann Henrich Heyde (John Hidy) | 1751, Germany | 19 Mar 1823, Pendleton (now Highland) County, Virginia | Speculative |
+| Christina Ann Trexler | not known | not known | Speculative |
+| John Winegar (Wininger) | abt 1750 | 3 Oct 1835, Orange County, Indiana | Probable |
+| Catherine Huffman | 12 Aug 1767, Culpeper County, Virginia | 6 Feb 1844, Orange County, Indiana | Probable |
+| William Pace Sr | abt 1750, Virginia | abt 1815, Scott County, Virginia | Probable |
+
+**Generation 10: 7th great-grandparents**
+
+| Name | Born | Died | How sure |
+|---|---|---|---|
+| Johann Martin Batdorf | 8 Jan 1695, Helmershausen, Thuringia | 1782, Tulpehocken, Berks County, Pennsylvania | Strongly supported |
+| Maria Elisabetha Walborn | 1696 | 1769 | Strongly supported |
+| Samuel Fairchild | 31 Aug 1640, Stratford, Connecticut | 28 Feb 1705, Stratford, Connecticut | Speculative |
+| Mary Wheeler | 13 Sep 1655, Stratford, Connecticut | 7 Feb 1735, Wallingford, Connecticut | Speculative |
+| Nicholas Weininger | abt 1720, German-speaking Europe | abt 1788, Augusta County, Virginia | Probable |
+| Catrina (surname unknown) | 7 Mar 1721 | 22 Jan 1794, Augusta County, Virginia | Probable |
+
+**Generation 11: 8th great-grandparents**
+
+| Name | Born | Died | How sure |
+|---|---|---|---|
+| Peter Bardorf | abt 1661, Helmershausen, Thuringia | 1709, London, England | Strongly supported |
+| Kunigunda Weygand | not known | 1702, Helmershausen, Thuringia | Strongly supported |
+| Thomas Fairchild | abt 1610, England | 14 Dec 1670, Stratford, Connecticut | Speculative |
+| Emme Seabrook | 14 Nov 1621, Chilcote, Derbyshire, England | 22 Dec 1662, Stratford, Connecticut | Speculative |
+## 7. How far back each family goes
+
+| Family | Earliest ancestor on reasonably firm ground | Where from | Beyond that |
+|---|---|---|---|
+| Smith | Vern Henry Smith, b. 1886 or 1896 | Probably the Austin Smith family of Kingman, Indiana | Nothing found |
+| Ford | Elizabeth Ford, b. 1896, Broadlands, Illinois | Unknown | Nothing found |
+| Escudero | William Escudero (named in his grandson's obituary) | Spanish surname; country unknown | Possibly Antone Escudero, Army musician |
+| Potterf | Peter Bardorf, b. about 1661 | **Helmershausen, Thuringia, Germany** | End of the line |
+| King | John S. King, b. 1818 | Virginia or Ohio | Unsourced names only |
+| Fairchild | Elias Fairchild, b. 1796 | **Connecticut** (old English colonial stock) | Claimed, unproven: Thomas Fairchild, England, 1610 |
+| Pickett | William M. Pickett and Melissa Early | Ohio | Tradition: Spanish and Dutch |
+| Hidy | William E. F. Hidy, b. 1855 (probable grandfather of Nellie) | Indiana | Claimed, unproven: Johann Henrich Heyde, Germany, arrived 1765 |
+| Fink | William Jefferson Fink, b. 1859 | Arkansas Ozarks | Nothing found |
+| Cone | Mattie P. Cone, b. 1875 | Unknown; Arkansas suspected | Nothing found |
+| Wilford | Richard Wilford, b. 1830 | **England** (married in Derbyshire, 1867) | Birthplace in England unproven |
+| Draper | Isaac Draper and Elizabeth Bell | **Osmaston, Derbyshire, England** | Nothing found |
+| Wineinger | George W. Wininger, b. 1786, Virginia | Probably via Nicholas Weininger, **German-speaking Europe**, arrived about 1750 | Village unknown |
+| Nash | William Nash, b. about 1821 (probable) | North Carolina | Samuel C. Nash, b. 1793, Pasquotank County |
+| Hankins | Elizabeth Jane Hankins, b. 1823 | Dubois County, Indiana | Nothing found |
+
+**Immigrant ancestors actually identified**
+
+| Who | From | When | How sure |
+|---|---|---|---|
+| Peter Bardorf and his son Johann Martin Batdorf | Helmershausen, Thuringia | Left 1709; New York 1710; Pennsylvania 1723–25 | Strongly supported |
+| Richard Wilford and Grace Jane Draper | Derbyshire, England | Between 1867 and about 1872 | Strongly supported |
+| Nicholas Weininger | German-speaking Europe | Probably 1750, ship *Priscilla*, Philadelphia | Probable |
+| Johann Henrich Heyde | Germany | 7 Oct 1765, ship *Countess of Sussex*, Philadelphia | Speculative |
+| Thomas Fairchild | England | 1638/9, Stratford, Connecticut | Speculative |
+
+No immigrant has been identified for Smith, Ford, Escudero, King, Pickett, Fink, Cone, Nash or
+Hankins.
+
+## 8. Military service in the family
+
+| Who | Service | How sure he is your ancestor |
+|---|---|---|
+| Gasper Potterf | Revolution: Maryland and Virginia militia, three tours; at Yorktown | Strongly supported |
+| George W. Wininger | Grave marker reads "US Army, War of 1812"; unit unknown | Strongly supported |
+| Elias R. Fairchild Sr | Civil War: Co. G, 13th Kansas Infantry, 1862–65; wounded | Verified |
+| Martin Van Buren King | Civil War: Co. G, 6th West Virginia Infantry; sergeant | Strongly supported |
+| William Syrus Escudero | Career Army musician and recruiter, per the family; undocumented | Strongly supported |
+| John Winegar | Revolution: private, Augusta County, Virginia militia | Probable |
+| William Pace Sr | Family claims a sergeant in Washington's Guard; identity unchecked | Probable |
+| Johann Henrich Heyde | Revolution: sergeant, Pennsylvania Line | Speculative |
+
+Relatives who are not direct ancestors: **Orel Austin Smith**, U.S. Marine Corps, killed in action
+2 Nov 1918; **Francis and William King**, Spanish-American War; **John G. Escudero**, enlisted in
+the Regular Army in 1863 aged nine and served into the 1890s.
+
+## 9. Where they moved, and when
+
+| When | Who and where |
 |---|---|
-| 1638/9 | **Thomas Fairchild**, England → Stratford, Connecticut |
-| c.1709–1740s | **Batdorf** family, Thuringia → London → Tulpehocken, Berks Co., Pennsylvania |
-| c.1765 | Palatine emigration of the Heyde/Hidy family → Philadelphia *(link to your Hidy line unproven)* |
-| 1784–1806 | Gasper Potterf: Frederick Co., Maryland → Rockbridge Co., Virginia → Preble Co., Ohio |
-| c.1790s–1827 | Ezekial Fairchild: Norwalk, Connecticut → Remsen, Oneida Co., New York |
-| c.1815–1840 | Wininger: Washington Co., Virginia → Hawkins Co., Tennessee → Orange Co., Indiana |
-| c.1852–54 | Samuel Wineinger, Indiana → Taylor Co., Iowa |
-| c.1840s–1870 | John Fairchild line, Connecticut → Swanton, Lucas/Fulton Co., Ohio |
-| by 1870 | **Martin V. B. King** and **Emanuel Potterf**, east → Sheridan, Ottawa Co., Kansas |
-| by 1875 | **Elias R. Fairchild Sr**, Ohio → Marshall Co., Kansas (Barrett / Vermillion) |
-| c.1870s | **Richard Wilford**, Sneinton, Nottinghamshire → Republic Co., Kansas |
-| c.1874–1903 | **George W. Wineinger**, Taylor Co., Iowa → Alton/Natoma, Osborne Co., Kansas |
-| 1880s–1901 | Potterf–King family at Sheridan and **Delphos, Ottawa Co.**, then Geary Co. |
-| 1883–1930s | **Escudero** family follows Army postings: Dakota Territory → Columbus, Ohio |
-| **c.1941–42** | **Escudero family, Ohio → Winona, Kansas** — moved for wartime safety |
-| 1941 | Wilson Fink and Evelyn Wilford buy the farm near Monument, Logan Co. |
-| 1948–1976 | **John A. Smith**: Danville, Illinois → Colorado 1948 → Kansas 1950 → Winona 1958 → Russell Springs 1976 |
-| 1990s | Lloyd and Arloah Wilford and much of that family → Tucson, Arizona |
+| 1709–1725 | Batdorf family: Thuringia → Rotterdam → London → New York (1710) → Schoharie valley → Tulpehocken, Pennsylvania |
+| about 1750–1777 | Weininger family: Philadelphia → Berks County, Pennsylvania → Augusta County, Virginia |
+| 1768–1806 | Gasper Potterf: Pennsylvania → Frederick County, Maryland → Rockbridge County, Virginia → Preble County, Ohio |
+| 1804–1836 | Wininger family: Virginia → Hawkins County, Tennessee → Dubois County, Indiana |
+| 1820s–1834 | Elias Fairchild: Connecticut → upstate New York → Buffalo → Swanton, Ohio |
+| 1852 | Samuel Wineinger: Indiana → Taylor County, Iowa |
+| about 1858 | The orphan Elias R. Fairchild comes to Barrett, Marshall County, Kansas with his sister's family |
+| 1867–1872 | Richard and Grace Wilford: Derbyshire → Republic County, Kansas |
+| by 1870 | Martin V. B. King: West Virginia → Sheridan Township, Ottawa County, Kansas |
+| 1869–1880 | Emanuel Potterf: Preble County, Ohio → Ottawa County, Kansas |
+| 1876–1879 | George W. Wineinger: Iowa → Osborne County, Kansas |
+| 1900–1908 | William J. Fink: Arkansas Ozarks → north-central Kansas, after the poisoning |
+| 1883–1941 | Escudero family follows Army posts: Dakota Territory → Fort Riley, Kansas → Fort Hayes, Ohio |
+| 1920s | Potterf family: Ottawa and Geary counties → Logan County, Kansas |
+| by 1931 | Fink family: Natoma → Monument, Logan County |
+| about 1941 | Escudero family: Columbus, Ohio → Winona, Kansas |
+| 1947 | Lloyd and Arloah Wilford: Oakley, Kansas → Tucson, Arizona |
+| 1948–1976 | John Austin Smith: Illinois → Colorado → Kansas → Winona → Russell Springs |
 
-## 6. The western Kansas farming operations
+## 10. The farms
 
-Three separate farming families converge on a 40-mile stretch of Logan and Osborne counties.
+- **Potterf home place, Logan County.** South of Winona near Russell Springs. John F. Potterf and
+  his son Clarence "farmed the property and raised cattle". Deeded to Clarence on 14 Aug 1948 and
+  then fought over by the seven children. Its acreage and legal description were not found; the
+  1948 deed in the Logan County Register of Deeds would give them.
+- **Fink farm, near Monument, Logan County.** Bought soon after the September 1941 wedding;
+  "mostly wheat" and cattle. No acreage found.
+- **Wineinger farm, Osborne County.** Sections 28 and 29, Mt. Ayr Township (Township 8 South,
+  Range 15 West), south of Alton, beside School No. 96 where the children were enrolled. On the
+  1900 plat as "G. W. Wininger"; about 120 acres on the 1917 atlas.
+- **King claim, Ottawa County.** Martin King held real estate worth $600 in Sheridan Township in
+  the 1870 census, taken the year after Indian raids in the county ended.
+- **Gasper Potterf's land, Preble County, Ohio.** About 300 acres on Seven Mile Creek with a
+  grist mill, sawmill and distillery, bought from the federal land office between 1807 and 1811.
+  He gave each child 160 acres.
+- **Smith.** John Austin Smith farmed, ranched and drove truck around Winona and Russell Springs.
+  No land record was found.
 
-- **The Potterf farm, south of Winona near Russell Springs (Logan County).** John Florida Potterf
-  and Grace King farmed here; the 1940 census places John F. and Grace L. Potterf at Russell
-  Springs. Bill Escudero's obituary recalls going to his grandparents' farm to play with uncles
-  and cousins, "as they were also a musical family." The 1957 *Newcom v. Potterf* opinion shows
-  the operation was substantial enough for the estate to be litigated to the state supreme court,
-  and that son Clarence ran the "home place" from 1947.
-- **The Fink farm near Monument (Logan County).** Wilson Jake Fink and Evelyn Wilford bought it
-  shortly after their September 1941 marriage and grew **mostly wheat and raised cattle**. It
-  stayed in the family: her 2014 obituary lists a son at Monument and grandsons there.
-- **The Smith operation.** John A. Smith farmed, ranched and drove truck, moving to Winona in
-  1958 and to the Russell Springs area in 1976 — putting him on the same ground as his wife's
-  Potterf grandparents.
-- **The Wineinger farm, Osborne County.** A 1920s Osborne County wedding report describes a
-  couple setting up in "a new bungalow provided by the groom **on the Wineinger farm, south of
-  town**" — a named local holding.
+No federal land patent could be retrieved for anyone: the Bureau of Land Management records site
+would not connect from the research machine.
 
-I could not reach the Oakley newspaper archive (see §10), which is where acreages, land sales and
-operation histories would be found.
+## 11. Corrections
 
-## 7. Czech ancestry: the evidence
+**Things the first edition of this report got wrong**
 
-**No evidence found. The claim appears to be mistaken.**
+1. **It said there was no Spanish ancestry on your mother's side.** There is a recorded family
+   tradition of it, through Mary Catherine Pickett.
+2. **It called the descent from Thomas Fairchild of 1610 "verified".** The line is firm only back
+   to Elias Fairchild (born 1796). The genealogy's own author says the next link is placed "without
+   positive proof".
+3. **It said Gasper Potterf was "chosen to stand guard at the surrender of Cornwallis".** His own
+   declaration says he was at Yorktown and helped escort the prisoners. He was born in 1759, not
+   1758.
+4. **It said the Harding taps claim was contradicted.** The source it relied on was wrong. See
+   section 12.
+5. **It gave Richard Wilford's birth as 1836 at Sneinton, Nottingham.** His gravestone gives 1830,
+   and the Sneinton origin is unproven.
+6. **It listed Swiss ancestors in Canton Bern.** Those came from linked online trees that nobody
+   has checked. They have been removed.
+7. **It left several dates wrong or open:** John F. Potterf died 25 Nov 1949; Elizabeth Jane
+   Hankins died 14 Mar 1893; Nellie Hidy probably died in 1988; Elias R. Fairchild Sr was in Kansas
+   by 1862, not 1875.
 
-Across roughly 56 documented ancestors spanning eleven generations, **not one record places any
-ancestor in Bohemia, Moravia, the Austrian Empire, Austria-Hungary or Czechoslovakia.** The
-documented continental European origins are:
+**Things the earlier ChatGPT research got wrong or missed**
 
-- **Germany** — Thuringia (Batdorf, from Bardorf/Helmershausen), Hesse, Wiesbaden/Nassau
-  (Walborn), the Palatinate (Rieth, Leathers/Leder), Berks and Lancaster counties, Pennsylvania.
-- **Switzerland** — Canton Bern: Gondiswil (Reitenauer), Eggiwil and Röthenbach (Stauffer),
-  Hirzel and Richterswil, Zürich (Strickler, Hiestand), Langnau (Eshleman/Aeschliman) — the Swiss
-  Mennonite migration into Pennsylvania.
-- **Alsace** — Rexingen and Bas-Rhin (Reitenauer, Windstein).
+1. It passed on the Harding story without checking it.
+2. It gave approximate dates where exact ones exist: Grace King (23 Apr 1881), John F. Potterf
+   (10 Oct 1869), William J. Fink (18 Mar 1859 – 3 Mar 1935), Mattie Cone (31 Aug 1875 –
+   25 Jan 1964).
+3. It missed Dick Fairchild's first marriage to Anna Wells (1914; she died in 1926), which
+   explains why his eldest children have a different mother.
+4. It missed whole generations that are on record: Emanuel Potterf and Mary Fleming; Elias R.
+   Fairchild Sr and Mary Catherine Pickett; Tom and Hattie Wilford.
+5. It had nothing on Vern Smith and Elizabeth Ford beyond their names.
+6. It treated "Wilson was the youngest of ten" as a plain fact. It is true only counting the seven
+   children of his father's first marriage.
+7. It offered Allen Cone of Arkansas as Mattie's brother. That could not be confirmed.
+8. It did not find the 1900 poisoning, the Yorktown soldier, the Kansas Supreme Court case, or the
+   Marine killed in 1918.
 
-**The most likely source of the confusion** is this German and Swiss-German strand. Families that
-spoke German and came through Pennsylvania were widely called "Dutch" (from *Deutsch*) or loosely
-"Bohemian" in American usage, and a family story of "Czech" ancestry very often turns out to be
-German or Austrian. Note also that this German-Swiss strand sits on your **father's** side (via
-Potterf), which is where your brother placed the Czech claim. He may have the right side and the
-wrong country.
+## 12. Did William Escudero play Taps at President Harding's funeral?
 
-**Verdict: no supporting evidence on any traced branch.** It is not formally *disproved*, because
-four branches (Smith, Ford, Fink, Cone) stop at generation 4–5 and the Hidy line is unconnected —
-but a Czech ancestor would have to hide in one of those gaps, and nothing points that way.
+**Unresolved. It can be neither confirmed nor ruled out.**
 
-## 8. Spanish ancestry: the evidence
+His son's obituary says he "played taps at President Harding's funeral". Harding was entombed at
+Marion, Ohio on Friday 10 August 1923. The first edition relied on a specialist website that says
+no Taps was sounded there. That is wrong. The Associated Press dispatch of that day, reprinted in a
+1923 memorial volume, ends its account of the entombment: "the soft tones of a bugle sounding a
+soldier requiem as the gates were closed." The same dispatch says "No solemn music of bands or
+military pageant marked his going."
 
-**Supported as to the surname and the family's own account; the country of origin is unresolved.**
+So a lone bugler did sound a call at the tomb. No account names him. Afterwards a Regular Army
+detachment, reportedly from Fort Hayes in Columbus, guarded the vault for months. If William
+Escudero was at Fort Hayes in 1923, the story is plausible. No record places him there that year,
+and he appears in none of the Army officer registers checked. The Marion and Columbus newspapers of
+10–11 August 1923, and the Fort Hayes orders for the ceremony, would settle it.
 
-What is solid: **Escudero** is a Spanish surname, and it is on your **father's** side. Marie Wilma
-Escudero (1928–1996), your paternal grandmother, was the daughter of **William Syrus Escudero**
-(1883–1945), whose own 2025-published son's obituary names his parents as **William Escudero and
-Louise Schmidt**.
+## 13. What would settle the open questions
 
-What is not solid, and what I found:
+Every one of these is free, and every one opens in an ordinary web browser even though it would
+not open from the research machine.
 
-- **Green Lawn Cemetery, Columbus, Ohio** holds **William W. A. Escudero, b. 14 Nov 1857, buried
-  25 Nov 1905**, with his father recorded as **Antone Escudero**; and an infant **Edward
-  Escudero**, born July 1895, buried 2 Aug 1895, father recorded as **William**. Per your
-  instruction I did not assume these are family. Assessment: **probable, not proven.** The fit is
-  good — a William Escudero in Columbus in the 1890s, which is exactly when the 17th Infantry
-  garrisoned Columbus Barracks (1894–99), with an infant son dying there in 1895, and a known
-  Escudero family in Columbus — but no document ties this William to William Syrus Escudero.
-- **A separate Escudero military thread.** Records point to **Antonio Escudero, a musician in
-  Company H, 12th U.S. Infantry** (enlisted 1863), and to a **John G. Escudero, born 15 August
-  1854 at Fort Thorn, New Mexico, "son of a soldier,"** who enlisted in the same company and
-  regiment on 3 December 1863 and served to at least 1890 — sometimes claimed as the Civil War's
-  youngest soldier. One user tree gives John G.'s parents as **Antonio Escudero Muniz (1829–1887)
-  and Mary Williamson**. The double surname *Escudero Muniz* is Spanish naming practice.
-- **So the open question is Spain vs. Hispanic New Mexico.** An Escudero family of Army musicians
-  born at a New Mexico frontier post in the 1850s points to **the Hispanic Southwest** — families
-  resident in New Mexico since Spanish colonial times, Spanish in ancestry and language but not
-  recent immigrants from Spain. That would make your Spanish ancestry *colonial Spanish-American*
-  rather than an immigrant arriving from Spain. **I could not connect this thread to your line**,
-  and present it only as the strongest lead.
+| Question | The record that answers it | Where |
+|---|---|---|
+| Who were Vern Smith's parents, and was he born in 1886 or 1896? | 1900 and 1910 censuses, Millcreek Township, Fountain County, Indiana: the Austin Smith household | FamilySearch (free account) |
+| Same | Austin Smith's obituary, October 1944, listing his surviving children | Fountain County, Indiana GenWeb obituary pages |
+| Who were your grandfather's parents, in print? | John A. Smith obituary, *Oakley Graphic*, 29 Sep 1999, p.4 (with his photograph) | Oakley Public Library digital archive |
+| Who were Elizabeth Ford's parents? | Her Illinois death certificate, 27 Apr 1944, Newman | Illinois State Archives death index; FamilySearch |
+| Where did the Escuderos come from? | U.S. Army Register of Enlistments: Antonio, William and William S. Escudero. Each entry gives a birthplace. | FamilySearch |
+| Same | William S. Escudero's Kansas death certificate, Nov 1945 | Kansas Historical Society |
+| Who was Nellie Hidy's father? | 1920 census and 1925 Kansas census, Marshall County: which Hidy household has a Nellie | FamilySearch |
+| Is the Revolutionary War line proven? | Samuel Potterf's will, Preble County Will Book C, p.185; or the 1850 census of his household, looking for Emanuel, 13 | FamilySearch |
+| Where was William Fink from? | 1900 census, Big Creek Township, Fulton County, Arkansas, taken weeks before the deaths | FamilySearch |
+| Who were Mattie Cone's parents? | Her Kansas death certificate, 25 Jan 1964; the Fink–Cone marriage record, 1900–1907 | Kansas Historical Society; county clerks |
+| Where in England was Richard Wilford from? | The Osmaston by Derby marriage register, 28 Jan 1867, which names his father | Derbyshire Record Office; FamilySearch |
 
-**Verdict: Spanish-origin surname and family confirmed, on the paternal side. Country of origin
-(Spain, Mexico, or Spanish colonial New Mexico) unresolved.**
+## 14. Photographs
 
-## 9. The Harding "taps" claim — contradicted as stated
+**None could be retrieved.** The sites that hold them refuse automated access. These exist and
+open normally in a browser:
 
-Bill Escudero's obituary says his father "was a career army band leader and recruiter **who played
-taps at President Harding's funeral**." I treated this as a checkable historical claim.
+- **Your grandfather John A. Smith**: with his obituary, *Oakley Graphic*, 29 Sep 1999, p.4.
+- **Evelyn Fink**: a portrait on her obituary page at the Kennedy-Koster Funeral Home site.
+- **Orel Austin Smith**: the Indiana Gold Star Honor Roll (1921) prints portraits beside most
+  entries; his is on page 182, on archive.org.
+- **Gravestones**: Find a Grave memorials for most people in this tree, including the Finks at
+  Monument Cemetery, the Potterfs at Winona, and Lloyd and Arloah Wilford in Tucson.
+- **Places**: the Kansas Historical Society holds photographs of the Winona school and mercantile
+  in the 1920s, the first schoolhouse at Monument (1892), the Logan County courthouse at Russell
+  Springs (1906) and the Alton school (1920).
+- **Worth asking**: the Butterfield Trail Museum at Russell Springs and the Fick Fossil and
+  History Museum at Oakley keep local family and school photographs.
 
-**The specialist source on the subject contradicts it.** Jari Villanueva's *Taps at Presidential
-Funerals*, the reference work on the question, records for **Warren Harding, 12 August 1923,
-Marion Cemetery, Marion, Ohio**: "**No military honors at graveside — No Taps according to
-Newspaper accounts.**" It records instead that **Taps was sounded on the east steps of the U.S.
-Capitol on 10 August 1923 by Sergeant Bugler Henry Loveless**, and that others sounded the call
-throughout the District of Columbia.
+## 15. What this research could not reach
 
-What survives of the claim: Harding's funeral was a multi-day national event, Army buglers did
-sound Taps for him in Washington, and **Fort Hayes in Columbus, Ohio — the Army post where an
-Escudero band family would have been stationed — guarded the Marion receiving vault for six
-months.** So an Army musician from Columbus plausibly took part in Harding funeral observances.
+Honesty about limits: the research machine could not open Find a Grave, FamilySearch, Ancestry,
+the Oakley newspaper archive, the federal land-patent site, the Illinois death index, the Illinois
+newspaper archive, or the 1940 and 1950 census images. Much of what is reported from those sites
+came through search-engine summaries, not the pages themselves. No census image was read directly
+for anyone. That is why so many links are "strongly supported" and so few are "verified", and why
+section 13 matters: a few hours in a normal browser would firm up most of this tree.
 
-**Verdict: as literally stated — that he played Taps at the funeral — the claim is contradicted
-by the best available source. A lesser version (an Army musician who participated in Harding's
-funeral observances) is plausible but undocumented.** I also found no record of William Syrus
-Escudero's service itself; his band, regiment and postings remain unverified.
+## 16. Main sources
 
-## 10. Mistakes and weaknesses in the earlier (ChatGPT) research
-
-1. **The Harding taps claim was passed on uncritically.** It is contradicted (§9). This is the
-   most significant error.
-2. **Grace Lloyd King's birth given as "approximately 1882."** She was born **23 April 1881 at
-   Delphos, Ottawa County, Kansas**, and died 11 Feb 1946 at Colby; buried Winona Cemetery.
-3. **John Florida Potterf's birth given as "approximately 1870."** He was born **10 October 1869
-   at Camden, Preble County, Ohio**, and **his parents are recorded: Emanuel and Mary L.
-   Potterf** — a whole generation the earlier research left blank. Emanuel (1837–1903) is buried
-   at Highland Cemetery, Junction City.
-4. **"Marie (Mary) Potterf" left undated.** She was **Marie Elizabeth Potterf, b. 15 July 1901 at
-   Delphos, Ottawa County, Kansas, d. 30 July 1979 at Cheyenne Wells, Colorado** — and the reason
-   for the two names is recorded: christened Mary, called Marie after a quarrel between her mother
-   and mother-in-law.
-5. **Dick Fairchild's first marriage was missed, and it resolves a real conflict.** Kansas
-   marriage records show **E. R. Fairchild married Anna Wells on 14 January 1914**. Nellie Hidy
-   (b. 1912) was his *second* wife. This explains why Oliver R. Fairchild (b. 1917 at Barrett) is
-   recorded as the son of "Dick and **Anna Wells** Fairchild" — a discrepancy the earlier research
-   did not notice or reconcile.
-6. **The Fairchild place-names are incomplete.** "Marshall County, Frankfort, Barrett and
-   Winifred" omits **Vermillion**, which is central: Vermillion Township in five censuses,
-   Vermillion High School, and Vermillion Cemetery, where Dick Fairchild is buried.
-7. **"Wilson was the youngest of ten children" is unverified** — no sibling list was found.
-8. **The Allen Cone of Arkansas lead could not be confirmed.** No record connects an Allen Cone to
-   Mattie Powell Cone.
-9. **Four major discoveries were simply absent**: the Fairchild line back to 1610 England and the
-   first settlers of Stratford; the Batdorf/Potterf Revolutionary War ancestor who guarded the
-   surrender of Cornwallis and gave his name to Gasper Township; the Wilford line to Sneinton,
-   Nottinghamshire; and the *Newcom v. Potterf* Supreme Court case.
-10. **Marie Wilma Escudero's 1928 birth at Junction City was not explained.** It is not
-    incidental: her mother's family (Potterf, King, and Emanuel Potterf's burial) was based in
-    Geary and Ottawa counties, so the birthplace corroborates the maternal line.
-11. **Arloah Wineinger was flagged as a "preliminary lead."** It is now firm: **Myrtle Arloah
-    Wineinger, b. 14 June 1903 at Alton, Osborne County, Kansas, d. Oct 1976 at Tucson**, daughter
-    of George Washington Wineinger and Bellazora Aurora Nash, both buried at Pleasant Plain
-    Cemetery — confirmed against the cemetery transcription itself.
-
-## 11. Outstanding mysteries and best next steps
-
-**The Smith line is the big hole.** Your own surname is the least documented branch in this tree.
-Nothing was found for **Vern H. Smith** or **Elizabeth Ford**, and John A. Smith's birth at
-"Clinton, Ohio" on 26 June 1930 is unconfirmed — note that Clinton is both a village in Summit
-County and a county in southwest Ohio, and the family's later base was Danville, Illinois
-(Vermilion County). **Best next step:** the 1940 census for Vermilion County, Illinois, and the
-1930 and 1940 censuses for Clinton, Summit County, Ohio.
-
-**The Escudero origin.** Resolving Spain vs. New Mexico needs: the **Green Lawn Cemetery
-interment card file** (Franklin County Genealogical Society holds a microfilm copy) for the
-William W. A. and Edward Escudero plots, and **William Syrus Escudero's own Army service record**
-from the National Archives, which would give his birthplace and parents directly.
-
-**Nellie Hidy's parents, and whether the Hidy line is the German Heyde line.** Two Marshall County
-Hidy households are candidates (William Ephraim Hidy of Vermillion; Arley Ray Hidy of Barrett),
-and the wider Hidy family descends from **Johann Henrich Heyde**, who signed the oath of
-allegiance at Philadelphia on 7 October 1765 off the ship *Countess of Sussex* and served as a
-sergeant in the Revolution. **If that connection is made, it adds a documented German immigrant
-ancestor and a second Revolutionary War ancestor.** Her death year also needs settling: 1966 or
-1988.
-
-**The Wilford generation gap.** Richard Wilford of Sneinton (1836–1921) is almost certainly
-Lloyd's grandfather, but the father between them was not identified. **Best next step:** the 1910
-census for Republic County, Kansas, for an 8-year-old Lloyd.
-
-**Mattie Powell Cone and William Jefferson Fink.** Neither has a located birthplace. The
-conflicting Dean Fink/Retta May Mathis record needs resolving. **Best next step:** their Kansas
-marriage record, which should name Mattie's parents.
-
-**The Oakley Public Library newspaper archive could not be read.** It returns "403 Forbidden" to
-this machine at every URL, including its home page, so none of the seven *Oakley Graphic* pages
-you listed could be opened. **Those pages are the single most valuable untapped source**, in
-particular the 29 Sep 1999 John A. Smith obituary — which should name Vern H. Smith's family and
-fill the Smith gap — and the 25 Aug 1944 Cone item. Opening that archive in a normal browser and
-saving those pages would likely break open the Smith line.
-
-## 12. Historical photographs
-
-**None were obtained.** Find a Grave, which holds the memorial photographs for most of these
-people (Lloyd Wilford #114693236, Arloah Wilford #114693607, Evelyn Fink #137556175, Melba
-Fairchild #114591698, Grace Potterf #32599684, John F. Potterf #32599694, Bellazora Wineinger
-#44681939, Dick Fairchild #191627964, Emanuel Potterf #50581163, Martin V. B. King #94761885),
-blocks automated access from this machine. The *Oakley Graphic* of 29 September 1999 carries a
-**photograph of your grandfather John A. Smith** with his obituary, and the archive is likewise
-unreachable. All of these open normally in an ordinary browser.
+- Obituaries: William (Bill) John Escudero, *Kiowa County Press*, 2025; Evelyn L. Fink,
+  Kennedy-Koster Funeral Home, 2014; Kenneth E. Fairchild, 2019; Larry Dean Fairchild, 2016.
+- Melba Fairchild Memorial Scholarship notice, Quinter schools.
+- Jean Fairchild Gilmore, *More Fairchilds in America* (2001), pp.59, 145, 264, 404–405, and
+  *Early Fairchilds in America* (1991), pp.27–28.
+- A. L. Rohrer, *History of the Osio, Osius, Ozias Families* (1943), pp.147–159: Gasper Potterf's
+  pension declaration and will.
+- *Portrait and Biographical Record of Shelby and Moultrie Counties, Illinois* (1891), pp.520–521.
+- *History of Preble County, Ohio* (1881); *History of Taylor County, Iowa* (1881 and 1910);
+  *History of Nodaway County, Missouri* (1882); Foster, *History of Marshall County, Kansas*
+  (1917); Morton, *History of Highland County, Virginia* (1911).
+- *Report of the Adjutant General of the State of Kansas, 1861–65*: 13th Regiment, Company G.
+- *Gold Star Honor Roll* (Indiana Historical Commission, 1921), p.182.
+- *The Illustrious Life and Work of Warren G. Harding* (1923), "Last Rites at Marion".
+- *Newcom v. Potterf*, 182 Kan. 73, 318 P.2d 1069 (Kansas Supreme Court, 1957).
+- Jeffrey R. Jones, *Nicholas and Catharine Weininger* (2025).
+- Cemetery transcriptions: Pleasant Plain (Osborne County), Monument (Logan County), Union Valley
+  and Washington (Republic County), Green Lawn (Columbus, Ohio).
+- Newspaper transcriptions: *Cuba Daylight*, 24 Nov 1922; the July 1900 wire reports of the Fink
+  poisoning.
+- WikiTree profiles and their cited census records, read through the WikiTree public API; and two
+  family trees entered by a granddaughter of John Austin Smith.

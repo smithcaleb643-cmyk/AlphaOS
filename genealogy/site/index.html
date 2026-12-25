@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smith and Fairchild ancestry</title>
-<meta name="claude:search" content="An explorable eleven-generation family tree for Caleb Smith of Wellington, Kansas, tracing the Smith, Escudero, Potterf, Fairchild, Fink, Wilford and Wineinger branches back to 1610 England and Thuringia. Each ancestor card shows dates, places, sources and a confidence rating from verified to speculative. Includes panels on the Czech and Spanish ancestry claims, migration routes, and the Harding funeral story. A genealogy report and pedigree chart.">
+<meta name="claude:search" content="An explorable eleven-generation family tree for Caleb Smith of Wellington, Kansas, covering the Smith, Ford, Escudero, Potterf, Fairchild, Hidy, Fink and Wilford families. Each ancestor card shows dates, places, sources and a rating of how sure the research is. Includes a plain summary of the eight great-grandparents, the Spanish and Czech ancestry questions, family stories, migration routes and the records that would settle open questions. A genealogy report and pedigree chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -88,6 +88,10 @@ section{margin-top:44px}
 .b-fink{border-top-color:#a0804a}
 .b-wilford{border-top-color:#4f6a93}
 .b-wineinger{border-top-color:#8d6f3a}
+.b-ford{border-top-color:#7d7d6a}
+.b-pickett{border-top-color:#a0527a}
+.b-hidy{border-top-color:#5f7f5a}
+.b-nash{border-top-color:#9a6a52}
 /* dialog */
 dialog{border:none;border-radius:5px;padding:0;max-width:560px;width:calc(100% - 32px);
   background:var(--card);color:var(--ink);box-shadow:0 14px 48px rgba(0,0,0,.3)}
@@ -106,6 +110,13 @@ dialog::backdrop{background:rgba(20,14,8,.58)}
 .closebtn:hover{color:var(--ink)}
 .conf-line{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;letter-spacing:.08em;
   text-transform:uppercase;font-weight:600;margin-bottom:12px}
+/* eight great-grandparents */
+.eight{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.side h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-family:var(--f-body);font-weight:600;margin:0 0 10px}
+.side ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:none}
+.side li{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:12px 14px;font-size:.92rem;color:var(--ink-soft)}
+.side li strong{color:var(--ink);font-family:var(--f-display);font-size:1rem}
+.side li span{display:block;margin-top:3px}
 /* tables + lists */
 .tbl{width:100%;border-collapse:collapse;font-size:.9rem}
 .tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
@@ -132,178 +143,184 @@ footer a{color:var(--accent)}
 <body>
 <div class="wrap">
 <header class="top">
-  <p class="eyebrow">Independent genealogical investigation &middot; December 2026</p>
+  <p class="eyebrow">Family history &middot; second edition &middot; December 2026</p>
   <h1>The ancestry of Caleb Smith</h1>
-  <p class="standfirst">Eleven generations, fifty-six documented ancestors, traced back to a merchant
-  who landed in Connecticut around 1638 and a family that left Thuringia for Pennsylvania. Every
-  ancestor below is rated for how well the evidence holds. Click any name.</p>
+  <p class="standfirst">Eleven generations and eighty-seven ancestors, from a Kansas wheat farm back to a
+  village in Thuringia in 1661. Every person is rated for how sure the research is that they belong
+  in this tree. Click any name for the details.</p>
 </header>
 
 <section id="answers" style="margin-top:28px">
-  <div class="sec-head"><h2>The two family claims</h2>
-  <p>Caleb&rsquo;s brother said Czech on the father&rsquo;s side, Spanish on the mother&rsquo;s. Here is what the records show.</p></div>
+  <div class="sec-head"><h2>The short version</h2>
+  <p>Mostly English and German, from families that have been in America a long time.</p></div>
   <div class="findings">
-    <div class="finding no">
-      <p class="verdict">Reversed</p>
-      <p><strong>The Spanish line is paternal, not maternal.</strong> It enters through
-      <strong>Marie Wilma Escudero</strong> (1928&ndash;1996), Caleb&rsquo;s paternal grandmother.
-      <em>Escudero</em> is Spanish for shield-bearer. Not one maternal branch shows any Spanish ancestry.</p>
-    </div>
-    <div class="finding no">
-      <p class="verdict">No evidence</p>
-      <p><strong>Nothing Czech anywhere.</strong> Across 56 ancestors, no record names Bohemia, Moravia,
-      the Austrian Empire, Austria-Hungary or Czechoslovakia. The likely source of the story is the
-      documented <strong>German and Swiss</strong> strand &mdash; Thuringia, the Palatinate and Canton Bern &mdash;
-      which does sit on the father&rsquo;s side, where the Czech claim was placed.</p>
-    </div>
     <div class="finding yes">
-      <p class="verdict">Confirmed, origin open</p>
-      <p><strong>Spanish, but from where?</strong> The strongest lead is an Escudero family of U.S. Army
-      musicians in the 1850s&ndash;60s, including a son born at Fort Thorn, New Mexico, and an
-      <em>Antonio Escudero Muniz</em> &mdash; Spanish naming practice. That points to <strong>Spanish
-      colonial New Mexico</strong> rather than recent arrival from Spain. Unproven either way.</p>
+      <p class="verdict">Spanish: yes</p>
+      <p><strong>It comes through your father&rsquo;s mother, Marie Escudero.</strong> Where the Escuderos came
+      from is still unknown: Spain, Mexico, Cuba and Spanish New Mexico are all open. The strongest lead is a
+      family of Army musicians with a son born at a New Mexico fort in 1854.</p>
     </div>
+    <div class="finding">
+      <p class="verdict">Spanish on your mother&rsquo;s side: a tradition</p>
+      <p><strong>There is a recorded family story.</strong> The published Fairchild genealogy says Mary Catherine
+      Pickett, your mother&rsquo;s great-grandmother, &ldquo;was of Spanish and Dutch descent&rdquo;. No record
+      backs it, but it is where your brother&rsquo;s version comes from.</p>
+    </div>
+    <div class="finding no">
+      <p class="verdict">Czech: no</p>
+      <p><strong>Nothing on any branch points to it.</strong> No record names Bohemia, Moravia or Austria-Hungary.
+      The story most likely grew out of the family&rsquo;s German lines, which do sit on your father&rsquo;s side.</p>
+    </div>
+  </div>
+</section>
+
+<section id="eight">
+  <div class="sec-head"><h2>Your eight great-grandparents</h2>
+  <p>Everything from you back to these eight is solid. What lies behind each one varies a great deal.</p></div>
+  <div class="eight">
+    <div class="side"><h3>Your father&rsquo;s side</h3><ol>
+      <li><strong>Vern Henry Smith</strong><span>Probably from a farm family at Kingman, Indiana. The Smith line stops with him.</span></li>
+      <li><strong>Elizabeth Ford</strong><span>Of Broadlands, Illinois. Died at 47. Her parents are unknown. No relation to the car family is known.</span></li>
+      <li><strong>William Syrus Escudero</strong><span>Career Army band leader. The Spanish surname; its origin is unknown.</span></li>
+      <li><strong>Marie Elizabeth Potterf</strong><span>A German family that reached America in 1710. One ancestor was at Yorktown.</span></li>
+    </ol></div>
+    <div class="side"><h3>Your mother&rsquo;s side</h3><ol>
+      <li><strong>Elias Rich &ldquo;Dick&rdquo; Fairchild</strong><span>An old Connecticut family. His father was wounded in the Civil War.</span></li>
+      <li><strong>Nellie Marie Hidy</strong><span>Probably of German descent. Her parents are not pinned down.</span></li>
+      <li><strong>Wilson Jake Fink</strong><span>His father came from Arkansas after losing a wife and five children in 1900.</span></li>
+      <li><strong>Evelyn Leona Wilford</strong><span>Her father&rsquo;s family came from England about 1870; her mother&rsquo;s from Germany in colonial times.</span></li>
+    </ol></div>
   </div>
 </section>
 
 <section id="tree">
   <div class="sec-head"><h2>The tree, generation by generation</h2>
-  <p>Generation 1 is Caleb. Colour along the top edge marks the branch; the dot marks how firm the evidence is.</p></div>
+  <p>Generation 1 is you. The colour along the top of each card marks the family; the dot shows how sure the
+  research is that the person is your ancestor. A rating can never be higher than the weakest link below it.</p></div>
   <div class="legend">
-    <span class="key"><span class="dot d-verified"></span>Verified &mdash; two independent sources or a primary record</span>
+    <span class="key"><span class="dot d-verified"></span>Verified: records prove every link</span>
     <span class="key"><span class="dot d-strong"></span>Strongly supported</span>
-    <span class="key"><span class="dot d-probable"></span>Probable &mdash; connecting document not found</span>
-    <span class="key"><span class="dot d-speculative"></span>Speculative &mdash; family testimony only</span>
-    <span class="key">&#9733; notable</span>
+    <span class="key"><span class="dot d-probable"></span>Probable: a connecting record is missing</span>
+    <span class="key"><span class="dot d-speculative"></span>Speculative: tradition or an unchecked tree</span>
+    <span class="key">&#9733; has a caution or a notable fact</span>
   </div>
   <div id="ladder"></div>
 </section>
 
+<section id="stories">
+  <div class="sec-head"><h2>The stories worth knowing</h2></div>
+  <div class="notes">
+    <div class="note"><h3>The mushroom poisoning of 1900</h3><p>William Fink&rsquo;s first wife and five of their seven
+    children died within about a week after eating wild mushrooms near Calico Rock, Arkansas. Newspapers across
+    the country reported <strong>the whole family of nine dead</strong>. They were wrong: William and two sons survived.
+    He took the boys to Kansas, remarried, and his youngest child was your great-grandfather Wilson.</p></div>
+    <div class="note"><h3>The soldier at Yorktown</h3><p>Gasper Potterf, orphaned at four, swore in 1833 that he marched
+    to York, &ldquo;where Cornwallis in a short time after surrendered&rdquo;, and <strong>helped guard the prisoners
+    to Winchester Barracks</strong>. He later built the first mill in his Ohio township, and the township still
+    carries his name.</p></div>
+    <div class="note"><h3>The Marine who did not come home</h3><p>Orel Austin Smith, probably your great-grandfather
+    Vern&rsquo;s brother, enlisted three days before America entered the First World War, fought at Belleau Wood,
+    and was <strong>killed nine days before the Armistice</strong>. Your grandfather and father carry the name Austin.</p></div>
+    <div class="note"><h3>The orphan stonemason</h3><p>Elias Fairchild lost both parents by the age of four, enlisted in
+    the 13th Kansas Infantry at 18, and was <strong>wounded in the leg in December 1862</strong>. He later helped build
+    the stone buildings of Frankfort, Kansas.</p></div>
+    <div class="note"><h3>The lawsuit over the home place</h3><p>John Potterf deeded his farm to one son, who promised
+    to share it with his six brothers and sisters. He did not, and the case went to the Kansas Supreme Court in 1957.
+    The county&rsquo;s own probate judge, a Potterf, had to step aside.</p></div>
+    <div class="note"><h3>The baker who became a builder</h3><p>Lloyd Wilford owned a bakery in the Black Hills at 20.
+    Twenty-five years later he and Arloah founded a construction company in Tucson that came to specialise in
+    restoring adobe buildings.</p></div>
+    <div class="note"><h3>Did he play Taps for President Harding?</h3><p>Unresolved. A lone bugler did sound a call as
+    Harding&rsquo;s tomb was closed at Marion on 10 August 1923, but <strong>no account names him</strong>. Troops from
+    William Escudero&rsquo;s later post then guarded the vault for months, so the story is plausible.</p></div>
+    <div class="note"><h3>High school at 41</h3><p>Evelyn Fink went back and graduated from Monument High School in 1966,
+    once her six children were in school, then worked in the county treasurer&rsquo;s office.</p></div>
+  </div>
+</section>
+
 <section id="origins">
-  <div class="sec-head"><h2>Earliest documented ancestor on each branch</h2></div>
+  <div class="sec-head"><h2>How far back each family goes</h2></div>
   <div class="scroll"><table class="tbl">
-    <thead><tr><th>Branch</th><th>Earliest ancestor found</th><th>Origin</th><th>Confidence</th></tr></thead>
+    <thead><tr><th>Family</th><th>Earliest ancestor on firm ground</th><th>Where from</th></tr></thead>
     <tbody>
-      <tr><td>Fairchild</td><td>Thomas Fairchild, b. abt 1610</td><td><strong>England</strong> &rarr; Stratford, Connecticut 1638/9</td><td>Verified</td></tr>
-      <tr><td>Potterf</td><td>Johannes Martin Batdorf, b. 1695</td><td><strong>Bardorf, Helmershausen, Thuringia</strong></td><td>Strongly supported</td></tr>
-      <tr><td>Potterf&nbsp;(Reitenauer)</td><td>Nicolaus Reitenauer, b. 1650</td><td><strong>Gondiswil, Canton Bern, Switzerland</strong></td><td>Probable</td></tr>
-      <tr><td>King</td><td>John S. King, b. 1818</td><td>Wood Co., Virginia &mdash; in America before 1800</td><td>Strongly supported</td></tr>
-      <tr><td>Wineinger</td><td>Samuel Wineinger, b. 1818</td><td>Hawkins Co., Tennessee; <strong>German</strong> further back, unproven</td><td>Verified to 1818</td></tr>
-      <tr><td>Wilford</td><td>Richard Wilford, b. 1836</td><td><strong>Sneinton, Nottinghamshire, England</strong></td><td>Probable</td></tr>
-      <tr><td>Escudero</td><td>Antone Escudero</td><td><strong>Spanish-speaking; country unresolved</strong></td><td>Probable</td></tr>
-      <tr><td>Hidy</td><td>Not connected to a documented line</td><td>Likely <strong>Germany</strong> (the Heyde family)</td><td>&mdash;</td></tr>
-      <tr><td>Smith, Ford, Fink, Cone</td><td>Stop at generations 4&ndash;5</td><td>&mdash;</td><td>&mdash;</td></tr>
+      <tr><td>Potterf</td><td>Peter Bardorf, b. about 1661</td><td><strong>Helmershausen, Thuringia, Germany</strong></td></tr>
+      <tr><td>Fairchild</td><td>Elias Fairchild, b. 1796</td><td><strong>Connecticut</strong>; an English immigrant of 1638 is claimed but unproven</td></tr>
+      <tr><td>Wilford</td><td>Richard Wilford, b. 1830</td><td><strong>England</strong>; married in Derbyshire in 1867</td></tr>
+      <tr><td>Wineinger</td><td>George W. Wininger, b. 1786</td><td>Virginia; probably from <strong>German-speaking Europe</strong> about 1750</td></tr>
+      <tr><td>King</td><td>John S. King, b. 1818</td><td>Virginia or Ohio</td></tr>
+      <tr><td>Nash</td><td>William Nash, b. about 1821</td><td>North Carolina</td></tr>
+      <tr><td>Hidy</td><td>William E. F. Hidy, b. 1855</td><td>Indiana; a German immigrant of 1765 is claimed but unproven</td></tr>
+      <tr><td>Escudero</td><td>William Escudero</td><td><strong>Spanish surname; country unknown</strong></td></tr>
+      <tr><td>Fink</td><td>William J. Fink, b. 1859</td><td>Arkansas Ozarks</td></tr>
+      <tr><td>Smith</td><td>Vern H. Smith, b. 1886 or 1896</td><td>Probably Kingman, Indiana</td></tr>
+      <tr><td>Ford</td><td>Elizabeth Ford, b. 1896</td><td>Broadlands, Illinois</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section id="migration">
-  <div class="sec-head"><h2>Migration timeline</h2>
-  <p>From the Connecticut shore and the Rhine Palatinate to the high plains of western Kansas.</p></div>
+  <div class="sec-head"><h2>Where they moved, and when</h2></div>
   <div class="scroll"><table class="tbl">
-    <thead><tr><th>Period</th><th>Movement</th></tr></thead>
+    <thead><tr><th>When</th><th>Who and where</th></tr></thead>
     <tbody>
-      <tr><td>1638/9</td><td><strong>Thomas Fairchild</strong>, England &rarr; Stratford, Connecticut</td></tr>
-      <tr><td>c.1709&ndash;1740s</td><td><strong>Batdorf</strong> family, Thuringia &rarr; London &rarr; Tulpehocken, Berks Co., Pennsylvania</td></tr>
-      <tr><td>1784&ndash;1806</td><td>Gasper Potterf: Frederick Co., Maryland &rarr; Rockbridge Co., Virginia &rarr; Preble Co., Ohio</td></tr>
-      <tr><td>c.1790s&ndash;1827</td><td>Ezekial Fairchild: Norwalk, Connecticut &rarr; Remsen, Oneida Co., New York</td></tr>
-      <tr><td>c.1815&ndash;1840</td><td>Wininger: Washington Co., Virginia &rarr; Hawkins Co., Tennessee &rarr; Orange Co., Indiana</td></tr>
-      <tr><td>c.1852&ndash;54</td><td>Samuel Wineinger, Indiana &rarr; Taylor Co., Iowa</td></tr>
-      <tr><td>by 1870</td><td><strong>Martin V. B. King</strong> and <strong>Emanuel Potterf</strong> &rarr; Sheridan, Ottawa Co., Kansas</td></tr>
-      <tr><td>by 1875</td><td><strong>Elias R. Fairchild Sr</strong>, Ohio &rarr; Marshall Co., Kansas (Barrett, Vermillion)</td></tr>
-      <tr><td>c.1870s</td><td><strong>Richard Wilford</strong>, Nottinghamshire &rarr; Republic Co., Kansas</td></tr>
-      <tr><td>c.1874&ndash;1903</td><td><strong>George W. Wineinger</strong>, Iowa &rarr; Alton and Natoma, Osborne Co., Kansas</td></tr>
-      <tr><td>1883&ndash;1930s</td><td><strong>Escudero</strong> family follows Army postings: Dakota Territory &rarr; Columbus, Ohio</td></tr>
-      <tr><td>c.1941&ndash;42</td><td><strong>Escudero family, Ohio &rarr; Winona, Kansas</strong> &mdash; moved for wartime safety</td></tr>
-      <tr><td>1941</td><td>Wilson Fink and Evelyn Wilford buy the farm near Monument, Logan Co.</td></tr>
-      <tr><td>1948&ndash;1976</td><td><strong>John A. Smith</strong>: Danville, Illinois &rarr; Colorado &rarr; Kansas &rarr; Winona &rarr; Russell Springs</td></tr>
-      <tr><td>1990s</td><td>Lloyd and Arloah Wilford and much of that family &rarr; Tucson, Arizona</td></tr>
+      <tr><td>1709&ndash;1725</td><td><strong>Batdorf</strong>: Thuringia &rarr; Rotterdam &rarr; London &rarr; New York &rarr; Pennsylvania</td></tr>
+      <tr><td>about 1750&ndash;1777</td><td><strong>Weininger</strong>: Philadelphia &rarr; Berks County, Pennsylvania &rarr; Augusta County, Virginia</td></tr>
+      <tr><td>1768&ndash;1806</td><td><strong>Gasper Potterf</strong>: Pennsylvania &rarr; Maryland &rarr; Virginia &rarr; Preble County, Ohio</td></tr>
+      <tr><td>1820s&ndash;1834</td><td><strong>Elias Fairchild</strong>: Connecticut &rarr; upstate New York &rarr; Buffalo &rarr; Swanton, Ohio</td></tr>
+      <tr><td>1852</td><td><strong>Samuel Wineinger</strong>: Indiana &rarr; Taylor County, Iowa</td></tr>
+      <tr><td>about 1858</td><td>The orphan <strong>Elias R. Fairchild</strong> reaches Barrett, Kansas with his sister&rsquo;s family</td></tr>
+      <tr><td>1867&ndash;1872</td><td><strong>Richard and Grace Wilford</strong>: Derbyshire &rarr; Republic County, Kansas</td></tr>
+      <tr><td>by 1870</td><td><strong>Martin King</strong>: West Virginia &rarr; Ottawa County, Kansas</td></tr>
+      <tr><td>1869&ndash;1880</td><td><strong>Emanuel Potterf</strong>: Ohio &rarr; Ottawa County, Kansas</td></tr>
+      <tr><td>1876&ndash;1879</td><td><strong>George Wineinger</strong>: Iowa &rarr; Osborne County, Kansas</td></tr>
+      <tr><td>1900&ndash;1908</td><td><strong>William Fink</strong>: Arkansas &rarr; north-central Kansas</td></tr>
+      <tr><td>1883&ndash;1941</td><td><strong>Escudero</strong> family follows Army posts: Dakota Territory &rarr; Fort Riley &rarr; Fort Hayes, Ohio</td></tr>
+      <tr><td>about 1941</td><td><strong>Escudero</strong> family: Columbus, Ohio &rarr; Winona, Kansas</td></tr>
+      <tr><td>1947</td><td><strong>Lloyd and Arloah Wilford</strong>: Oakley, Kansas &rarr; Tucson, Arizona</td></tr>
+      <tr><td>1948&ndash;1976</td><td><strong>John Austin Smith</strong>: Illinois &rarr; Colorado &rarr; Kansas &rarr; Winona &rarr; Russell Springs</td></tr>
     </tbody>
   </table></div>
 </section>
 
-<section id="stories">
-  <div class="sec-head"><h2>What the records turned up</h2></div>
-  <div class="notes">
-    <div class="note"><h3>A guard at Yorktown</h3><p>Gasper Potterf&rsquo;s pension file records that in his
-    third term of service he was <strong>chosen as one of the privates to stand guard at the surrender of
-    Cornwallis on 19 October 1781</strong>, then guarded prisoners at Winchester Barracks. He settled
-    Preble County, Ohio in 1806 as the second family there; <strong>Gasper Township is named for him</strong>.</p></div>
-    <div class="note"><h3>The surname that changed</h3><p>He was born <strong>Batdorf</strong> and known in
-    Ohio as <strong>Potterf</strong>. Every Potterf in this tree descends from that shift.</p></div>
-    <div class="note"><h3>Three men in uniform</h3><p>Gasper Potterf in the Revolution;
-    <strong>Martin Van Buren King</strong>, sergeant, Company G, 6th West Virginia Infantry in the Civil War;
-    <strong>Elias R. Fairchild Sr</strong>, Union veteran drawing an invalid pension from Kansas from 1891.</p></div>
-    <div class="note"><h3>First child at Stratford</h3><p><strong>Samuel Fairchild</strong> (1640&ndash;1705)
-    is recorded as the first child born at the new settlement of Stratford, Connecticut. He became a
-    ship&rsquo;s carpenter.</p></div>
-    <div class="note"><h3>The Harding story does not hold</h3><p>Bill Escudero&rsquo;s obituary says his father
-    <em>played taps at President Harding&rsquo;s funeral</em>. The reference work on the subject records that at
-    Marion, 12 August 1923, there were <strong>no military honours at graveside and no Taps</strong>; Taps was
-    sounded on the Capitol steps on 10 August by <strong>Sergeant Bugler Henry Loveless</strong>. Fort Hayes
-    in Columbus did guard the Marion vault for six months, so an Army musician from Columbus plausibly took part
-    in the observances &mdash; but not as the obituary tells it.</p></div>
-    <div class="note"><h3>A stroke, a farm, a lawsuit</h3><p><strong>Newcom v. Potterf</strong>, 182 Kan. 73
-    (1957), records that after John F. Potterf&rsquo;s stroke in the spring of 1947 he relied entirely on his son
-    Clarence to run the Logan County farm. The case is still cited in Kansas probate practice.</p></div>
-    <div class="note"><h3>High school at 41</h3><p><strong>Evelyn Fink</strong> went back and graduated from
-    Monument High School in 1966, once all six of her children were in school, then worked seven and a half
-    years in the county treasurer&rsquo;s office.</p></div>
-    <div class="note"><h3>Broke to builders</h3><p><strong>Lloyd and Arloah Wilford</strong> were &ldquo;flat
-    broke&rdquo; on a Kansas farm before founding the Wilford Construction Co. in Tucson, where she was
-    secretary-treasurer. Arloah&rsquo;s name carries down to her great-granddaughter.</p></div>
-  </div>
-</section>
-
 <section id="farms">
-  <div class="sec-head"><h2>The western Kansas farms</h2>
-  <p>Three farming families converge on a forty-mile stretch of Logan and Osborne counties.</p></div>
+  <div class="sec-head"><h2>The farms</h2></div>
   <div class="notes">
-    <div class="note"><h3>Potterf &mdash; south of Winona, near Russell Springs</h3><p>John Florida Potterf and
-    Grace King farmed here; the 1940 census places them at Russell Springs. Bill Escudero remembered going out
-    to play with uncles and cousins, &ldquo;as they were also a musical family.&rdquo; Substantial enough that the
-    estate reached the state supreme court.</p></div>
-    <div class="note"><h3>Fink &mdash; near Monument</h3><p>Bought shortly after the September 1941 marriage;
-    <strong>mostly wheat, and cattle</strong>. Still in the family at Evelyn&rsquo;s death in 2014.</p></div>
-    <div class="note"><h3>Smith</h3><p>John A. Smith farmed, ranched and drove truck &mdash; Winona from 1958,
-    the Russell Springs area from 1976, the same ground as his wife&rsquo;s Potterf grandparents.</p></div>
-    <div class="note"><h3>Wineinger &mdash; Osborne County</h3><p>A 1920s wedding report has a couple setting up
-    in &ldquo;a new bungalow provided by the groom <strong>on the Wineinger farm, south of town</strong>&rdquo;
-    &mdash; a named local holding.</p></div>
+    <div class="note"><h3>Potterf home place, Logan County</h3><p>South of Winona near Russell Springs. Farmland and
+    cattle. Deeded to one son in 1948 and fought over by seven children. Its acreage was not found.</p></div>
+    <div class="note"><h3>Fink farm, near Monument</h3><p>Bought soon after the 1941 wedding. <strong>Mostly wheat,
+    and cattle.</strong></p></div>
+    <div class="note"><h3>Wineinger farm, Osborne County</h3><p>Sections 28 and 29, Mt. Ayr Township, south of Alton,
+    beside the school the children attended. <strong>About 120 acres by 1917.</strong></p></div>
+    <div class="note"><h3>Gasper Potterf&rsquo;s land, Ohio</h3><p>About 300 acres on Seven Mile Creek with a grist mill,
+    sawmill and distillery. He gave each of his children 160 acres.</p></div>
   </div>
 </section>
 
 <section id="gaps">
-  <div class="sec-head"><h2>Open questions, and where to look next</h2></div>
+  <div class="sec-head"><h2>What would settle the open questions</h2>
+  <p>Each of these is free and opens in an ordinary browser, though none would open from the research machine.</p></div>
   <ol class="gaps">
-    <li><strong>The Smith line is the hole.</strong> Nothing was found for Vern H. Smith or Elizabeth Ford, and
-    John A. Smith&rsquo;s birth at &ldquo;Clinton, Ohio&rdquo; is unconfirmed &mdash; Clinton is both a village in
-    Summit County and a county in south-west Ohio. <em>Next:</em> the 1940 census for Vermilion Co., Illinois, and
-    the 1930&ndash;40 censuses for Clinton, Summit Co., Ohio.</li>
-    <li><strong>Spain or New Mexico?</strong> <em>Next:</em> the Green Lawn Cemetery interment card file
-    (Franklin County Genealogical Society holds a microfilm copy), and William Syrus Escudero&rsquo;s own Army
-    service record from the National Archives, which would give his birthplace and parents outright.</li>
-    <li><strong>Nellie Hidy&rsquo;s parents.</strong> Two Marshall County Hidy households are candidates. If the
-    link to the wider Hidy family is made, it adds a documented German immigrant &mdash; Johann Henrich Heyde,
-    who signed the oath of allegiance at Philadelphia on 7 October 1765 &mdash; and a second Revolutionary War
-    ancestor. Her death year also needs settling: 1966 or 1988.</li>
-    <li><strong>One missing Wilford generation.</strong> Richard Wilford of Sneinton is almost certainly
-    Lloyd&rsquo;s grandfather, but the father between them was not identified. <em>Next:</em> the 1910 census of
-    Republic County for an eight-year-old Lloyd.</li>
-    <li><strong>Mattie Cone and William Jefferson Fink.</strong> No birthplaces found; the conflicting Dean
-    Fink record needs resolving. <em>Next:</em> their Kansas marriage record, which should name Mattie&rsquo;s parents.</li>
-    <li><strong>The Oakley newspaper archive could not be read</strong> &mdash; it refuses this machine at every
-    URL. Those pages are the most valuable untapped source, above all the John A. Smith obituary of
-    29 September 1999, which carries his photograph and should name his parents&rsquo; family.</li>
+    <li><strong>Smith.</strong> The 1900 and 1910 censuses for Millcreek Township, Fountain County, Indiana: is Vern in
+    the Austin Smith household, and was he born in 1886 or 1896? Also your grandfather&rsquo;s obituary and photograph,
+    <em>Oakley Graphic</em>, 29 September 1999, page 4.</li>
+    <li><strong>Ford.</strong> Elizabeth&rsquo;s Illinois death certificate, 27 April 1944, which names both her parents.</li>
+    <li><strong>Escudero.</strong> The U.S. Army Register of Enlistments. Each entry gives a birthplace, so three entries
+    would answer the whole question of where the family came from.</li>
+    <li><strong>Hidy.</strong> The 1920 census for Marshall County, Kansas: which Hidy household has an eight-year-old Nellie.</li>
+    <li><strong>The Yorktown line.</strong> Samuel Potterf&rsquo;s will in Preble County, Ohio, or his 1850 census household,
+    looking for a 13-year-old Emanuel. Either would prove the one unproven link.</li>
+    <li><strong>Fink.</strong> The 1900 census for Big Creek Township, Fulton County, Arkansas, taken weeks before the deaths.</li>
+    <li><strong>Wilford.</strong> The 1867 marriage register at Osmaston by Derby, which names Richard&rsquo;s father.</li>
   </ol>
 </section>
 
 <footer>
-  <p>Compiled from published obituaries, cemetery transcriptions, census and vital-record citations, a Kansas
-  Supreme Court opinion, Revolutionary War pension abstracts and collaborative genealogy databases. Links on
-  each ancestor card go to the source. Living people are shown by name only.</p>
-  <p>No historical photographs could be retrieved: Find a Grave and the Oakley archive both refuse automated
-  access. The memorial numbers are in the written report, and all of them open in an ordinary browser.</p>
+  <p>Compiled from obituaries, cemetery transcriptions, county histories, a pension declaration, a state supreme
+  court opinion and published family genealogies. Links on each card go to the source. Living people are shown
+  by name only.</p>
+  <p>The research machine could not open Find a Grave, FamilySearch, Ancestry, the Oakley newspaper archive or any
+  census image, so no photographs were retrieved and few links could be marked verified. The written report lists
+  where the photographs are.</p>
 </footer>
 </div>
 
@@ -313,8 +330,8 @@ footer a{color:var(--accent)}
 (function(){
   var P=window.PEOPLE||[], byId={};
   P.forEach(function(p){byId[p.id]=p;});
-  var GEN_TITLE={1:"Caleb",2:"Parents",3:"Grandparents",4:"Great-grandparents",5:"2× great",
-    6:"3× great",7:"4× great",8:"5× great",9:"6× great",10:"7× great",11:"8× great"};
+  var GEN_TITLE={1:"You",2:"Parents",3:"Grandparents",4:"Great-grandparents",5:"2nd great",
+    6:"3rd great",7:"4th great",8:"5th great",9:"6th great",10:"7th great",11:"8th great"};
   var CONF={verified:"Verified",strong:"Strongly supported",probable:"Probable",speculative:"Speculative"};
   var CONFCLS={verified:"d-verified",strong:"d-strong",probable:"d-probable",speculative:"d-speculative"};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
